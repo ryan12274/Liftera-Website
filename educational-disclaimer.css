@@ -1,0 +1,8 @@
+/* Required VE notice, shared by every HTML page. */
+.ve-educational-disclaimer{display:block;max-width:1180px;margin:0 auto;padding:20px 24px 24px;border-top:1px solid #2b2b29;color:#b8c0ba;font-family:Alata,Arial,sans-serif;font-size:12px;line-height:1.8;overflow-wrap:break-word}
+.ve-educational-disclaimer p{margin:0}
+.ve-educational-disclaimer a{display:inline-flex;align-items:center;min-height:44px;color:#48d1cc;text-decoration:underline;text-underline-offset:3px}
+.ve-educational-disclaimer a:focus-visible{outline:2px solid #48d1cc;outline-offset:4px}
+.launch-gate-card>p.ve-educational-gate{margin:20px 0 0;padding-top:16px;border-top:1px solid #363633;color:#b8c0ba;font-size:12px;line-height:1.8}
+.launch-locked .launch-gate{overflow-y:auto}
+@media(max-height:800px){.launch-locked .launch-gate{align-items:flex-start}}
