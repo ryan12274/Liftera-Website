@@ -52,7 +52,7 @@ The handler re-fetches current Stripe objects, verifies raw-body HMAC with a fiv
 ## Enabling live payments is a separate reviewed release
 TERMS.readyForLive remains false in functions/api/preorder.js.
 PREORDERS_OPEN must also be the exact string true in Production. Both are required, along with matching live keys, shipping charge, database and webhook secret. The shipping estimate is invalidated after December 20, 2026; update the estimate and review terms before selling beyond that window.
-Set readiness only AFTER the checks above pass and the owner asks to publish. Update the policy's closed-sales banner at the same time. Keep preview in test mode. A key replacement alone cannot open sales.
+Set readiness only AFTER the checks above pass and the owner asks to publish. Update the policy's closed-sales banner and the launch-status notice in `disclaimer.html` at the same time. Keep preview in test mode. A key replacement alone cannot open sales.
 To pause new orders, set PREORDERS_OPEN=false and redeploy production. Existing sessions need to be expired in Stripe as well; stopping creation does not revoke already-open Stripe sessions. Status and webhooks must continue working for existing orders.
 
 ## Daily operations

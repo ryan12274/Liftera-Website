@@ -1,0 +1,11 @@
+.disclaimer-main .disclaimer-intro{max-width:62ch;font-size:17px;color:#d7dedb}
+.disclaimer-main .policy-draft,.disclaimer-main .policy-review{background:#101b1b;border-color:var(--cyan)}
+.disclaimer-main strong{color:#fff}
+.disclaimer-main .policy-draft>strong{color:var(--cyan)}
+.disclaimer-nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin:30px 0 8px;font-size:13px}
+.disclaimer-main section{scroll-margin-top:24px}
+.disclaimer-main h2{font-size:clamp(24px,4vw,29px)}
+.disclaimer-footer{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;line-height:1.7}
+.disclaimer-footer a{color:#c3cbc5;text-decoration:underline;text-underline-offset:4px}
+.disclaimer-footer a:focus-visible{outline:2px solid var(--cyan);outline-offset:5px}
+@media(max-width:440px){.disclaimer-nav{gap:10px 18px}.disclaimer-main .disclaimer-intro{font-size:15px}.disclaimer-footer{gap:12px 20px}}

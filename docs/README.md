@@ -8,6 +8,7 @@
 | [Preorder launch](preorders.md) | Confirmed terms, remaining launch work, and daily order operations |
 | [Stripe checkout](stripe-checkout.md) | Current payment integration and configuration names |
 | [Customer reviews](reviews.md) | Approving, hiding, and managing product reviews |
+| [Website disclaimer](../disclaimer.html) | Product-development limits, safety, VE transactions, and customer policy links |
 | [Waitlist](waitlist.md) | Managing subscribers and making private CSV exports |
 
 These guides describe the current implementation. A configured preview feature is not evidence that a production feature is ready.

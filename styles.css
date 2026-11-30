@@ -554,3 +554,9 @@ footer.launch-footer,.clean-home footer.launch-footer{grid-template-columns:minm
 .trade-physical>.button{width:100%;margin-top:12px}
 .trade-physical p{font-size:12px;margin-top:10px}
 }
+
+/* Shared disclosure: keep product and VE context visible without a pop-up. */
+.launch-footer .footer-bottom{flex-wrap:wrap;row-gap:12px}
+.launch-footer .footer-legal{flex-wrap:wrap;row-gap:8px}
+.launch-footer .footer-disclaimer{width:100%;margin:0;color:#a8b0aa;font-size:12px;line-height:1.8}
+.launch-footer .footer-disclaimer a{text-decoration:underline;text-underline-offset:3px}
