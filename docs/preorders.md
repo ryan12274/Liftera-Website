@@ -3,10 +3,14 @@
 
 Prepared on preview. Production and real payments remain closed. Shopify is being evaluated for online sales; this guide describes the existing Stripe implementation until a replacement is approved.
 
-## Confirmed terms, November 16, 2026
-- $35 USD for one Drop Chain attachment. No belt or plates.
+## Current status, December 1, 2026
+
+Shopify Basic has been selected for online sales. The earlier $35 price and mid-December shipment idea may change and are **not confirmed**. Shipping remains undecided. See [Shopify preparation](shopify.md). The existing Stripe code below is a legacy test; keep live sales closed.
+
+## Earlier planning assumptions, November 16, 2026
+- Earlier price idea: $35 USD for one Drop Chain attachment; now unconfirmed. No belt or plates.
 - Lower 48 U.S. states plus Washington, D.C. No Alaska, Hawaii, territories or military addresses.
-- Estimated shipment: mid-December 2026. This is not a guaranteed delivery date.
+- Earlier shipment idea: mid-December 2026; now unconfirmed and not a customer promise.
 - Full payment at checkout. Cancel before handing the order to the carrier for a full refund, including shipping and tax.
 - Unused returns requested within 30 days of delivery; buyer pays return shipping.
 - Review the published policy's details for original outbound shipping and defective/incorrect goods before enabling live sales.

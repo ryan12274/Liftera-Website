@@ -6,6 +6,7 @@
 | --- | --- |
 | [Environments and deployment](environments.md) | Branches, Cloudflare settings, and safe releases |
 | [Preorder launch](preorders.md) | Confirmed terms, remaining launch work, and daily order operations |
+| [Shopify preparation](shopify.md) | Draft product, unresolved launch terms, and the preview integration plan |
 | [Stripe checkout](stripe-checkout.md) | Current payment integration and configuration names |
 | [Customer reviews](reviews.md) | Approving, hiding, and managing product reviews |
 | [Website disclaimer](../disclaimer.html) | Product-development limits, safety, VE transactions, and customer policy links |
@@ -15,7 +16,7 @@ These guides describe the current implementation. A configured preview feature i
 
 ## Current priorities
 
-- Choose whether to keep Stripe or move online sales to Shopify before changing payment infrastructure.
+- Prepare Shopify Basic for online sales on preview; keep physical-product payments closed until price, shipping, and shipment timing are approved.
 - Confirm packed weight, dimensions, shipping origin, carrier, and customer shipping charge.
 - Finish payment, refund, receipt, policy, and fulfillment checks before accepting real preorders.
 - Keep preview records separate from production customers.

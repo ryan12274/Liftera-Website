@@ -29,7 +29,7 @@ LIFTERA's website introduces the Drop Chain lifting-belt attachment, demonstrate
 
 The preview contains a **test-only Stripe preorder checkout** and **moderated customer reviews**. Physical-product payments are not open. The VE purchase link is a separate educational transaction.
 
-Shopify is being evaluated for online sales; no migration has been made. See the [launch guide](docs/preorders.md) for outstanding decisions and checks.
+Shopify Basic has been selected for online sales. Store authorization and the checkout integration are still being prepared; no migration has been completed. Price, shipping charge, and shipment timing are not confirmed. See the [launch guide](docs/preorders.md) for outstanding decisions and checks.
 
 ## Find your way around
 

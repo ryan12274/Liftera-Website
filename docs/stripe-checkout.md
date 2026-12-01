@@ -2,7 +2,7 @@
 
 [All guides](README.md) · [Preorder launch guide](preorders.md)
 
-This is the existing preview implementation. Shopify is being evaluated, but no checkout migration has been made.
+This is the existing legacy test implementation. Shopify Basic has been selected for online sales; see [Shopify preparation](shopify.md). No checkout migration has been completed and no real payments are open. The Stripe test price and date are examples, not confirmed launch terms.
 
 ## Current status
 

@@ -88,7 +88,7 @@
     if (result.refunded) {
      setState('success', 'Your payment has been refunded', 'Reference ' + result.orderReference + '. The refund goes to the original payment method. Contact LIFTERA with questions.');
     } else if (result.testMode) {
-     setState('success', 'Test checkout complete', 'Reference ' + result.orderReference + '. No real payment or reservation. Estimated shipment for real preorders: ' + result.shippingEstimate + '.', 'Start another test');
+     setState('success', 'Test checkout complete', 'Reference ' + result.orderReference + '. No real payment or reservation. Example shipment value (not a confirmed launch date): ' + result.shippingEstimate + '.', 'Start another test');
     } else {
      setState('success', result.needsReview ? 'Payment received. We’re reviewing your order.' : 'Your preorder is confirmed', 'Order ' + result.orderReference + '. Estimated to ship ' + result.shippingEstimate + '. Keep your order reference for questions or cancellation.');
      successLink.textContent = 'Questions or cancellations? Contact LIFTERA ↗';
@@ -113,6 +113,10 @@
  const loadConfig = async () => {
   if (!config) config = await api({action:'config'});
   button.hidden = !config.canCheckout;
+  if (config.testMode) {
+   button.textContent = 'Optional Stripe test checkout →';
+   document.getElementById('preorder-mode-note').textContent = 'Real orders are closed. This optional Stripe test uses example prices and shipment dates, not confirmed launch terms.';
+  }
   if (config.open) {
    button.textContent = 'Preorder Drop Chain →';
    document.getElementById('preorder-availability').textContent = 'Preorders open';
@@ -129,7 +133,7 @@
    continueButton.textContent = 'Continue to secure payment →';
   }
   document.getElementById('preorder-shipping-line').textContent = config.shippingCents === null ? 'Not finalized (test only)' : new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(config.shippingCents/100);
-  document.getElementById('preorder-review-note').textContent = config.testMode ? 'Test mode only. No charge or reservation. Shipping and taxes shown here are not a final quote.' : 'Shipping and applicable taxes are included in the total shown before you pay.';
+  document.getElementById('preorder-review-note').textContent = config.testMode ? 'Legacy Stripe test only. No charge or reservation. The example price, shipment date, shipping, and taxes are not confirmed launch terms.' : 'Shipping and applicable taxes are included in the total shown before you pay.';
   return config;
  };
  const showReview = async () => {
