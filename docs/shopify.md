@@ -12,7 +12,7 @@
 - Shipping charge and carrier are undecided. The earlier packed-weight estimate of 3–5 lb is not a measured shipping weight.
 - Physical-product sales remain closed.
 
-The Shopify admin seen during setup is `https://admin.shopify.com/store/wvbrfa-cs`. Its verified storefront URL and product ID have not yet been obtained. Do not infer a public checkout URL from the admin store handle.
+The Shopify connector was verified on December 1, 2026 for `wvbrfa-cs.myshopify.com` on Basic. Admin: `https://admin.shopify.com/store/wvbrfa-cs`. The website checkout is not connected yet, and no product ID or purchase URL has been verified.
 
 ## Integration approach
 
@@ -39,7 +39,7 @@ Do not publish a $0 product, invent inventory, choose a shipping rate, enable pa
 
 ## Before enabling real checkout
 
-1. Connect the Shopify account and verify the selected store.
+1. Shopify account access is verified. Reconfirm the selected store before making changes.
 2. Prepare the product as a draft and choose a preorder app that supports the intended customer flow. Review any subscription charge and permissions before installing it.
 3. Confirm the final price and a realistic shipment window.
 4. Measure an actual packed sample, confirm origin ZIP, packaging, carrier/service, and customer shipping charge. Restrict the launch area to the lower 48 states and Washington, D.C.

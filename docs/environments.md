@@ -51,7 +51,7 @@ The waitlist and commerce databases are separate. Do not apply the entire migrat
 5. Test the changed pages on preview, including a phone-sized screen when layout changes.
 6. Update `main` only after the owner requests publication.
 
-Main has mobile-performance and favicon work that preview does not fully contain. Preserve its optimized WebP images, `home.css`, font loading, lazy Turnstile, `robots.txt`, favicons, and VE thank-you page when preparing the eventual release. Do not overwrite main with preview's entire file tree.
+The December 1 release combines preview's product and launch work with main's mobile-performance and favicon improvements. Preserve optimized WebP images, `home.css`, font loading, lazy Turnstile, `robots.txt`, favicons, and the VE thank-you page in future releases. Physical-product payments remain closed.
 
 ## Local development
 
