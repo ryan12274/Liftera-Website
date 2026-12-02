@@ -352,3 +352,70 @@ body{background:#101010}
  .brand-product-card:focus-within{border-color:var(--cyan)}
 }
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.brand-product-card:hover .brand-card-image img{transform:scale(1.025)}}
+
+/* One human moment connects the brand to the work behind every rep. */
+.clean-home .brand-home .pursuit-moment{position:relative;isolation:isolate;display:grid;grid-template-columns:1.25fr .8fr;align-items:center;gap:40px 72px;max-width:1180px;margin-block:16px;padding:72px 56px 28px;border:1px solid #354d42;border-radius:10px;overflow:hidden;background:radial-gradient(ellipse at 8% 28%,#1b3730 0,transparent 53%),#101914;scroll-margin-top:24px}
+.pursuit-moment::before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(115deg,transparent 45%,#48d1cc08 45.1%,transparent 70%);pointer-events:none}
+.pursuit-wordmark{position:absolute;z-index:-1;left:-10px;bottom:40px;font:700 clamp(100px,17vw,205px)/.8 var(--font-heading),Impact,sans-serif;letter-spacing:-.04em;color:#fff;opacity:.035;white-space:nowrap;pointer-events:none}
+.pursuit-message{min-width:0;position:relative;z-index:2}
+.pursuit-message>.eyebrow{display:flex;align-items:center;gap:10px;color:#bbd3c6;font-size:9px;letter-spacing:.2em}
+.pursuit-signal{width:6px;height:6px;background:var(--cyan);border-radius:50%;box-shadow:0 0 18px #48d1cc66;flex:none}
+.pursuit-message h2{font-size:clamp(68px,8.5vw,108px);line-height:.99;letter-spacing:-.025em;margin:30px 0}
+.pursuit-title-line{display:block}
+.pursuit-title-line em{font-style:normal;color:var(--cyan)}
+.pursuit-message .pursuit-lead{font-size:19px;line-height:1.75;color:#fff;margin:0 0 16px}
+.pursuit-message .pursuit-belief{font-size:14px;line-height:1.9;color:#bdd0c4;margin:0 0 24px;max-width:35ch}
+.pursuit-message blockquote{font-size:13px;line-height:1.9;color:#bbd0c2;margin:0 0 24px;padding-left:18px;border-left:2px solid #48d1cc77;max-width:45ch}
+.pursuit-message>.text-link{font-size:11px;line-height:1.8;margin:0;min-height:44px;display:inline-flex;align-items:center;gap:12px}
+.pursuit-film{position:relative;min-width:0;margin:0;padding:12px 12px 0;border:1px solid #66847150;border-radius:5px;background:#21352b55;transform:rotate(2deg)}
+.pursuit-film-frame{position:relative;isolation:isolate;overflow:hidden;border-radius:2px;background:#142018}
+.pursuit-film video{display:block;width:100%;height:auto;aspect-ratio:9/14;object-fit:cover;object-position:50% 44%;filter:saturate(.66) contrast(1.05)}
+.pursuit-film-frame::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#07130dcc,transparent 38%,transparent 75%,#07130d66);z-index:1}
+.pursuit-film-label{position:absolute;z-index:2;top:16px;left:14px;right:14px;color:#fff;font-size:8px;letter-spacing:.15em;text-shadow:0 1px 10px #000}
+.pursuit-motion-toggle{position:absolute;z-index:3;left:14px;bottom:14px;display:flex;align-items:center;gap:10px;min-height:44px;padding:10px 14px;background:#101914de;border:1px solid #b7d2c1a0;border-radius:3px;color:#fff;cursor:pointer;font:11px Alata,Arial,sans-serif}
+.pursuit-motion-toggle[hidden]{display:none}
+.pursuit-motion-toggle:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
+.pursuit-motion-icon{font-size:10px;line-height:1;width:10px;text-align:center}
+.pursuit-film figcaption{font-size:11px;line-height:1.8;color:#f0f4f0;padding:14px 2px}
+.pursuit-film figcaption span{font-size:10px;color:#a9c1b2}
+.pursuit-film noscript{font-size:12px;color:#bed5c6}
+.pursuit-bottomline{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:20px;border-top:1px solid #66847155;padding-top:22px;margin-top:4px;color:#a4bbae;font-size:8px;letter-spacing:.17em}
+.pursuit-bottomline::before{content:"";position:absolute;bottom:0;left:0;width:100%;height:2px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);opacity:.5}
+#mission-heading,#mission-title{scroll-margin-top:110px}
+.brand-hero-photo{box-shadow:0 20px 80px -45px #48d1cc30}
+@media(min-width:1000px){.pursuit-message h2{white-space:nowrap}}
+@media(max-width:1000px){
+ .clean-home .brand-home .pursuit-moment{gap:36px;padding:48px 32px 26px}
+ .pursuit-message h2{font-size:clamp(60px,8.8vw,84px)}
+ .pursuit-message .pursuit-lead{font-size:17px}
+}
+@media(max-width:700px){
+ .clean-home .brand-home .pursuit-moment{display:grid;grid-template-columns:1fr;margin:12px 20px;max-width:calc(100% - 40px);padding:34px 24px 22px;gap:30px;scroll-margin-top:16px}
+ .pursuit-message h2{font-size:clamp(58px,15.5vw,88px);margin:24px 0}
+ .pursuit-message .pursuit-lead{font-size:17px}
+ .pursuit-message .pursuit-belief{font-size:13px;max-width:40ch}
+ .pursuit-message blockquote{font-size:12px;margin-bottom:18px}
+ .pursuit-film{transform:none;padding:9px 9px 0;max-width:380px;justify-self:center;width:100%}
+ .pursuit-film video{aspect-ratio:4/5;object-position:50% 45%}
+ .pursuit-wordmark{bottom:70px;font-size:30vw}
+ .pursuit-bottomline{font-size:7px;letter-spacing:.12em;padding-top:18px;gap:12px;margin-top:0}
+ .pursuit-bottomline span:last-child{text-align:right}
+}
+@media(max-width:360px){
+ .clean-home .brand-home .pursuit-moment{padding-inline:18px}
+ .pursuit-message h2{font-size:57px}
+ .pursuit-message>.text-link{font-size:10px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .pursuit-moment.pursuit-enhanced .pursuit-title-line{opacity:.35;transform:translateY(14px);transition:transform .85s cubic-bezier(.2,.7,.2,1),opacity .85s ease}
+ .pursuit-moment.pursuit-active .pursuit-title-line{opacity:1;transform:none}
+ .pursuit-moment.pursuit-active .pursuit-title-line:nth-child(2){transition-delay:.1s}
+ .pursuit-film{transition:transform .75s cubic-bezier(.2,.7,.2,1),border-color .3s ease}
+ .pursuit-active .pursuit-film{transform:rotate(0deg)}
+ .brand-hero-photo{transition:box-shadow .5s ease}
+ .brand-hero-photo:hover{box-shadow:0 20px 90px -40px #48d1cc55}
+}
+@media(prefers-reduced-motion:reduce){
+ .pursuit-moment .pursuit-title-line{opacity:1;transform:none}
+ .pursuit-film{transform:none}
+}
