@@ -10,14 +10,11 @@
  const action = document.getElementById('checkout-action');
  const successLink = document.getElementById('checkout-success-link');
  const heading = document.getElementById('stripe-preview-title');
- const headerLink = document.querySelector('.header-cta');
+ const backLink = document.getElementById('checkout-back-to-product');
  const review = document.getElementById('preorder-review');
  const agreement = document.getElementById('preorder-agreement');
  const continueButton = document.getElementById('preorder-continue');
  let config;
- const originalHeaderContents = headerLink ? [...headerLink.childNodes].map(node => node.cloneNode(true)) : [];
- const originalHeaderLabel = headerLink?.getAttribute('aria-label');
- const originalHeaderHref = headerLink?.getAttribute('href');
  let checkout;
  let loadingStripe;
  let requestId = crypto.randomUUID();
@@ -240,7 +237,6 @@
   document.body.classList.add('checkout-open');
   section.hidden = false;
   button.setAttribute('aria-expanded', 'true');
-  if (headerLink) {headerLink.textContent = '← Back to product'; headerLink.setAttribute('href','#purchase'); headerLink.setAttribute('aria-label','Back to product');}
   window.scrollTo({top:0, behavior:'instant'});
   heading.focus({preventScroll:true});
   if (phase === 'idle' || phase === 'error') showReview();
@@ -250,7 +246,6 @@
   section.hidden = true;
   document.body.classList.remove('checkout-open');
   button.setAttribute('aria-expanded', 'false');
-  if (headerLink) {headerLink.replaceChildren(...originalHeaderContents.map(node => node.cloneNode(true))); headerLink.setAttribute('href', originalHeaderHref); if (originalHeaderLabel === null) headerLink.removeAttribute('aria-label'); else headerLink.setAttribute('aria-label', originalHeaderLabel);}
   button.focus({preventScroll:true});
   window.scrollTo({top:productScroll, behavior:'instant'});
   ownsHistoryEntry = false;
@@ -270,7 +265,7 @@
   }
   showCheckout();
  });
- headerLink?.addEventListener('click', event => {
+ backLink?.addEventListener('click', event => {
   if (!section.hidden) {event.preventDefault(); goBack();}
  });
  action.addEventListener('click', () => {
