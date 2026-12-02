@@ -428,61 +428,81 @@ body{background:#101010}
 @media(max-width:700px){.launch-footer .footer-explore,.launch-footer .footer-contact{grid-column:1/-1}.launch-footer .footer-links{gap:0 28px;max-width:420px}}
 @media(max-width:360px){.pursuit-message h2{font-size:48px}.pursuit-title-line{white-space:nowrap}}
 
-/* Carry the mission's color and confidence into a focused product page. */
-.drop-page .drop-gallery{min-width:0}
-.drop-page .drop-main-photo{position:relative;margin:0 0 18px;padding:14px 14px 0;overflow:hidden;border:1px solid #3f6854;border-radius:8px;background:radial-gradient(ellipse at 20% 0,#244d3e,transparent 65%),#12231a}
-.drop-page .drop-main-photo>img{aspect-ratio:1.18;object-fit:contain;border:0;border-radius:3px;background:#1b2c22}
-.drop-gallery-mark{position:absolute;z-index:1;top:26px;left:26px;background:#10271de6;border:1px solid #718e7b66;color:#e5f2e9;padding:7px 10px;font-size:8px;letter-spacing:.14em;pointer-events:none}
-.drop-page .drop-main-photo figcaption{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0;padding:16px 2px;font-size:11px;color:#c4d7ca}
-.drop-page .drop-main-photo figcaption strong{color:#fff}
-.drop-photo-signature{font:600 20px/1 var(--font-heading),Impact,sans-serif;letter-spacing:.015em;color:var(--cyan);white-space:nowrap}
-.drop-page .drop-thumbnails{gap:12px}
-.drop-page .drop-thumbnails button{border-radius:4px;background:#142019;border-color:#364c3f;color:#c8d6cc}
-.drop-page .drop-thumbnails button[aria-pressed=true]{border-color:var(--cyan);color:var(--cyan);background:#1a3429}
-.drop-page .drop-thumbnails img{border-radius:2px}
-.drop-page .drop-purchase>.eyebrow{color:#abc7b7;letter-spacing:.16em}
-.drop-page .drop-purchase h1{font-size:clamp(52px,6vw,80px);letter-spacing:-.02em;line-height:1.02}
-.drop-page .drop-purchase h1 span{color:var(--cyan)}
-.drop-page .drop-purchase>.trade-tagline{color:#e3eee7}
-.drop-page .primary-ve{position:relative;overflow:hidden;border-color:#39795c;background:radial-gradient(ellipse at 0 0,#245742 0,transparent 80%),#132c20;box-shadow:0 20px 50px -38px #48d1cc55}
-.drop-page .primary-ve::before{content:"";position:absolute;top:0;left:0;width:3px;height:100%;background:var(--cyan);pointer-events:none}
-.drop-page .primary-ve .drop-order-heading h2{color:#e7f8ed}
-.drop-page .primary-ve .channel-tag{color:#8fe4c3}
-.drop-page .primary-ve .trade-price{font-size:40px;letter-spacing:-.015em;margin-bottom:14px}
-.drop-page .primary-ve .trade-price span{color:#bad5c4}
-.drop-page .primary-ve p{color:#c5d9cd}
-.drop-page .primary-ve p strong{color:#fff}
-.drop-page .primary-ve .drop-buy{background:var(--cyan);color:#071b12;border:1px solid var(--cyan);font-size:13px;min-height:50px;letter-spacing:.06em}
-.drop-page .primary-ve .drop-buy:hover{background:#72e3d8;border-color:#72e3d8}
-.drop-page .primary-ve .ve-purchase-help{color:#abcab7}
-.drop-page .primary-ve .ve-purchase-help a{color:#d3f4df;text-decoration:underline;text-underline-offset:3px}
-.drop-page .drop-preorder{border-color:#374d40;background:#121c16;border-radius:6px}
-.drop-page .drop-status{border:1px solid #466c55;background:#1a3022;color:#bfdec9}
-.drop-page .drop-preorder .button-secondary{border-color:#648873;color:#e9f6ee;border-radius:4px}
-.drop-page .drop-preorder .button-secondary:hover{border-color:var(--cyan);color:var(--cyan)}
-.drop-page .drop-more>details{border:1px solid #334d3c;background:#121c16;border-radius:6px;margin-bottom:12px;overflow:hidden}
-.drop-page .drop-more>details>summary{padding:22px 24px;color:#dcebe1;transition:color .2s ease,background .2s ease}
-.drop-page .drop-more>details>summary:hover{color:var(--cyan);background:#1a2b20}
-.drop-page .drop-more>details[open]{border-color:#4a8e69}
-.drop-page .drop-more>details[open]>summary{background:#1b3526;color:var(--cyan)}
-.drop-page .drop-more>details>.drop-panel{padding:24px}
-.drop-page .review-invite{padding:24px;border:1px solid #3d6c50;border-radius:5px;background:radial-gradient(ellipse at 0 0,#214c35,transparent 85%),#17271c}
-.drop-page .review-invite h3{color:#fff}
-.drop-page .review-invite .button{border-color:#66ac85;color:#bdf1d1;border-radius:4px}
-@media(min-width:951px){
- .drop-page .drop-gallery{position:sticky;top:100px}
+/* A quiet product layout keeps the photograph and purchase decision clear. */
+.drop-page .drop-overview{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;padding:8px 0 44px}
+.drop-page .drop-gallery{position:static;display:block;min-width:0}
+.drop-page .drop-main-photo{margin:0;overflow:hidden;background:#171717;border:1px solid #303030;border-radius:5px}
+.drop-page .drop-main-photo>img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:contain;background:#171717;border:0;border-radius:0}
+.drop-page .drop-main-photo figcaption{display:block;font-size:11px;line-height:1.7;color:#b6b6b6;padding:12px 14px;margin:0;border-top:1px solid #303030}
+.drop-page .drop-thumbnails{display:flex;gap:10px;margin:12px 0 0}
+.drop-page .drop-thumbnails[hidden]{display:none}
+.drop-page .drop-thumbnails button{display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 12px;min-height:44px;border-radius:3px;background:transparent;border:1px solid #363636;color:#bfbfbf}
+.drop-page .drop-thumbnails button[aria-pressed=true]{border-color:#a1aaa5;color:#fff;background:#202020}
+.drop-page .drop-thumbnails img{display:block;width:40px;height:30px;margin:0;object-fit:cover;border-radius:1px}
+.drop-page .drop-thumbnails span{padding:0}
+.drop-page .drop-purchase>.eyebrow{font-size:9px;color:#a9a9a9;margin-bottom:14px}
+.drop-page .drop-purchase h1{font-size:clamp(48px,5.5vw,68px);line-height:1.05;letter-spacing:-.015em;margin-bottom:12px;color:#fff}
+.drop-page .drop-purchase>.trade-tagline{font-size:18px;line-height:1.5;color:#e8e8e8;margin:0 0 14px}
+.drop-page .drop-description{font-size:14px;line-height:1.75;color:#bdbdbd;margin:0 0 8px}
+.drop-page .drop-included{font-size:11px;line-height:1.7;color:#a8a8a8;margin:0 0 22px}
+.drop-page .primary-ve{display:block;margin:0 0 28px;padding:22px;border:1px solid #383838;border-radius:5px;background:#181818;box-shadow:none}
+.drop-page .primary-ve .drop-order-heading{margin-bottom:14px}
+.drop-page .primary-ve .drop-order-heading h2{font-size:20px;line-height:1.2;color:#f3f3f3}
+.drop-page .primary-ve .channel-tag{color:#b7b7b7;font-size:10px}
+.drop-page .primary-ve .trade-price{font-size:34px;line-height:1.2;color:#fff;margin:0 0 16px;letter-spacing:0}
+.drop-page .primary-ve .trade-price span{font-size:11px;color:#ababab}
+.drop-page .primary-ve p{font-size:13px;line-height:1.75;color:#bcbcbc}
+.drop-page .primary-ve p strong{color:#eee}
+.drop-page .primary-ve .drop-buy{display:flex;align-items:center;justify-content:center;gap:12px;min-height:48px;margin-top:18px;padding:12px 18px;border:0;border-radius:3px;background:var(--cyan);color:#101815;font-size:12px;letter-spacing:.06em}
+.drop-page .primary-ve .ve-purchase-help{font-size:11px;color:#a9a9a9;margin-top:12px}
+.drop-page .primary-ve .ve-purchase-help a{color:#c5ccc8;text-decoration:underline;text-underline-offset:3px}
+.drop-page .drop-preorder{background:transparent;border:0;border-top:1px solid #333;padding:22px 0 0;border-radius:0}
+.drop-page .drop-preorder .drop-order-heading{margin-bottom:12px}
+.drop-page .drop-preorder .drop-order-heading h2{font-size:20px}
+.drop-page .drop-status{font-size:10px;background:transparent;color:#bdbdbd;border:1px solid #444;padding:4px 7px;border-radius:3px}
+.drop-page .drop-preorder>.trade-price{font:12px/1.6 Alata,Arial,sans-serif;color:#a8a8a8;margin:0 0 8px}
+.drop-page .drop-preorder>.drop-order-note{font-size:12px;color:#b9b9b9;line-height:1.8;margin:0}
+.drop-page .physical-plans{margin:16px 0 4px;padding:0}
+.drop-page .physical-plans>summary{cursor:pointer;min-height:44px;display:list-item;list-style-position:inside;font-size:12px;line-height:1.8;color:#d0d0d0;padding:10px 0}
+.drop-page .physical-plans>div{padding:8px 0 16px}
+.drop-page .physical-plans>div>p{font-size:12px;line-height:1.8;color:#b9b9b9;margin:0 0 16px}
+.drop-page .physical-plans .preorder-highlights{margin:16px 0}
+.drop-page .drop-preorder .button-secondary{background:transparent;color:#ddd;border:1px solid #555;min-height:46px;border-radius:3px;font-size:11px}
+.drop-page .drop-preorder .trade-checkout-note,.drop-page .drop-preorder .checkout-invite-note{font-size:11px;line-height:1.7;color:#a8a8a8}
+.drop-page .drop-updates{margin:18px 0 0}
+.drop-page .drop-more{padding-bottom:0}
+.drop-page .drop-more>details{margin:0;border:0;border-top:1px solid #343434;border-radius:0;background:transparent;overflow:visible}
+.drop-page .drop-more>details:last-child{border-bottom:0}
+.drop-page .drop-more>details>summary{padding:20px 0;font-size:14px;line-height:1.6;color:#ddd;min-height:60px;background:transparent}
+.drop-page .drop-more>details>summary:hover{color:#fff}
+.drop-page .drop-more>details>.drop-panel{padding:8px 0 30px}
+.drop-page .drop-reviews{padding-bottom:48px}
+.drop-page .drop-fit-facts{grid-column:1/-1;padding-top:12px}
+.drop-page .drop-fit-facts .drop-quick-details{margin:0;max-width:800px}
+.drop-page .review-invite{margin-top:24px;padding:24px 0 0;border:0;border-top:1px solid #343434;border-radius:0;background:transparent}
+.drop-page .review-invite h3{font-size:24px;line-height:1.2}
+.drop-page .review-invite .button{background:transparent;border:1px solid #555;border-radius:3px;color:#ddd}
+@media(max-width:800px){
+ .drop-page .drop-overview{grid-template-columns:1fr;gap:26px;padding-bottom:32px}
+ .drop-page .drop-main-photo>img{height:250px;aspect-ratio:auto}
 }
 @media(max-width:600px){
- .drop-page .drop-main-photo{padding:0;margin:0}
- .drop-page .drop-main-photo>img{height:176px;aspect-ratio:auto;object-fit:contain;border-radius:0}
- .drop-page .drop-main-photo figcaption{padding:10px;font-size:11px;line-height:1.6}
- .drop-gallery-mark,.drop-photo-signature{display:none}
- .drop-page .drop-purchase h1{font-size:48px;line-height:1.1}
- .drop-page .primary-ve .trade-price{font-size:34px}
- .drop-page .primary-ve .drop-buy{font-size:13px;min-height:50px}
- .drop-page .drop-more>details>summary{padding:20px 18px;font-size:16px;line-height:1.5}
- .drop-page .drop-more>details>.drop-panel{padding:20px 18px}
- .drop-page .review-invite{padding:20px 18px}
+ .drop-page .drop-overview{gap:24px}
+ .drop-page .drop-main-photo>img{height:200px}
+ .drop-page .drop-main-photo figcaption{font-size:10px;padding:10px 12px}
+ .drop-page .drop-thumbnails{gap:8px;margin-top:8px}
+ .drop-page .drop-thumbnails button{flex:1;font-size:11px;padding:8px}
+ .drop-page .drop-thumbnails img{display:none}
+ .drop-page .drop-purchase h1{font-size:46px}
+ .drop-page .drop-purchase>.trade-tagline{font-size:17px;margin-bottom:12px}
+ .drop-page .drop-description{font-size:13px}
+ .drop-page .drop-included{font-size:10px;margin-bottom:18px}
+ .drop-page .primary-ve{padding:18px;margin-bottom:24px}
+ .drop-page .primary-ve .trade-price{font-size:32px}
+ .drop-page .primary-ve .drop-order-heading{margin-bottom:12px}
+ .drop-page .primary-ve .drop-buy{font-size:12px}
+ .drop-page .drop-preorder{padding-top:20px}
+ .drop-page .drop-more>details>summary{font-size:14px;padding:18px 0}
+ .drop-page .drop-more>details>.drop-panel{padding:8px 0 24px}
 }
-@media(max-width:360px){.drop-page .drop-main-photo>img{height:160px}}
-@media(prefers-reduced-motion:reduce){.drop-page .drop-more>details>summary{transition:none}}
+@media(max-width:360px){.drop-page .drop-main-photo>img{height:180px}.drop-page .drop-purchase h1{font-size:42px}}
