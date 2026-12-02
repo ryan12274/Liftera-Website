@@ -8,11 +8,11 @@
 - Keep the existing Cloudflare website and its design.
 - Build and review the connection on `preview` first.
 - VE marketplace transactions remain separate from physical-product purchases.
-- Price and shipment timing are **unconfirmed**. The earlier $35 and mid-December ideas are examples, not approved launch terms.
+- Price and shipment timing are **unconfirmed for launch**. On December 1 the owner approved $35 USD and mid-December 2026 as temporary draft values only. The Shopify draft has a $35 variant; do not publish or promise the shipment date until reconfirmed.
 - Shipping charge and carrier are undecided. The earlier packed-weight estimate of 3–5 lb is not a measured shipping weight.
 - Physical-product sales remain closed.
 
-The Shopify connector was verified on December 1, 2026 for `wvbrfa-cs.myshopify.com` on Basic. Admin: `https://admin.shopify.com/store/wvbrfa-cs`. The website checkout is not connected yet, and no product ID or purchase URL has been verified.
+The Shopify connector was verified on December 1, 2026 for `wvbrfa-cs.myshopify.com` on Basic. Admin: `https://admin.shopify.com/store/wvbrfa-cs`. The website checkout is not connected yet. Drop Chain was created as an unpublished draft: `gid://shopify/Product/15355433976049` (variant `gid://shopify/ProductVariant/67791552905457`). Its handle is `drop-chain`; do not expose it as a purchase link while it is a draft.
 
 ## Integration approach
 
@@ -33,7 +33,9 @@ Prepare one **draft**, unpublished Drop Chain product:
 - Media: current prototype photo, with a visible prototype disclosure.
 - Compatibility: tested with a lever belt and a standard belt; wider validation continues.
 - Testing: prototype tested at 200 lb; this is not a final safe-load rating or certification.
-- Final price, shipment window, shipping weight/dimensions, stock quantity, and shipping rates: pending.
+- Temporary draft price: $35 USD. Temporary shipment target: mid-December 2026. Both require final confirmation before publication.
+- Shipping weight/dimensions, stock quantity, and shipping rates: pending.
+- Status verified as DRAFT, inventory tracking enabled, no stock quantity asserted. Prototype media was attached and its featured image was verified.
 
 Do not publish a $0 product, invent inventory, choose a shipping rate, enable paid preorders, or promise a date just to complete setup. Set a price only after the owner confirms it, then review shipping and tax totals before launch.
 
@@ -58,3 +60,13 @@ Before the Shopify launch, update or retire the Stripe-specific customer copy an
 
 - [Shopify preorder requirements](https://help.shopify.com/en/manual/products/purchase-options/pre-orders/setup)
 - [Shopify Buy Button channel](https://help.shopify.com/en/manual/online-sales-channels/buy-button)
+
+## Setup audit, December 1, 2026
+
+- Store still uses the name **My Store**. Owner should rename it LIFTERA in Shopify settings before launch.
+- Current installation list contains Messaging and the Shopify connector; no preorder app is installed.
+- Shopify has a General shipping profile with three methods. These were not changed or treated as approved rates. Review zones and charges once an actual package is measured.
+- Only a default privacy policy was returned, referring to My Store. Finalize the store name and customer policies before launch.
+- The connector does not have permission to verify Shopify Payments account status. Do not interpret this as proof that payments are inactive or attempt to bypass that permission restriction.
+- Candidate app: [PreOrder Now WOD](https://apps.shopify.com/preorder-now). Its App Store listing currently offers one preorder product on a free plan. Installation, actual permission review, theme compatibility, and the customer flow still need to be approved and tested. No third-party preorder app was installed.
+- Keep the Cloudflare storefront; initially use a verified Shopify-hosted preorder flow instead of an unsupported Buy Button or checkout iframe.
