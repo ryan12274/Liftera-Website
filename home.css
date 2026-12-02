@@ -616,6 +616,7 @@ footer.launch-footer,.clean-home footer.launch-footer{grid-template-columns:minm
  .clean-home .editorial-faq .faq details{padding:0}
  .clean-home .editorial-faq .faq details[open]{padding-bottom:18px}
  .clean-home .editorial-faq .faq summary{min-height:64px;padding-block:16px;font-size:14px;line-height:1.5}
+ .clean-home .editorial-faq .faq summary::after{top:50%;transform:translateY(-50%)}
  .clean-home .editorial-cta{padding-block:44px}
  .clean-home .editorial-cta h2{font-size:clamp(36px,10vw,48px);line-height:1.15;margin-bottom:18px}
  .clean-home .waitlist-form{margin-top:24px}
