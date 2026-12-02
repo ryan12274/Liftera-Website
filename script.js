@@ -23,47 +23,21 @@ if('IntersectionObserver' in window){
   document.querySelectorAll('.reveal,.reveal-stagger').forEach(el=>el.classList.add('is-visible'));
 }
 
-/* Private product-page launch gate */
-(() => {
-  const gate = document.getElementById('launchGate');
-  const form = document.getElementById('launchUnlockForm');
-  const input = document.getElementById('launchPassword');
-  const error = document.getElementById('launchError');
-  if (!gate || !form) return;
-
-  const passwordHash = 'a300e5762cfb19c51d90e2e97989097b02d55e340ee30e468629e237abc64a6a';
-
-  const hash = async (value) => {
-    const data = new TextEncoder().encode(value);
-    const digest = await crypto.subtle.digest('SHA-256', data);
-    return Array.from(new Uint8Array(digest)).map(b=>b.toString(16).padStart(2,'0')).join('');
-  };
-
-  const unlock = () => {
-    document.body.classList.remove('launch-locked');
-    gate.setAttribute('aria-hidden','true');
-    gate.style.display = 'none';
-    sessionStorage.setItem('liftera-launch-unlocked','1');
-    input.value = '';
-  };
-
-  if (sessionStorage.getItem('liftera-launch-unlocked') === '1') unlock();
-
-  form.addEventListener('submit', async (event) => {
-    event.preventDefault();
-    error.textContent = '';
-    if (await hash(input.value) === passwordHash) {
-      unlock();
-    } else {
-      error.textContent = 'Incorrect password.';
-      input.select();
-    }
-  });
-})();
-
 /* Collapse the mobile menu after choosing a destination. */
 document.querySelectorAll('.mobile-menu').forEach(menu=>{
  menu.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{menu.open=false;}));
  menu.addEventListener('keydown',event=>{if(event.key==='Escape'){menu.open=false;menu.querySelector('summary').focus();}});
 });
 
+
+/* Progressive scroll motion. Content remains visible without JavaScript. */
+(() => {
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+ const targets=document.querySelectorAll('.prototype-gallery-heading,.prototype-media-grid figure,.stage-grid,.editorial-list article,.process-grid>div,.proof-grid,.editorial-cta,.about-mission,.chief-card,.contact-primary,.contact-location,.support-link-grid>a,.support-section,.support-callout');
+ if(reduced.matches||!('IntersectionObserver' in window))return;
+ const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target);}});
+ },{threshold:.06,rootMargin:'0px 0px -20px 0px'});
+ targets.forEach(el=>{el.classList.add('store-reveal');observer.observe(el);});
+ reduced.addEventListener('change',event=>{if(event.matches){observer.disconnect();targets.forEach(el=>el.classList.add('is-visible'));}});
+})();

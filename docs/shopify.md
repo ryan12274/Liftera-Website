@@ -16,11 +16,13 @@ The Shopify connector was verified on December 1, 2026 for `wvbrfa-cs.myshopify.
 
 ## Integration approach
 
-Use a preorder-capable Shopify flow, with the existing Cloudflare product page leading into Shopify's supported storefront/checkout. Verify the chosen preorder app and its supported sales channels before implementation. Shopify's preorder purchase options support the Online Store and Custom Storefront channels; the standard Buy Button channel is not a substitute for that setup.
+For the initial single-product launch, use ordinary Shopify checkout with full payment upfront and manual fulfillment. The owner accepted this approach on December 1 and requested an estimated shipment date range. Shopify permits selling before stock arrives; its dedicated preorder purchase-option features are a separate, app-based route.
 
-Use Shopify-hosted purchase pages for the initial integration if that is the supported path for the chosen app. Confirm the exact product URL from Shopify before connecting it to preview. Do not embed a checkout in an iframe or assume the legacy Stripe integration transfers to Shopify.
+Clearly label the product as a preorder, state the approved shipping range and cancellation terms before purchase, and review the receipt and fulfillment notices. Do not install the pending third-party preorder app for this approach.
 
-Do not change the root domain's Cloudflare nameservers. A branded Shopify subdomain can be considered later if needed.
+Keep the existing Cloudflare website. Verify the actual Shopify product and checkout destinations before adding a purchase link on preview. Do not embed checkout in an iframe or assume the legacy Stripe integration transfers to Shopify.
+
+Do not change the root domain’s Cloudflare nameservers. A branded Shopify subdomain can be considered later if needed.
 
 ## Product draft
 
@@ -42,7 +44,7 @@ Do not publish a $0 product, invent inventory, choose a shipping rate, enable pa
 ## Before enabling real checkout
 
 1. Shopify account access is verified. Reconfirm the selected store before making changes.
-2. Prepare the product as a draft and choose a preorder app that supports the intended customer flow. Review any subscription charge and permissions before installing it.
+2. Keep the existing product in draft while configuring ordinary checkout, full payment, clear preorder disclosures and manual fulfillment. No third-party preorder app is selected.
 3. Confirm the final price and a realistic shipment window.
 4. Measure an actual packed sample, confirm origin ZIP, packaging, carrier/service, and customer shipping charge. Restrict the launch area to the lower 48 states and Washington, D.C.
 5. Complete Shopify payment and payout setup, tax decisions, customer notifications, contact details, and policies. The owner handles banking/identity information.
@@ -68,5 +70,16 @@ Before the Shopify launch, update or retire the Stripe-specific customer copy an
 - Shopify has a General shipping profile with three methods. These were not changed or treated as approved rates. Review zones and charges once an actual package is measured.
 - Only a default privacy policy was returned, referring to My Store. Finalize the store name and customer policies before launch.
 - The connector does not have permission to verify Shopify Payments account status. Do not interpret this as proof that payments are inactive or attempt to bypass that permission restriction.
-- Candidate app: [PreOrder Now WOD](https://apps.shopify.com/preorder-now). Its App Store listing currently offers one preorder product on a free plan. Installation, actual permission review, theme compatibility, and the customer flow still need to be approved and tested. No third-party preorder app was installed.
+- PreOrder Now WOD was evaluated but not installed. The owner accepted the simpler ordinary-checkout approach instead. Its permission request is not an authorization to install it.
 - Keep the Cloudflare storefront; initially use a verified Shopify-hosted preorder flow instead of an unsupported Buy Button or checkout iframe.
+
+## December 1 follow-up decisions
+
+- Owner selected regular checkout with full payment upfront and manual fulfillment. Do not install the pending third-party preorder app.
+- Use an estimated shipping date range; the final range is not yet confirmed.
+- Preorder capacity is undecided. Owner will provide it later. Do not invent stock or enable unlimited preorders.
+- Packaging, measured weight, shipping rates, payment readiness, taxes, notices and final policies remain pending.
+- Shopify draft product stays unpublished, with its tentative $35 price. No live checkout link is added to the public site.
+- VE is a separate educational channel. The owner confirmed its price as **$267.69**, matching the observed VE cart. Do not confuse that with the physical product’s tentative $35 real-money price.
+
+References for the ordinary checkout approach: [selling before stock arrives](https://help.shopify.com/en/manual/inventory-and-locations/setup/selling-when-out-of-stock), [manual fulfillment](https://help.shopify.com/en/manual/checkout-settings/order-processing).

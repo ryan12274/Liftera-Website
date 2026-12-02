@@ -22,3 +22,5 @@ These guides describe the current implementation. A configured preview feature i
 - Keep preview records separate from production customers.
 
 Follow the [contribution workflow](../CONTRIBUTING.md) when changing the site.
+
+- [Website competition preparation](competition.md): verified guide, channel pricing, AI disclosure draft, and submission checks.

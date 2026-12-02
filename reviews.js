@@ -15,7 +15,12 @@
   if(busy)return;busy=true;more.disabled=true;summary.textContent='Loading reviews…';
   try{
    const response=await fetch('/api/reviews?page='+page),data=await response.json();
-   if(!response.ok)throw Error(data.message||'Reviews could not load.');
+   if(!response.ok){
+    document.getElementById('review-write').hidden=true;
+    if(response.status===503){summary.textContent='Online reviews are not available right now. Email Liftera.mn@yahoo.com to share prototype feedback or ask a product question.';more.hidden=true;return;}
+    throw Error('Reviews could not load. Please try again or contact LIFTERA.');
+   }
+   document.getElementById('review-write').hidden=false;
    if(page===0)list.replaceChildren();
    data.reviews.forEach(showReview);loaded=true;
    document.getElementById('reviews-count').textContent=data.count?'('+data.count+')':'';
