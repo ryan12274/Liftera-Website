@@ -217,3 +217,6 @@ body{background:#101010}
  .drop-page .drop-gallery{grid-template-columns:minmax(0,1fr) 60px}
  .drop-page .drop-main-photo>img{height:160px}
 }
+
+.drop-page .primary-ve .trade-price{font-size:36px;line-height:1.2;color:#fff}
+@media(max-width:600px){.drop-page .primary-ve .trade-price{font-size:32px}}

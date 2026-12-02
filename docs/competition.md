@@ -57,4 +57,4 @@ Preview validation completed:
 - Invalid email input is rejected by the signup form and consent remains required. No real signup was submitted during this validation.
 - The shared cart link reaches VE with Drop-chain item 54675656 at $267.69 and quantity one. Checkout reaches VE’s payment-options page with the same item and price. No bank credentials or payment were submitted.
 - AI disclosure remains in these review notes and is absent from customer-facing copy.
-- Production verification remains to be recorded after publication. A completed VE-account transaction by an outside tester and facilitator review of the competition submission remain outstanding.
+- Production deployment and live-page verification are reported at release. A completed VE-account transaction by an outside tester and facilitator review of the competition submission remain outstanding.
