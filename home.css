@@ -559,3 +559,76 @@ footer.launch-footer,.clean-home footer.launch-footer{grid-template-columns:minm
 .launch-footer .footer-legal{flex-wrap:wrap;row-gap:8px}
 .launch-footer .footer-disclaimer{width:100%;margin:0;color:#a8b0aa;font-size:12px;line-height:1.8}
 .launch-footer .footer-disclaimer a{text-decoration:underline;text-underline-offset:3px}
+
+/* Mobile homepage: clear product overview, compact demos, comfortable reading. */
+.mobile-media-hint{display:none}
+.prototype-media-grid:focus-visible{outline:2px solid var(--cyan);outline-offset:5px}
+@media(max-width:800px){
+ .clean-home .site-header{height:68px;padding-inline:20px;gap:16px}
+ .clean-home .site-header .brand img{width:114px}
+ .clean-home .site-header>.header-cta{display:none}
+ .clean-home .mobile-menu summary{min-height:44px;min-width:76px;padding:10px 14px;border:1px solid #3a403c;border-radius:4px;text-align:center;font-size:13px}
+ .clean-home .mobile-menu nav{padding:10px 20px 16px}
+ .clean-home .mobile-menu nav a{min-height:48px;display:flex;align-items:center;border-bottom:1px solid #2b302c}
+ .clean-home .editorial-home>section{padding-inline:20px;scroll-margin-top:84px}
+ .clean-home .trade-hero{padding-block:24px 36px;gap:16px}
+ .clean-home .trade-intro .eyebrow{font-size:10px;letter-spacing:.16em;margin:0 0 10px}
+ .clean-home .trade-intro h1{font-size:clamp(42px,12.5vw,64px);line-height:1.08;margin-bottom:10px}
+ .clean-home .trade-intro .trade-tagline{font-size:18px;line-height:1.5;margin-bottom:10px}
+ .clean-home .trade-intro .trade-description{font-size:14px;line-height:1.6;margin:0;max-width:36ch}
+ .clean-home .trade-photo{border-radius:8px}
+ .clean-home .trade-photo picture{display:block;background:#191c1a}
+ .clean-home .trade-photo img{width:100%;height:auto;max-height:240px;aspect-ratio:1600/1067;object-fit:contain}
+ .clean-home .trade-photo figcaption{padding:9px 12px;font-size:11px;line-height:1.6}
+ .clean-home .trade-physical h2{font-size:20px;line-height:1.3;margin:2px 0 0}
+ .clean-home .trade-physical>.button{margin-top:10px;min-height:50px;align-items:center;font-size:13px;border-radius:4px}
+ .clean-home .trade-physical p{font-size:13px;line-height:1.65;margin:12px 0 4px}
+ .clean-home .trade-physical>.text-link{min-height:44px;display:inline-flex;align-items:center;padding:6px 0;font-size:12px}
+ .clean-home .trade-purchase{margin:20px 0;padding:18px;border:1px solid #303632;border-radius:8px;background:#151917}
+ .trade-ve-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:12px}
+ .clean-home .trade-ve-heading .eyebrow{font-size:9px;letter-spacing:.1em;max-width:12ch;margin:0}
+ .clean-home .trade-ve-heading .trade-price{font-size:28px;margin:0;text-align:right}
+ .clean-home .trade-ve-heading .trade-price span{display:block;font-size:10px;margin:3px 0 0}
+ .clean-home .trade-context{font-size:12px;line-height:1.7;margin:0 0 14px}
+ .clean-home .trade-purchase .button{min-width:0;min-height:46px;align-items:center;font-size:13px;border-radius:4px}
+ .clean-home .trade-checkout-note{font-size:12px;line-height:1.75;margin-top:12px}
+ .clean-home .trade-copy>.text-link{min-height:44px;display:inline-flex;align-items:center;font-size:12px}
+ .clean-home .prototype-gallery{padding-block:36px}
+ .clean-home .prototype-gallery-heading{margin-bottom:18px}
+ .clean-home .prototype-gallery-heading h2{font-size:32px;line-height:1.15;margin-bottom:14px}
+ .clean-home .prototype-gallery-heading>p:last-child{font-size:14px;line-height:1.7;margin:0}
+ .mobile-media-hint{display:flex;justify-content:space-between;gap:12px;margin:0 0 12px;color:#aeb9b2;font-size:11px;line-height:1.6}
+ .mobile-media-hint span{color:var(--cyan);font-size:16px}
+ .clean-home .prototype-media-grid{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,82%);gap:14px;max-width:none;margin:0 -20px;padding:0 20px 14px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:20px;scrollbar-width:thin;scrollbar-color:#51645a #1a211c}
+ .clean-home .prototype-media-grid figure{scroll-snap-align:start;border-radius:8px}
+ .clean-home .prototype-media-grid video,.clean-home .prototype-media-grid img{width:100%;height:280px;max-height:none;aspect-ratio:auto;object-fit:contain}
+ .clean-home .prototype-media-grid figcaption{padding:16px}
+ .clean-home .prototype-media-grid h3{font-size:22px;line-height:1.2;margin-bottom:8px}
+ .clean-home .prototype-media-grid figcaption p{font-size:12px;line-height:1.7}
+ .clean-home .prototype-disclosure{font-size:12px;line-height:1.75;margin:18px 0 12px}
+ .clean-home .editorial-product-stage,.clean-home .editorial-feature,.clean-home .editorial-process,.clean-home .editorial-proof,.clean-home .editorial-faq{padding-block:40px}
+ .clean-home .stage-grid,.clean-home .editorial-feature,.clean-home .editorial-faq,.clean-home .proof-grid{gap:24px}
+ .clean-home .stage-copy h2,.clean-home .feature-intro h2,.clean-home .process-heading h2,.clean-home .proof-copy h2,.clean-home .editorial-faq h2{font-size:32px;line-height:1.15;margin-bottom:18px}
+ .clean-home .editorial-list article{padding-block:22px}
+ .clean-home .process-grid{gap:22px 18px;margin-top:24px}
+ .clean-home .process-grid h3{margin-top:16px}
+ .clean-home .proof-photo img{width:100%;height:auto}
+ .clean-home .editorial-faq .faq summary{min-height:60px;font-size:14px;line-height:1.5}
+ .clean-home .editorial-cta{padding-block:44px}
+ .clean-home .editorial-cta h2{font-size:clamp(36px,10vw,48px);line-height:1.15;margin-bottom:18px}
+ .clean-home .waitlist-form{margin-top:24px}
+ .clean-home .waitlist-form input[type=email]{min-height:52px;border-radius:4px}
+ .clean-home .waitlist-form button{min-height:50px;border-radius:4px}
+ .clean-home footer.launch-footer{padding:36px 20px 20px;column-gap:20px;row-gap:24px}
+ .clean-home .launch-footer .footer-legal{gap:16px;justify-content:flex-start}
+ .clean-home .ve-educational-disclaimer{padding-inline:20px}
+}
+@media(max-width:360px){
+ .clean-home .trade-photo img{max-height:196px}
+ .clean-home .trade-physical>.button{font-size:12px;padding-inline:10px}
+ .clean-home .process-grid{grid-template-columns:1fr;gap:16px}
+ .clean-home .process-grid h3{margin-top:10px}
+ .clean-home .process-grid p{margin-bottom:0}
+ .clean-home footer.launch-footer{grid-template-columns:1fr}
+ .clean-home .launch-footer .footer-brand{grid-column:auto}
+}
