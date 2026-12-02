@@ -19,7 +19,8 @@ Do not replace production settings with preview settings, copy preview subscribe
 | --- | --- | --- |
 | `WAITLIST_DB` | D1 binding | Private signup records |
 | `TURNSTILE_SECRET` | Encrypted secret | Server verification for signup and review forms |
-| `ORDERS_DB` | D1 binding | Order ledger, webhook events, and moderated reviews |
+| `ORDERS_DB` | D1 binding | Order ledger and webhook events |
+| `REVIEWS_DB` | D1 binding | Separate moderated product review storage |
 | `STRIPE_SECRET_KEY` | Encrypted secret | Server-side Stripe requests |
 | `STRIPE_PUBLISHABLE_KEY` | Variable | Stripe's browser integration |
 | `STRIPE_WEBHOOK_SECRET` | Encrypted secret | Verification of Stripe webhook signatures |
@@ -38,7 +39,8 @@ Run migrations only against the intended database:
 | --- | --- |
 | [0001_waitlist.sql](../migrations/0001_waitlist.sql) | `WAITLIST_DB` |
 | [0002_preorders.sql](../migrations/0002_preorders.sql) | `ORDERS_DB` |
-| [0003_product_reviews.sql](../migrations/0003_product_reviews.sql) | `ORDERS_DB` |
+| [0003_product_reviews.sql](../migrations/0003_product_reviews.sql) | `REVIEWS_DB` |
+| [0004_review_sample_disclosure.sql](../migrations/0004_review_sample_disclosure.sql) | `REVIEWS_DB` |
 
 The waitlist and commerce databases are separate. Do not apply the entire migrations folder indiscriminately to either database. Do not commit database files, customer exports, or secret values.
 
@@ -51,7 +53,7 @@ The waitlist and commerce databases are separate. Do not apply the entire migrat
 5. Test the changed pages on preview, including a phone-sized screen when layout changes.
 6. Update `main` only after the owner requests publication.
 
-The December 1 release combines preview's product and launch work with main's mobile-performance and favicon improvements. Preserve optimized WebP images, `home.css`, font loading, lazy Turnstile, `robots.txt`, favicons, and the VE thank-you page in future releases. Physical-product payments remain closed.
+Main has mobile-performance and favicon work that preview does not fully contain. Preserve its optimized WebP images, `home.css`, font loading, lazy Turnstile, `robots.txt`, favicons, and VE thank-you page when preparing the eventual release. Do not overwrite main with preview's entire file tree.
 
 ## Local development
 

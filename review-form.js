@@ -8,7 +8,7 @@
   securityPromise=new Promise((resolve,reject)=>{
    const timeout=setTimeout(()=>{securityPromise=null;reject(Error('The security check took too long. Please reload and try again.'));},20000);
    const ready=()=>{
-    try{if(widget===undefined)widget=window.turnstile.render('#review-turnstile',{sitekey:'0x4AAAAAAF1OpIwAiZ1GFxTO',action:'review',theme:'dark',size:'flexible'});clearTimeout(timeout);resolve();}
+    try{if(widget===undefined)widget=window.turnstile.render('#review-turnstile',{sitekey:'0x4AAAAAAF1OpIwAiZ1GFxTO',action:'review',theme:'dark',size:'compact'});clearTimeout(timeout);resolve();}
     catch{clearTimeout(timeout);securityPromise=null;reject(Error('The security check could not start. Please reload and try again.'));}
    };
    if(window.turnstile){ready();return;}

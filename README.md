@@ -27,7 +27,7 @@ LIFTERA's website introduces the Drop Chain lifting-belt attachment, demonstrate
 | [Production](https://liftera.shop/) | `main` | Published website |
 | [Preview](https://preview.lifterashop.pages.dev/) | `preview` | Changes to review before publishing |
 
-The preview contains a **test-only Stripe preorder checkout** and **moderated customer reviews**. Physical-product payments are not open. The VE purchase link is a separate educational transaction.
+The preview contains a **test-only Stripe preorder checkout**. **Moderated product reviews** work on both sites, using separate review databases. Physical-product payments are not open. The VE purchase link is a separate educational transaction.
 
 Shopify Basic has been selected for online sales. Store authorization and the checkout integration are still being prepared; no migration has been completed. Price, shipping charge, and shipment timing are not confirmed. See the [launch guide](docs/preorders.md) for outstanding decisions and checks.
 
@@ -37,6 +37,7 @@ Shopify Basic has been selected for online sales. Store authorization and the ch
 | --- | --- |
 | `index.html` | Homepage |
 | `drop-chain.html` | Product, purchasing options, and reviews |
+| `review.html` | Shareable customer and prototype review form |
 | `about.html`, `supporters.html` | Team and supporters |
 | `privacy.html`, `preorder-policy.html` | Customer policies |
 | Root CSS and JavaScript files | Shared styling, page behavior, checkout, and forms |
