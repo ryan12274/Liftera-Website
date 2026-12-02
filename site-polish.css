@@ -220,3 +220,135 @@ body{background:#101010}
 
 .drop-page .primary-ve .trade-price{font-size:36px;line-height:1.2;color:#fff}
 @media(max-width:600px){.drop-page .primary-ve .trade-price{font-size:32px}}
+
+/* Brand introduction and an expandable product collection. */
+.clean-home .brand-home>section{padding-block:72px;border-bottom:1px solid #303632}
+.clean-home .brand-home .brand-hero{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;padding-block:64px}
+.brand-hero-copy{min-width:0}
+.brand-hero h1{font-size:clamp(56px,6.8vw,88px);line-height:1.04;letter-spacing:-.015em}
+.brand-hero h1 span{color:var(--cyan)}
+.brand-hero-copy>p:not(.eyebrow){font-size:15px;line-height:1.8;color:#bdc8c1;max-width:46ch}
+.brand-hero-copy .brand-lead{font-size:20px;color:#fff;margin:26px 0 12px}
+.brand-actions{display:flex;align-items:center;flex-wrap:wrap;gap:16px 24px;margin-top:28px}
+.brand-actions .button{display:inline-flex;align-items:center;justify-content:center;gap:16px;min-height:50px;border-radius:4px;background:var(--cyan);color:#101713}
+.brand-actions .text-link{margin:0;font-size:12px}
+.brand-hero-photo{margin:0;background:#171c19;border:1px solid #354139;border-radius:8px;overflow:hidden;position:relative}
+.brand-hero-photo img{display:block;width:100%;height:auto;aspect-ratio:1.25;object-fit:contain;background:#171c19}
+.brand-hero-photo figcaption{display:flex;justify-content:space-between;gap:16px;padding:16px;color:#b5c0b9;font-size:10px;line-height:1.8;border-top:1px solid #354139}
+.brand-hero-photo figcaption span:first-child{color:var(--cyan);letter-spacing:.1em;white-space:nowrap}
+.brand-purpose>h2,.brand-section-heading h2{font-size:clamp(34px,4.7vw,56px);line-height:1.12}
+.brand-purpose .mission-tagline{font-size:19px;line-height:1.8;color:#c2cec5;max-width:60ch;margin:24px 0 40px}
+.brand-values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #354038}
+.brand-values article{padding:28px 28px 0 0;min-width:0}
+.brand-values article+article{padding-left:28px;border-left:1px solid #303632}
+.brand-values article>span{color:var(--cyan);font-size:11px}
+.brand-values h3{font-size:26px;line-height:1.2;margin:24px 0 16px}
+.brand-values p{font-size:14px;line-height:1.8;color:#b8c4bc;margin:0}
+.brand-section-heading{display:flex;align-items:end;justify-content:space-between;gap:32px;margin-bottom:32px}
+.brand-section-heading>p{max-width:30ch;color:#b8c4bc;font-size:14px;line-height:1.8;margin:0}
+.brand-product-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:28px}
+.brand-product-card{display:grid;grid-template-columns:1fr 1fr;min-width:0;background:#171c19;border:1px solid #354139;border-radius:8px;overflow:hidden}
+.brand-card-image{display:flex;align-items:center;overflow:hidden;background:#1d211f}
+.brand-card-image img{display:block;width:100%;height:auto;object-fit:contain}
+.brand-card-copy{padding:40px;align-self:center}
+.brand-card-copy h3{font-size:42px;line-height:1.15}
+.brand-card-copy>p:not(.eyebrow){font-size:14px;line-height:1.8;color:#c0cbc3;margin:18px 0}
+.brand-card-copy .brand-availability{font-size:12px!important;color:#9fafa4!important}
+.brand-card-copy .text-link{margin-bottom:0;min-height:44px;display:inline-flex;align-items:center}
+.brand-home .editorial-proof .proof-photo{border-radius:8px;overflow:hidden}
+.brand-home .editorial-faq h2{font-size:clamp(34px,4vw,48px);line-height:1.15}
+/* The team and the work behind the product. */
+.about-page .about-hero{grid-template-columns:1fr 1.1fr;max-width:1180px;margin:auto;padding-inline:32px;align-items:center}
+.about-page .about-hero h1{font-size:clamp(48px,5.8vw,74px);line-height:1.08}
+.about-page .about-hero h1 span{color:var(--cyan)}
+.about-hero .text-link{font-size:12px;line-height:1.8}
+.about-team-hero{position:relative;margin:0;border:1px solid #354139;border-radius:8px;overflow:hidden;background:#171c19;transform:rotate(1deg)}
+.about-team-hero img{display:block;width:100%;height:auto}
+.about-team-hero figcaption{font-size:11px;line-height:1.7;color:#bdc8c1;padding:16px 20px}
+.about-photo-label{position:absolute;top:16px;left:16px;font-size:9px;letter-spacing:.13em;background:#101710e8;border:1px solid #658170;color:#fff;padding:8px 12px}
+.about-page .about-mission{border-top:1px solid #303632}
+.journey-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.journey-list>li{display:grid;grid-template-columns:36px 1fr;gap:20px;border:1px solid #354139;border-radius:6px;padding:28px;background:#151a17;min-width:0}
+.journey-number{font:600 26px/1.2 var(--font-heading),Impact,sans-serif;color:var(--cyan)}
+.journey-list .eyebrow{font-size:9px;margin-bottom:12px}
+.journey-list h3{font-size:28px;line-height:1.2}
+.journey-list p:last-child{font-size:14px;line-height:1.8;color:#b8c4bc;margin:18px 0 0}
+#team{scroll-margin-top:110px}
+.about-page .chief-grid{gap:20px;border:0}
+.about-page .chief-card{border:1px solid #354139!important;border-radius:6px;background:#151a17;padding:28px}
+.about-page .chief-card .chief-initials{display:grid;place-items:center;width:48px;height:48px;border:1px solid #4b6253;border-radius:50%;font:500 18px/1 var(--font-heading),Impact,sans-serif;letter-spacing:.06em;color:var(--cyan)}
+.about-page .chief-card h3{margin-top:20px}
+/* One stable, shareable review destination. */
+.review-page .support-intro{max-width:720px}
+.review-layout{display:grid;grid-template-columns:minmax(0,700px) 1fr;gap:48px;align-items:start}
+.review-form-card{border:1px solid #354139;background:#151a17;border-radius:8px;padding:30px;min-width:0}
+.review-form-card #review-form{margin-top:0}
+.review-form-card fieldset{border:0;margin:0;padding:0;min-width:0}
+.review-form-card #review-form label:not(.review-consent){margin-top:20px}
+.review-form-card #review-form .review-consent{display:flex;margin:20px 0}
+.review-form-card .review-consent span{min-width:0}
+.review-form-card .review-form-note{font-size:12px}
+.review-form-card #review-form :focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.review-aside{padding-block:20px}
+.review-aside h2,.review-confirmation h2{font-size:30px;line-height:1.2}
+.review-aside p,.review-confirmation p{font-size:14px;line-height:1.8;color:#bbc8bf}
+.review-aside a,.review-confirmation a{color:var(--cyan);text-decoration:underline;text-underline-offset:4px}
+.review-aside p+p{padding-top:16px;border-top:1px solid #354139}
+.review-confirmation[hidden],.review-page #review-form[hidden]{display:none}
+.review-confirmation{padding:20px 0}
+.review-invite{padding-top:24px;border-top:1px solid #354139;margin-top:24px}
+.review-invite h3{font-size:26px;line-height:1.2}
+.review-invite p{max-width:65ch;color:#b8c4bc;font-size:14px;line-height:1.8}
+.review-invite .button{min-height:48px;display:inline-flex;align-items:center;gap:16px}
+.drop-panel .faq summary{padding-right:30px}
+.drop-panel .faq p{font-size:14px;line-height:1.8;color:#bac6be}
+.drop-panel .faq a{color:var(--cyan);text-decoration:underline;text-underline-offset:4px}
+@media(min-width:1000px){.brand-product-grid:has(>.brand-product-card:nth-child(2)) .brand-product-card{grid-template-columns:1fr}.brand-product-grid:has(>.brand-product-card:nth-child(2)) .brand-card-image img{max-height:320px}}
+@media(max-width:850px){
+ .clean-home .brand-home .brand-hero{grid-template-columns:1fr;gap:28px;padding-block:40px}
+ .brand-hero h1{font-size:clamp(50px,9vw,72px)}
+ .brand-hero-photo img{aspect-ratio:2;height:auto;max-height:300px}
+ .brand-hero-photo{transform:none}
+ .about-page .about-hero{grid-template-columns:1fr;gap:32px;padding:40px 20px}
+ .about-page .about-hero h1{font-size:clamp(48px,9vw,68px)}
+ .about-team-hero{transform:none;max-width:650px}
+ .journey-list{grid-template-columns:1fr}
+ .review-layout{grid-template-columns:1fr;gap:20px}
+ .review-aside{max-width:65ch}
+}
+@media(max-width:600px){
+ .clean-home .brand-home>section{padding-block:44px}
+ .clean-home .brand-home .brand-hero{padding-block:30px 36px;gap:24px}
+ .brand-hero h1{font-size:clamp(45px,11.8vw,66px)}
+ .brand-hero-copy>p:not(.eyebrow){font-size:14px;line-height:1.75}
+ .brand-hero-copy .brand-lead{font-size:18px!important;margin-top:20px}
+ .brand-actions{gap:12px;margin-top:22px}
+ .brand-actions .button{font-size:11px;padding-inline:16px}
+ .brand-actions .text-link{font-size:11px;min-height:44px;display:flex;align-items:center}
+ .brand-hero-photo img{height:180px;aspect-ratio:auto;object-fit:contain}
+ .brand-hero-photo figcaption{display:block;padding:10px 14px;font-size:10px}
+ .brand-hero-photo figcaption span{display:block}
+ .brand-values{grid-template-columns:1fr}
+ .brand-values article,.brand-values article+article{padding:24px 0;border-left:0;border-bottom:1px solid #303632}
+ .brand-values h3{margin:12px 0}
+ .brand-purpose .mission-tagline{font-size:17px;margin-bottom:24px}
+ .brand-section-heading{display:block}
+ .brand-section-heading>p{margin-top:20px}
+ .brand-product-card{grid-template-columns:1fr}
+ .brand-card-image img{height:210px;object-fit:contain}
+ .brand-card-copy{padding:24px}
+ .brand-card-copy h3{font-size:36px}
+ .journey-list>li{padding:22px 18px;gap:12px;grid-template-columns:30px 1fr}
+ .journey-list h3{font-size:25px}
+ .about-page .chief-grid{gap:16px}
+ .review-form-card{padding:22px 18px}
+ .review-form-card .review-form-row{grid-template-columns:1fr;gap:0}
+ .review-form-card #review-form button{width:100%;font-size:12px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .brand-hero h1{animation:liftera-enter .65s cubic-bezier(.2,.7,.2,1) both}
+ .brand-hero-photo,.about-team-hero{animation:liftera-enter .75s .1s cubic-bezier(.2,.7,.2,1) both}
+ .brand-card-image img{transition:transform .4s ease}
+ .brand-product-card:focus-within{border-color:var(--cyan)}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.brand-product-card:hover .brand-card-image img{transform:scale(1.025)}}

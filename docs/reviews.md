@@ -1,57 +1,35 @@
-# Customer product reviews
+# Drop Chain reviews
 
-[All guides](README.md)
+Public review form: https://liftera.shop/review
+Published reviews: https://liftera.shop/drop-chain#product-reviews
 
-On preview only until the launch release is approved.
+Use the review form link on the existing shipping card and when inviting prototype testers. Ask for an honest review, regardless of rating. Do not offer rewards for positive reviews. Testers select prototype/prelaunch experience and disclose a free sample when applicable. Staff or affiliates should state their relationship in their written review.
 
-## Storage and public display
+## Storage and moderation
 
-Uses `ORDERS_DB`, with separate databases for Preview and Production. Apply [0003_product_reviews.sql](../migrations/0003_product_reviews.sql) to the intended commerce database.
+Cloudflare Pages project: lifterashop. REVIEWS_DB has separate environment bindings:
+- Production: liftera-reviews-production (076a22a6-bcde-46a1-8b41-484db9eddca1)
+- Preview: liftera-reviews-preview (4fd8b0f3-1b0b-45a7-b68d-be88764e7f36)
 
-Submissions are **pending by default**. Only approved rows for the current environment are public. No sample reviews are seeded, no verified-purchase badges are assigned, and no review structured data is generated.
+Both contain only the review schema from migrations 0003 and 0004. Existing waitlist and commerce databases are not used by the reviews endpoint. Preview reviews are not moved to production.
 
-Name, stars, experience type, body, and publication date become public after approval. The form collects no email or card/address details.
+Every submission starts pending. No review appears until approved. There is no public admin endpoint. In Cloudflare D1, open the production review database and use Explore Data or Console to inspect pending records. Check for relevance, spam, private information, and disclosure of a free sample or company connection. Do not reject a review for being critical. Ratings are not automatically labeled as verified purchases.
 
-The product page shows six reviews at a time with **Load more**. The average uses all approved reviews in the environment. An empty review list shows no aggregate star rating.
-
-## Moderation in Cloudflare D1
-
-Use the correct environment's commerce database.
-
-### Read pending entries
-
-```sql
-SELECT id, display_name, rating, body, experience, created_at
-FROM product_reviews
-WHERE status = 'pending'
-ORDER BY created_at;
-```
-
-### Approve a review
-
-Check authenticity, personal details, relevance, abuse, and whether the experience is with a prototype or physical product. Replace the placeholder with the actual review ID.
+Approve a specific review by setting status to approved and published_at to the current UTC timestamp. The following is an example only; replace the placeholder ID after reviewing that record:
 
 ```sql
 UPDATE product_reviews
 SET status = 'approved',
-    published_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now')
-WHERE id = 'REPLACE_WITH_REVIEW_ID';
+    published_at = strftime('%Y-%m-%dT%H:%M:%fZ','now')
+WHERE id = 'REPLACE_WITH_REVIEW_ID' AND status = 'pending' AND test_mode = 0;
 ```
 
-### Hide a review
+To unpublish a review reversibly, set its status to hidden. Do not delete records merely to unpublish them. Public totals and averages include approved reviews only. Handle correction or removal requests through Liftera.mn@yahoo.com.
 
-Use this for re-review or a removal request.
+## Spam controls and privacy
 
-```sql
-UPDATE product_reviews
-SET status = 'hidden'
-WHERE id = 'REPLACE_WITH_REVIEW_ID';
-```
+Same-origin submissions, Cloudflare Turnstile action review, field validation, a hidden honeypot, and daily duplicate detection protect the form. No reviewer email or raw IP is stored. The public response omits moderation and duplicate identifiers. Turnstile is loaded only on the dedicated form after interaction.
 
-Do not reject a review merely because its rating is negative. Do not present prototype comments as purchased-product feedback. Test submissions remain in preview and must never be copied into production.
+## Verification
 
-## Spam controls
-
-Cloudflare Turnstile action `review`, same-origin checks, payload limits, and duplicate suppression with a daily hashed request identifier reduce spam.
-
-Distinct reviewers on the same school or household network can submit independently. Repeated name/content submissions on the same day and network do not add another rating.
+Automated tests cover pending moderation, approved-only averages, free-sample disclosure, input validation, same-origin enforcement, Turnstile scope, duplicate handling, and independent review storage. A real human submission remains the final check of the live Turnstile flow; do not submit invented testimonials.

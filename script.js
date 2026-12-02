@@ -33,7 +33,7 @@ document.querySelectorAll('.mobile-menu').forEach(menu=>{
 /* Progressive scroll motion. Content remains visible without JavaScript. */
 (() => {
  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
- const targets=document.querySelectorAll('.prototype-gallery-heading,.prototype-media-grid figure,.stage-grid,.editorial-list article,.process-grid>div,.proof-grid,.editorial-cta,.about-mission,.chief-card,.contact-primary,.contact-location,.support-link-grid>a,.support-section,.support-callout');
+ const targets=document.querySelectorAll('.prototype-gallery-heading,.prototype-media-grid figure,.stage-grid,.editorial-list article,.process-grid>div,.proof-grid,.editorial-cta,.about-mission,.chief-card,.contact-primary,.contact-location,.support-link-grid>a,.support-section,.support-callout,.brand-values article,.brand-section-heading,.brand-product-card,.brand-purpose>h2,.journey-list>li');
  if(reduced.matches||!('IntersectionObserver' in window))return;
  const observer=new IntersectionObserver(entries=>{
   entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target);}});
