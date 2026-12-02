@@ -15,7 +15,8 @@
  const agreement = document.getElementById('preorder-agreement');
  const continueButton = document.getElementById('preorder-continue');
  let config;
- const originalHeaderText = headerLink?.textContent;
+ const originalHeaderContents = headerLink ? [...headerLink.childNodes].map(node => node.cloneNode(true)) : [];
+ const originalHeaderLabel = headerLink?.getAttribute('aria-label');
  const originalHeaderHref = headerLink?.getAttribute('href');
  let checkout;
  let loadingStripe;
@@ -239,7 +240,7 @@
   document.body.classList.add('checkout-open');
   section.hidden = false;
   button.setAttribute('aria-expanded', 'true');
-  if (headerLink) {headerLink.textContent = '← Back to product'; headerLink.setAttribute('href','#purchase');}
+  if (headerLink) {headerLink.textContent = '← Back to product'; headerLink.setAttribute('href','#purchase'); headerLink.setAttribute('aria-label','Back to product');}
   window.scrollTo({top:0, behavior:'instant'});
   heading.focus({preventScroll:true});
   if (phase === 'idle' || phase === 'error') showReview();
@@ -249,7 +250,7 @@
   section.hidden = true;
   document.body.classList.remove('checkout-open');
   button.setAttribute('aria-expanded', 'false');
-  if (headerLink) {headerLink.textContent = originalHeaderText; headerLink.setAttribute('href', originalHeaderHref);}
+  if (headerLink) {headerLink.replaceChildren(...originalHeaderContents.map(node => node.cloneNode(true))); headerLink.setAttribute('href', originalHeaderHref); if (originalHeaderLabel === null) headerLink.removeAttribute('aria-label'); else headerLink.setAttribute('aria-label', originalHeaderLabel);}
   button.focus({preventScroll:true});
   window.scrollTo({top:productScroll, behavior:'instant'});
   ownsHistoryEntry = false;

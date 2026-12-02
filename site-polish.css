@@ -525,3 +525,16 @@ body{background:#101010}
  .drop-page .physical-actions .button-secondary{font-size:11px}
  .drop-page .drop-physical-section .physical-plans{margin-top:-8px}
 }
+
+/* Preview controls stay secondary; returning restores the compact cart icon. */
+.drop-page .physical-actions #start-checkout:not([hidden]){background:transparent;color:#bcbcbc;border:0;border-radius:0;font-size:11px;min-height:36px;justify-content:flex-start;padding:6px 0;text-decoration:underline;text-underline-offset:4px}
+.drop-page.checkout-open .site-header>.ve-cart-link{width:auto;max-width:180px;padding:10px 14px;font-size:12px}
+.drop-page.checkout-open .ve-cart-link::after{display:none}
+@media(max-width:600px){
+ .drop-page .product-breadcrumb{padding-block:14px}
+ .drop-page .drop-overview{gap:20px}
+ .drop-page .drop-main-photo>img{height:180px}
+ .drop-page .drop-purchase h1{font-size:44px}
+ .drop-page .drop-included{font-size:11px}
+}
+@media(max-width:360px){.drop-page .drop-purchase h1{font-size:42px}}
