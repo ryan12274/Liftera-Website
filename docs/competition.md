@@ -47,4 +47,14 @@ Sources and materials to acknowledge where required:
 
 ## Validation record
 
-To be filled after the final preview and production checks. Do not call this competition-ready solely because deployment passes.
+Preview validation completed:
+- JavaScript/JSON checks and 385 local file references passed. Duplicate IDs, internal fragments and the required educational notice were checked on all 13 HTML pages.
+- All ten existing checkout, payment-gating, webhook, storage and review-moderation tests passed.
+- Phone-sized layouts checked at 320 and 390 pixels, with desktop checked at 1280 pixels. No page-wide horizontal overflow was found in the reviewed views.
+- Mobile menu opens, closes after navigation, and exposes Contact and the actual VE cart.
+- Product gallery selection swaps the main photo and selected state. The available VE purchase is shown before the closed physical preorder section.
+- Preview reviews load an honest empty state, with no fabricated ratings. The form is unavailable until the review service responds successfully.
+- Invalid email input is rejected by the signup form and consent remains required. No real signup was submitted during this validation.
+- The shared cart link reaches VE with Drop-chain item 54675656 at $267.69 and quantity one. Checkout reaches VE’s payment-options page with the same item and price. No bank credentials or payment were submitted.
+- AI disclosure remains in these review notes and is absent from customer-facing copy.
+- Production verification remains to be recorded after publication. A completed VE-account transaction by an outside tester and facilitator review of the competition submission remain outstanding.
