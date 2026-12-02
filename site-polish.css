@@ -538,3 +538,55 @@ body{background:#101010}
  .drop-page .drop-included{font-size:11px}
 }
 @media(max-width:360px){.drop-page .drop-purchase h1{font-size:42px}}
+
+/* A clear, finished receipt for submitted feedback. */
+.review-page.review-submitted .support-main{max-width:980px}
+.review-submitted .support-intro{max-width:800px;padding:20px 0 30px}
+.review-submitted .support-intro h1{font-size:clamp(42px,6vw,68px);line-height:1.08;letter-spacing:-.015em;margin-bottom:20px}
+.review-submitted .support-intro h1>span{display:block;color:#fff}
+.review-submitted .support-intro>p:last-child{font-size:15px;line-height:1.8;color:#bdbdbd;max-width:55ch}
+.review-submitted .review-layout{grid-template-columns:1fr;gap:0}
+.review-submitted .review-aside{display:none}
+.review-submitted .review-form-card{padding:36px;border-color:#363636;background:#171717}
+.review-submitted .review-confirmation{padding:0;outline:none}
+.review-thanks-heading{display:flex;align-items:center;gap:20px}
+.review-success-mark{display:grid;place-items:center;width:54px;height:54px;flex:none;border:1px solid #506a60;border-radius:50%;color:var(--cyan);background:#191f1c}
+.review-success-mark svg{display:block;width:32px;height:32px}
+.review-thanks-heading .eyebrow{font-size:9px;letter-spacing:.16em;color:#aaa;margin:0 0 9px}
+.review-thanks-heading h2{font-size:32px;line-height:1.15;margin:0}
+.review-confirmation .review-thanks-copy{font-size:14px;line-height:1.8;color:#bcbcbc;max-width:58ch;margin:24px 0}
+.review-receipt-status{display:inline-flex;align-items:center;gap:9px;border:1px solid #414141;border-radius:30px;padding:9px 13px;color:#d5d5d5;font-size:11px;line-height:1.6}
+.review-receipt-status>span{display:block;width:5px;height:5px;background:var(--cyan);border-radius:50%;flex:none}
+.review-next-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin:28px 0;padding:28px 0;border-top:1px solid #333;border-bottom:1px solid #333}
+.review-next-grid>div{display:flex;gap:14px;align-items:flex-start;min-width:0}
+.review-step-number{font-size:10px;color:#949c97;line-height:1.8}
+.review-next-grid h3{font:400 14px/1.6 Alata,Arial,sans-serif;text-transform:none;letter-spacing:0;margin:0 0 8px;color:#eee}
+.review-confirmation .review-next-grid p{font-size:12px;line-height:1.8;color:#aaa;margin:0}
+.review-thanks-actions{display:flex;align-items:center;flex-wrap:wrap;gap:16px 28px;margin:0}
+.review-thanks-actions .button{display:inline-flex;align-items:center;justify-content:center;gap:20px;min-height:48px;padding:13px 18px;border-radius:3px;font-size:11px;letter-spacing:.06em;text-decoration:none}
+.review-thanks-actions .text-link{display:inline-flex;align-items:center;gap:12px;min-height:44px;margin:0;font-size:12px;color:#ccc;text-decoration:none}
+.review-confirmation .review-thanks-help{font-size:11px;line-height:1.8;color:#999;margin:24px 0 0}
+.review-confirmation .review-thanks-help a{color:#c4ccc7}
+.review-confirmation .review-receipt-environment{font-size:11px;line-height:1.8;color:#bdc9c1;background:#202420;border-left:2px solid #7e9889;padding:12px 14px;margin:0 0 24px}
+.review-confirmation .review-receipt-environment[hidden]{display:none}
+@media(max-width:600px){
+ .review-submitted .support-intro{padding-top:14px;padding-bottom:26px}
+ .review-submitted .support-intro h1{font-size:42px}
+ .review-submitted .support-intro>p:last-child{font-size:14px}
+ .review-submitted .review-form-card{padding:26px 20px}
+ .review-thanks-heading{gap:14px;align-items:flex-start}
+ .review-success-mark{width:42px;height:42px}
+ .review-success-mark svg{width:25px;height:25px}
+ .review-thanks-heading h2{font-size:27px}
+ .review-thanks-heading .eyebrow{font-size:8px;line-height:1.6;margin-bottom:7px}
+ .review-confirmation .review-thanks-copy{font-size:13px;margin-block:20px}
+ .review-next-grid{grid-template-columns:1fr;gap:22px;margin-block:24px;padding-block:24px}
+ .review-thanks-actions{align-items:stretch;flex-direction:column;gap:8px}
+ .review-thanks-actions .text-link{justify-content:center}
+}
+@media(max-width:360px){.review-submitted .support-intro h1{font-size:37px}.review-submitted .review-form-card{padding-inline:16px}.review-thanks-heading h2{font-size:24px}}
+@keyframes review-check-draw{from{stroke-dashoffset:30}to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:no-preference){
+ .review-submitted .review-confirmation{animation:liftera-enter .4s ease-out both}
+ .review-submitted .review-success-mark path{stroke-dasharray:30;animation:review-check-draw .45s .1s ease-out both}
+}
