@@ -419,3 +419,11 @@ body{background:#101010}
  .pursuit-moment .pursuit-title-line{opacity:1;transform:none}
  .pursuit-film{transform:none}
 }
+
+/* Two short Explore columns keep the shared footer compact. */
+.launch-footer .footer-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:0 24px}
+.launch-footer .footer-link-column{display:flex;flex-direction:column;min-width:0}
+.launch-footer .footer-link-column a{display:flex;align-items:center;min-height:44px;padding:8px 0;font-size:12px;line-height:1.6}
+@media(min-width:951px){footer.launch-footer,.clean-home footer.launch-footer{grid-template-columns:minmax(0,1.2fr) minmax(0,1.1fr) minmax(0,1fr);column-gap:40px}}
+@media(max-width:700px){.launch-footer .footer-explore,.launch-footer .footer-contact{grid-column:1/-1}.launch-footer .footer-links{gap:0 28px;max-width:420px}}
+@media(max-width:360px){.pursuit-message h2{font-size:48px}.pursuit-title-line{white-space:nowrap}}
