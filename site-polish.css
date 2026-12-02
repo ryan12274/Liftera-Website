@@ -506,3 +506,22 @@ body{background:#101010}
  .drop-page .drop-more>details>.drop-panel{padding:8px 0 24px}
 }
 @media(max-width:360px){.drop-page .drop-main-photo>img{height:180px}.drop-page .drop-purchase h1{font-size:42px}}
+
+/* Keep future physical sales out of the active VE purchase column. */
+.drop-page .drop-physical-section{padding-block:0}
+.drop-page .drop-physical-section .drop-preorder{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px 64px;align-items:start;border-top:1px solid #343434;padding:28px 0 20px}
+.drop-page .physical-intro>.trade-price{font:11px/1.6 Alata,Arial,sans-serif;color:#a8a8a8;margin:0 0 8px}
+.drop-page .physical-intro>.drop-order-note{font-size:12px;line-height:1.8;color:#b9b9b9;max-width:48ch}
+.drop-page .physical-actions .drop-buy{margin:0}
+.drop-page .physical-actions #start-checkout:not([hidden]){margin-bottom:10px}
+.drop-page .physical-actions .trade-checkout-note{margin:10px 0 0}
+.drop-page .physical-actions .checkout-invite-note{margin:6px 0 0}
+.drop-page .drop-physical-section .physical-plans{grid-column:1/-1;margin:0}
+.drop-page .drop-physical-section .physical-plans>summary{font-size:11px;padding:8px 0;min-height:38px}
+.drop-page .physical-plans>div{max-width:760px}
+.drop-page.checkout-open .drop-physical-section{display:none}
+@media(max-width:700px){
+ .drop-page .drop-physical-section .drop-preorder{grid-template-columns:1fr;gap:20px;padding:24px 0 18px}
+ .drop-page .physical-actions .button-secondary{font-size:11px}
+ .drop-page .drop-physical-section .physical-plans{margin-top:-8px}
+}
