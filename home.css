@@ -599,8 +599,8 @@ footer.launch-footer,.clean-home footer.launch-footer{grid-template-columns:minm
  .clean-home .prototype-gallery-heading>p:last-child{font-size:14px;line-height:1.7;margin:0}
  .mobile-media-hint{display:flex;justify-content:space-between;gap:12px;margin:0 0 12px;color:#aeb9b2;font-size:11px;line-height:1.6}
  .mobile-media-hint span{color:var(--cyan);font-size:16px}
- .clean-home .prototype-media-grid{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,82%);gap:14px;max-width:none;margin:0 -20px;padding:0 20px 14px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:20px;scrollbar-width:thin;scrollbar-color:#51645a #1a211c}
- .clean-home .prototype-media-grid figure{scroll-snap-align:start;border-radius:8px}
+ .clean-home .prototype-media-grid{display:flex;gap:14px;max-width:none;margin:0 -20px;padding:0 20px 14px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:20px;scrollbar-width:thin;scrollbar-color:#51645a #1a211c}
+ .clean-home .prototype-media-grid figure{flex:0 0 82%;scroll-snap-align:start;border-radius:8px}
  .clean-home .prototype-media-grid video,.clean-home .prototype-media-grid img{width:100%;height:280px;max-height:none;aspect-ratio:auto;object-fit:contain}
  .clean-home .prototype-media-grid figcaption{padding:16px}
  .clean-home .prototype-media-grid h3{font-size:22px;line-height:1.2;margin-bottom:8px}
@@ -613,7 +613,9 @@ footer.launch-footer,.clean-home footer.launch-footer{grid-template-columns:minm
  .clean-home .process-grid{gap:22px 18px;margin-top:24px}
  .clean-home .process-grid h3{margin-top:16px}
  .clean-home .proof-photo img{width:100%;height:auto}
- .clean-home .editorial-faq .faq summary{min-height:60px;font-size:14px;line-height:1.5}
+ .clean-home .editorial-faq .faq details{padding:0}
+ .clean-home .editorial-faq .faq details[open]{padding-bottom:18px}
+ .clean-home .editorial-faq .faq summary{min-height:64px;padding-block:16px;font-size:14px;line-height:1.5}
  .clean-home .editorial-cta{padding-block:44px}
  .clean-home .editorial-cta h2{font-size:clamp(36px,10vw,48px);line-height:1.15;margin-bottom:18px}
  .clean-home .waitlist-form{margin-top:24px}
