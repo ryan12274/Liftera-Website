@@ -2,15 +2,18 @@
 
 [All guides](README.md)
 
-## Current decisions, December 1, 2026
+## Current decisions, December 2, 2026
 
 - Shopify **Basic** is the selected plan for website purchases.
 - Keep the existing Cloudflare website and its design.
 - Build and review the connection on `preview` first.
 - VE marketplace transactions remain separate from physical-product purchases.
-- Price and shipment timing are **unconfirmed for launch**. On December 1 the owner approved $35 USD and mid-December 2026 as temporary draft values only. The Shopify draft has a $35 variant; do not publish or promise the shipment date until reconfirmed.
-- Shipping charge and carrier are undecided. The earlier packed-weight estimate of 3–5 lb is not a measured shipping weight.
+- The owner confirmed **$27.99 USD** and **20 total preorders across both sizes** in the completed questionnaire. The estimated initial shipment window is mid-December 2026 through late January 2027; the years are interpreted from the December 2 questionnaire. This is a shipment estimate, not a promised delivery date.
+- Two sizes are now saved in the unpublished Shopify draft: **Small-Medium, 48 inches overall**, and **Medium-Large, 60 inches overall**. Overall length includes chain and hardware. Both are $27.99; neither has sellable inventory assigned yet.
+- Sample packed shipment: **1 lb 5 oz in a 6 x 4 x 3 inch box**. On December 3 the owner said the other size should be similar or lighter. Use this as a provisional quote estimate until both finished packed sizes are measured. This includes packaging; do not enter it as net product weight and add package weight again. Shipping charge, carrier, and pickup schedule remain undecided.
 - Physical-product sales remain closed.
+
+The [December 2 launch decisions](launch-decisions.md) supersede older tentative values in this guide and in the legacy Stripe notes. This document is a preparation record, not authorization to open real payments.
 
 The Shopify connector was verified on December 1, 2026 for `wvbrfa-cs.myshopify.com` on Basic. Admin: `https://admin.shopify.com/store/wvbrfa-cs`. The website checkout is not connected yet. Drop Chain was created as an unpublished draft: `gid://shopify/Product/15355433976049` (variant `gid://shopify/ProductVariant/67791552905457`). Its handle is `drop-chain`; do not expose it as a purchase link while it is a draft.
 
@@ -34,9 +37,9 @@ Prepare one **draft**, unpublished Drop Chain product:
 - Description: attachment for weighted dips and pull-ups using a compatible lifting belt; attachment only, no belt or plates.
 - Media: current prototype photo, with a visible prototype disclosure.
 - Compatibility: tested with a lever belt and a standard belt; wider validation continues.
-- Testing: prototype tested at 200 lb; this is not a final safe-load rating or certification.
-- Temporary draft price: $35 USD. Temporary shipment target: mid-December 2026. Both require final confirmation before publication.
-- Shipping weight/dimensions, stock quantity, and shipping rates: pending.
+- Testing: the owner reports both sizes were tested at 300 lb for a five-minute hold and a full workout. Describe this as a reported test result, not a certified maximum load rating. Instructions are not complete.
+- Draft price updated to $27.99 for both sizes. Estimated initial shipment window: mid-December 2026 through late January 2027.
+- Sample packed weight and dimensions are recorded above. Carrier, rates, final per-size packed measurements, package tare weight, and item weight configuration remain pending. The owner reconfirmed 20 total across both sizes on December 3, without a fixed split; prepare a shared-cap approach and keep sellable inventory at zero until launch setup is complete.
 - Status verified as DRAFT, inventory tracking enabled, no stock quantity asserted. Prototype media was attached and its featured image was verified.
 
 Do not publish a $0 product, invent inventory, choose a shipping rate, enable paid preorders, or promise a date just to complete setup. Set a price only after the owner confirms it, then review shipping and tax totals before launch.
@@ -45,8 +48,8 @@ Do not publish a $0 product, invent inventory, choose a shipping rate, enable pa
 
 1. Shopify account access is verified. Reconfirm the selected store before making changes.
 2. Keep the existing product in draft while configuring ordinary checkout, full payment, clear preorder disclosures and manual fulfillment. No third-party preorder app is selected.
-3. Confirm the final price and a realistic shipment window.
-4. Measure an actual packed sample, confirm origin ZIP, packaging, carrier/service, and customer shipping charge. Restrict the launch area to the lower 48 states and Washington, D.C.
+3. Use the confirmed price and the December 2 estimated shipment range. Confirm the weekly dispatch day and cutoff before writing a dispatch promise. Allocate the 20 total preorder slots across sizes or implement a shared limit; do not assign 20 to each size.
+4. Use the measured package and origin ZIP 55376 to choose carrier/service and the customer charge. Verify the full ship-from and approved return addresses in Shopify. Restrict the launch area to the lower 48 states and Washington, D.C.
 5. Complete Shopify payment and payout setup, tax decisions, customer notifications, contact details, and policies. The owner handles banking/identity information.
 6. Keep VE educational purchases clearly separate. Confirm how the required VE disclaimer will appear on any Shopify-hosted pages.
 7. Test a preorder, declined payment, receipt, cancellation/refund, shipping restrictions, correct totals, and mobile navigation.
@@ -64,6 +67,8 @@ Before the Shopify launch, update or retire the Stripe-specific customer copy an
 - [Shopify Buy Button channel](https://help.shopify.com/en/manual/online-sales-channels/buy-button)
 
 ## Setup audit, December 1, 2026
+
+Historical observations below must be rechecked before launch. December 2 decisions above supersede the older price, packaging, capacity, and shipment assumptions.
 
 - Store still uses the name **My Store**. Owner should rename it LIFTERA in Shopify settings before launch.
 - Current installation list contains Messaging and the Shopify connector; no preorder app is installed.

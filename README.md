@@ -29,7 +29,7 @@ LIFTERA's website introduces the Drop Chain lifting-belt attachment, demonstrate
 
 The preview contains a **test-only Stripe preorder checkout**. **Moderated product reviews** work on both sites, using separate review databases. Physical-product payments are not open. The VE purchase link is a separate educational transaction.
 
-Shopify Basic has been selected for online sales. Store authorization and the checkout integration are still being prepared; no migration has been completed. Price, shipping charge, and shipment timing are not confirmed. See the [launch guide](docs/preorders.md) for outstanding decisions and checks.
+Shopify Basic has been selected for online sales. The connected Shopify product is unpublished, with two sizes at $27.99 and an initial preorder plan of 20 units total. The initial shipment estimate is mid-December 2026 through late January 2027. Shipping, payment readiness, and the checkout connection still need finalizing. See the [launch guide](docs/preorders.md) for outstanding decisions and checks.
 
 ## Find your way around
 
@@ -38,7 +38,8 @@ Shopify Basic has been selected for online sales. Store authorization and the ch
 | `index.html` | Homepage |
 | `drop-chain.html` | Product, purchasing options, and reviews |
 | `review.html` | Shareable customer and prototype review form |
-| `about.html`, `supporters.html` | Team and supporters |
+| `about.html` | Company story and team |
+| `size-guide.html` | Overall attachment lengths, belt fit, and prototype references |
 | `privacy.html`, `preorder-policy.html` | Customer policies |
 | Root CSS and JavaScript files | Shared styling, page behavior, checkout, and forms |
 | `media/` | Product photographs and demonstration videos |

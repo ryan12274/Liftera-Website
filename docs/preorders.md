@@ -3,9 +3,9 @@
 
 Prepared on preview. Production and real payments remain closed. Shopify is being evaluated for online sales; this guide describes the existing Stripe implementation until a replacement is approved.
 
-## Current status, December 1, 2026
+## Current status, December 2, 2026
 
-Shopify Basic has been selected for online sales. The earlier $35 price and mid-December shipment idea may change and are **not confirmed**. Shipping remains undecided. See [Shopify preparation](shopify.md). The existing Stripe code below is a legacy test; keep live sales closed.
+Shopify Basic has been selected for online sales. The completed questionnaire confirms $27.99, two sizes, 20 total preorder slots, and a measured package. The estimated initial shipment range is mid-December 2026 through late January 2027. Carrier and shipping charge remain undecided, and payments/taxes still need verification. See [current launch decisions](launch-decisions.md) and [Shopify preparation](shopify.md). The existing Stripe code and historical assumptions below are a legacy test and must not override those answers; keep live sales closed.
 
 ## Earlier planning assumptions, November 16, 2026
 - Earlier price idea: $35 USD for one Drop Chain attachment; now unconfirmed. No belt or plates.

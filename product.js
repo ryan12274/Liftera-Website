@@ -1,4 +1,12 @@
 (() => {
+  const revealLinkedSection = () => {
+    const id = location.hash.slice(1);
+    if (!['product-demos', 'product-specifications', 'product-faq'].includes(id)) return;
+    const panel = document.getElementById(id);
+    if (panel?.tagName === 'DETAILS') panel.open = true;
+  };
+  window.addEventListener('hashchange', revealLinkedSection);
+  revealLinkedSection();
   const image = document.getElementById('drop-photo');
   const thumbnails = document.querySelector('.drop-thumbnails');
   if (!image || !thumbnails) return;
