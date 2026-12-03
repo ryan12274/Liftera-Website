@@ -1,7 +1,7 @@
 /* Native fragment links preserve history, keyboard focus and reduced-motion settings. */
 
 /* Physical cart is separate from the VE marketplace. A failed load leaves normal navigation available. */
-if (document.querySelector('.site-header')) import('./cart.js?v=20261203').catch(() => {});
+if (document.querySelector('.site-header')) import('./cart.js?v=20261203b').catch(() => {});
 
 /* Scroll reveal + small interaction layer */
 const revealTargets=document.querySelectorAll(

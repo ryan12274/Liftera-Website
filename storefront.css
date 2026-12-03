@@ -1,4 +1,5 @@
 /* Physical product preview: on-site selection and cart, separate from VE. */
+html.physical-cart-open,html.physical-cart-open body{overflow:hidden}
 .physical-selector[hidden],.cart-dialog [hidden],.physical-cart-trigger[hidden]{display:none!important}
 .site-header .physical-cart-trigger{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 12px;flex:none;background:transparent;border:1px solid #444;border-radius:3px;color:#eee;font:12px Alata,Arial,sans-serif;cursor:pointer}
 .physical-cart-trigger svg{width:17px;height:19px}.physical-cart-count{min-width:12px}
@@ -57,7 +58,7 @@
 .cart-bottom p{font-size:12px;line-height:1.8;color:#bfbfbf}.cart-bottom .cart-closed{border-left:2px solid #6a8176;padding-left:12px;color:#ddd;margin:16px 0}
 .cart-terms{display:flex;align-items:flex-start;gap:10px;font-size:11px;line-height:1.8}.cart-terms input{width:18px;height:18px;flex:none;margin:3px 0;accent-color:var(--cyan)}
 .cart-terms a,.cart-bottom a:not(.button){color:#ddd;text-underline-offset:3px}
-.cart-bottom .button{display:flex;align-items:center;justify-content:center;min-height:48px;width:100%;margin-top:14px;border:0;font:12px Alata,Arial,sans-serif;letter-spacing:0;cursor:pointer}
+.cart-bottom .button{display:flex;align-items:center;justify-content:center;min-height:48px;width:100%;margin-top:14px;border:0;font:12px Alata,Arial,sans-serif;letter-spacing:0;text-transform:none;cursor:pointer}
 .cart-bottom button:disabled{background:#343434;color:#aaa;cursor:not-allowed}
 .cart-bottom .cart-continue{display:block;width:100%;min-height:44px;margin-top:8px;background:transparent;border:0;color:#ccc;font:12px Alata,Arial,sans-serif;cursor:pointer}
 .cart-status{padding:0 24px;font-size:12px;line-height:1.8;color:#e5b9a9}.cart-status:empty{display:none}

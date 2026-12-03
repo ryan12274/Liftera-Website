@@ -2,18 +2,22 @@ import { VARIANTS, CART_LIMIT, POLICY_VERSION, isPreview, restoreCart, validateL
 
 const header = document.querySelector('.site-header');
 if (header && typeof HTMLDialogElement !== 'undefined') {
-  const config = await fetch('/api/shopify-checkout', { cache: 'no-store', signal: AbortSignal.timeout(8000) })
-    .then(r => r.ok ? r.json() : null).catch(() => null);
   const preview = isPreview(location.hostname);
-  const open = config?.open === true && !preview;
-  if (preview || open) initializeCart(open);
+  if (preview) initializeCart(false);
+  else {
+    const config = await fetch('/api/shopify-checkout', { cache: 'no-store', signal: AbortSignal.timeout(8000) })
+      .then(r => r.ok ? r.json() : null).catch(() => null);
+    if (config?.open === true) initializeCart(true);
+  }
 }
 
 function initializeCart(open) {
-  const style = document.createElement('link');
-  style.rel = 'stylesheet';
-  style.href = '/storefront.css?v=20261203';
-  document.head.append(style);
+  if (!document.querySelector('link[href^="storefront.css"],link[href^="/storefront.css"]')) {
+    const style = document.createElement('link');
+    style.rel = 'stylesheet';
+    style.href = '/storefront.css?v=20261203b';
+    document.head.append(style);
+  }
   const storageKey = 'liftera-physical-cart-v1';
   let lines = [];
   try { lines = restoreCart(sessionStorage.getItem(storageKey)); } catch {}
@@ -47,9 +51,13 @@ function initializeCart(open) {
   const show = () => {
     header.querySelectorAll('.mobile-menu').forEach(menu => { menu.open = false; });
     render();
-    if (!dialog.open) dialog.showModal();
+    if (!dialog.open) {
+      document.documentElement.classList.add('physical-cart-open');
+      dialog.showModal();
+    }
   };
   const close = () => dialog.close();
+  dialog.addEventListener('close', () => document.documentElement.classList.remove('physical-cart-open'));
   trigger.addEventListener('click', show);
   dialog.querySelector('.cart-close').addEventListener('click', close);
   dialog.querySelector('.cart-continue').addEventListener('click', close);
