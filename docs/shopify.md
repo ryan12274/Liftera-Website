@@ -15,7 +15,7 @@
 
 The [December 2 launch decisions](launch-decisions.md) supersede older tentative values in this guide and in the legacy Stripe notes. This document is a preparation record, not authorization to open real payments.
 
-The Shopify connector was verified on December 1, 2026 for `wvbrfa-cs.myshopify.com` on Basic. Admin: `https://admin.shopify.com/store/wvbrfa-cs`. The website checkout is not connected yet. Drop Chain was created as an unpublished draft: `gid://shopify/Product/15355433976049` (variant `gid://shopify/ProductVariant/67791552905457`). Its handle is `drop-chain`; do not expose it as a purchase link while it is a draft.
+The Shopify connector was verified on December 1, 2026 for `wvbrfa-cs.myshopify.com` on Basic. Admin: `https://admin.shopify.com/store/wvbrfa-cs`. The preview website now has an on-site physical cart and a closed direct-checkout handoff. A paid Shopify checkout has not been tested or opened. Drop Chain was created as an unpublished draft: `gid://shopify/Product/15355433976049` (variant `gid://shopify/ProductVariant/67791552905457`). Its handle is `drop-chain`; do not expose it as a purchase link while it is a draft.
 
 ## Integration approach
 
@@ -88,3 +88,16 @@ Historical observations below must be rechecked before launch. December 2 decisi
 - VE is a separate educational channel. The owner confirmed its price as **$267.69**, matching the observed VE cart. Do not confuse that with the physical product’s tentative $35 real-money price.
 
 References for the ordinary checkout approach: [selling before stock arrives](https://help.shopify.com/en/manual/inventory-and-locations/setup/selling-when-out-of-stock), [manual fulfillment](https://help.shopify.com/en/manual/checkout-settings/order-processing).
+
+
+## Custom sales flow, December 3, 2026
+
+- Keep product discovery, size, quantity and cart on LIFTERA. The side cart is available across pages with the shared site header on Preview. It uses session storage and contains no customer details.
+- `cart-data.js` contains the two verified Shopify draft variant IDs and $27.99 display prices. The browser and endpoint validate IDs and quantities. Recheck Shopify prices before launch. Shopify is authoritative for final prices, availability, tax and shipping.
+- `functions/api/shopify-checkout.js` prepares a same-tab direct Shopify cart permalink. It does not use `storefront=true`, route customers to the Shopify product/theme page, collect cards, or require an Admin credential in the browser. [Official cart permalink documentation](https://help.shopify.com/en/manual/checkout-settings/cart-permalink).
+- The endpoint is deliberately CLOSED with a code-level `LAUNCH_REVIEW_COMPLETE = false`. The separate `SHOPIFY_CHECKOUT_OPEN` environment switch alone cannot open it. Preview is always closed to paid checkout. Neither the Shopify product nor its inventory/publication has been changed.
+- The cart’s 20-item quantity limit is input validation, NOT a shared batch inventory limit. Before launch, either allocate a total of 20 tracked units across sizes with overselling disabled or install and test a suitable shared-stock solution. Never set 20 available for each size. The closed gate must remain until Shopify actually enforces the chosen approach.
+- Verify the real checkout after the product is approved for publication: both variants and quantities, price, checkout logo, cart edit/back/continue-shopping links, branding, receipt and order notifications. Point supported return/menu links to `https://liftera.shop/`. Basic may limit which checkout links can be customized; do not promise Plus-only changes.
+- Final paid checkout must remain closed until shipping zones/rates, payments/payouts, taxes, policy wording, shared capacity and an end-to-end approved test pass. Then request explicit launch approval before changing the code gate or production configuration.
+- The old Stripe test UI is removed from the product page. Existing Stripe endpoints, webhook handling, return page and test records are preserved for reconciliation; no live Stripe sales have been enabled.
+- The homepage has a brief first-session brand introduction, using LIFTERA wording. It is skipped for reduced motion, direct section links and back/forward navigation; visitors can skip it immediately.

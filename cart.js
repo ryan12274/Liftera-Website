@@ -1,0 +1,153 @@
+import { VARIANTS, CART_LIMIT, POLICY_VERSION, isPreview, restoreCart, validateLines, cartSubtotal, money } from './cart-data.js';
+
+const header = document.querySelector('.site-header');
+if (header && typeof HTMLDialogElement !== 'undefined') {
+  const config = await fetch('/api/shopify-checkout', { cache: 'no-store', signal: AbortSignal.timeout(8000) })
+    .then(r => r.ok ? r.json() : null).catch(() => null);
+  const preview = isPreview(location.hostname);
+  const open = config?.open === true && !preview;
+  if (preview || open) initializeCart(open);
+}
+
+function initializeCart(open) {
+  const style = document.createElement('link');
+  style.rel = 'stylesheet';
+  style.href = '/storefront.css?v=20261203';
+  document.head.append(style);
+  const storageKey = 'liftera-physical-cart-v1';
+  let lines = [];
+  try { lines = restoreCart(sessionStorage.getItem(storageKey)); } catch {}
+  const trigger = document.createElement('button');
+  trigger.type = 'button';
+  trigger.className = 'physical-cart-trigger';
+  trigger.setAttribute('aria-haspopup', 'dialog');
+  trigger.setAttribute('aria-controls', 'physical-cart');
+  trigger.innerHTML = '<svg viewBox="0 0 20 22" fill="none" aria-hidden="true"><path d="M2 7h16l1 14H1L2 7ZM6 7V5a4 4 0 0 1 8 0v2" stroke="currentColor" stroke-width="1.4"/></svg><span class="physical-cart-word">Cart</span><span class="physical-cart-count">0</span>';
+  header.insertBefore(trigger, header.querySelector('.mobile-menu'));
+  const dialog = document.createElement('dialog');
+  dialog.id = 'physical-cart';
+  dialog.className = 'cart-dialog';
+  dialog.setAttribute('aria-labelledby', 'cart-title');
+  dialog.innerHTML = `<header><div><h2 id="cart-title">Your cart.</h2><p>${open ? 'Physical product preorder' : 'Preview only · no order or reservation'}</p></div><button class="cart-close" type="button" aria-label="Close cart" autofocus>×</button></header>
+    <div class="cart-lines"></div><p class="cart-status" role="status" aria-live="polite"></p>
+    <div class="cart-bottom" hidden><div class="cart-subtotal"><span>Subtotal</span><strong class="cart-total"></strong></div>
+    <p>Shipping and any applicable tax are additional. Final totals are shown in Shopify checkout.</p>
+    <p>Preorder estimate: ships mid-December 2026 through late January 2027. Attachment only; belt and plates not included.</p>
+    <p class="cart-closed" ${open ? 'hidden' : ''}>Preorders are not open. Try the cart here; no payment is taken and stock is not reserved.</p>
+    <label class="cart-terms" ${open ? '' : 'hidden'}><input type="checkbox"><span>I have read the <a href="/preorder-policy">preorder &amp; return terms</a>, including the estimated shipment window, full payment now, and cancellation before shipment.</span></label>
+    <button class="button button-primary cart-checkout" type="button" disabled>${open ? 'Continue to secure checkout →' : 'Checkout not open yet'}</button>
+    <a class="button button-secondary cart-launch" href="/index.html#waitlist" ${open ? 'hidden' : ''}>Notify me when preorders open</a>
+    <button class="cart-continue" type="button">Continue exploring</button>
+    <p class="cart-final-note">Prototype shown. Final design may change. VE educational purchases use a separate checkout.</p></div>`;
+  document.body.append(dialog);
+  const list = dialog.querySelector('.cart-lines');
+  const status = dialog.querySelector('.cart-status');
+  const checkout = dialog.querySelector('.cart-checkout');
+  const terms = dialog.querySelector('.cart-terms input');
+  const show = () => {
+    header.querySelectorAll('.mobile-menu').forEach(menu => { menu.open = false; });
+    render();
+    if (!dialog.open) dialog.showModal();
+  };
+  const close = () => dialog.close();
+  trigger.addEventListener('click', show);
+  dialog.querySelector('.cart-close').addEventListener('click', close);
+  dialog.querySelector('.cart-continue').addEventListener('click', close);
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) {
+      const r = dialog.getBoundingClientRect();
+      if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) close();
+    }
+  });
+  dialog.querySelector('.cart-launch').addEventListener('click', close);
+  terms.addEventListener('change', () => { checkout.disabled = !open || !terms.checked || !lines.length; });
+  function save() {
+    try { sessionStorage.setItem(storageKey, JSON.stringify(lines)); } catch {}
+    terms.checked = false;
+    status.textContent = '';
+    render();
+  }
+  function render(focus) {
+    const count = lines.reduce((sum, line) => sum + line.quantity, 0);
+    trigger.querySelector('.physical-cart-count').textContent = count;
+    trigger.setAttribute('aria-label', 'Physical product cart, ' + count + (count === 1 ? ' item' : ' items'));
+    list.replaceChildren();
+    dialog.querySelector('.cart-bottom').hidden = !count;
+    checkout.disabled = !open || !terms.checked || !count;
+    if (!count) {
+      const empty = document.createElement('div');
+      empty.className = 'cart-empty';
+      empty.innerHTML = '<p>Your cart is waiting.</p><p>Explore our first product and choose the length that fits your setup.</p><a href="/drop-chain#physical-product">Explore Drop Chain →</a>';
+      list.append(empty);
+      empty.querySelector('a').addEventListener('click', close);
+      if (focus) dialog.querySelector('.cart-close').focus();
+      return;
+    }
+    dialog.querySelector('.cart-total').textContent = money(cartSubtotal(lines)) + ' USD';
+    for (const line of lines) {
+      const variant = VARIANTS.find(v => v.id === line.id);
+      const article = document.createElement('article');
+      article.className = 'cart-line';
+      article.innerHTML = `<img src="/media/drop-chain-640.webp" width="70" height="76" alt="Drop Chain prototype"><div><h3>Drop Chain</h3><p>${variant.name} · ${variant.length}</p><p>${money(variant.priceCents)} USD each</p><strong class="cart-line-total">${money(variant.priceCents * line.quantity)}</strong><div class="cart-line-controls"><button type="button" data-action="minus" aria-label="Decrease ${variant.name} quantity">−</button><output aria-label="${variant.name} quantity">${line.quantity}</output><button type="button" data-action="plus" aria-label="Increase ${variant.name} quantity" ${count >= CART_LIMIT ? 'disabled' : ''}>+</button><button type="button" class="cart-remove" data-action="remove" aria-label="Remove ${variant.name}">Remove</button></div></div>`;
+      for (const button of article.querySelectorAll('button')) {
+        button.dataset.id = line.id;
+        button.addEventListener('click', () => {
+          const action = button.dataset.action;
+          if (action === 'remove' || (action === 'minus' && line.quantity === 1)) lines = lines.filter(l => l.id !== line.id);
+          else line.quantity += action === 'plus' ? 1 : -1;
+          save();
+          const next = list.querySelector(`[data-id="${line.id}"][data-action="${action}"]:not(:disabled)`);
+          (next || list.querySelector('button') || dialog.querySelector('.cart-close')).focus();
+        });
+      }
+      list.append(article);
+    }
+    if (count >= CART_LIMIT) status.textContent = 'Your cart has reached 20 attachments. Cart contents do not reserve stock.';
+  }
+  const selector = document.getElementById('physical-selector');
+  if (selector) {
+    selector.hidden = false;
+    selector.querySelector('[data-cart-mode]').textContent = open ? 'Preorder' : 'Cart preview';
+    const form = selector.querySelector('form');
+    const message = selector.querySelector('.selector-status');
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const input = new FormData(form);
+      const id = String(input.get('size') || '');
+      const quantity = Number(input.get('quantity'));
+      const next = lines.map(line => ({ ...line }));
+      const existing = next.find(line => line.id === id);
+      if (existing) existing.quantity += quantity;
+      else next.push({ id, quantity });
+      try {
+        lines = validateLines(next);
+        message.textContent = '';
+        save();
+        show();
+      } catch (error) { message.textContent = error.message; }
+    });
+  }
+  checkout.addEventListener('click', async () => {
+    if (!open || !terms.checked || !lines.length) return;
+    checkout.disabled = true;
+    checkout.textContent = 'Connecting to Shopify…';
+    status.textContent = '';
+    try {
+      const response = await fetch('/api/shopify-checkout', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ lines, acceptedTerms: POLICY_VERSION }), signal: AbortSignal.timeout(15000)
+      });
+      const result = await response.json();
+      if (!response.ok) throw Error(result.message || 'Checkout is temporarily unavailable. Please try again.');
+      const target = new URL(result.checkoutUrl);
+      if (target.protocol !== 'https:' || target.hostname !== 'wvbrfa-cs.myshopify.com' || !target.pathname.startsWith('/cart/')) throw Error('Checkout is temporarily unavailable.');
+      // Same-tab, direct Shopify checkout. Do not route through its themed storefront.
+      location.assign(target.href);
+    } catch (error) {
+      status.textContent = error.name === 'TimeoutError' ? 'The connection took too long. Your cart is still here. Please try again.' : error.message;
+      checkout.textContent = 'Continue to secure checkout →';
+      checkout.disabled = !terms.checked;
+    }
+  });
+  render();
+}

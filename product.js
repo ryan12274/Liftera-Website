@@ -14,6 +14,7 @@
   thumbnails.addEventListener('click', (event) => {
     const button = event.target.closest('button[data-photo]');
     if (!button || !thumbnails.contains(button)) return;
+    image.srcset = button.dataset.srcset || '';
     image.src = button.dataset.photo;
     image.alt = button.dataset.alt;
     thumbnails.querySelectorAll('button').forEach((item) => {

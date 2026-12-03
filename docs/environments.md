@@ -25,6 +25,7 @@ Do not replace production settings with preview settings, copy preview subscribe
 | `STRIPE_PUBLISHABLE_KEY` | Variable | Stripe's browser integration |
 | `STRIPE_WEBHOOK_SECRET` | Encrypted secret | Verification of Stripe webhook signatures |
 | `PREORDER_SHIPPING_CENTS` | Variable | Approved shipping charge in cents |
+| `SHOPIFY_CHECKOUT_OPEN` | Variable | Future Shopify handoff switch; code gate also required, preview always closed |
 | `PREORDERS_OPEN` | Variable | Explicit live-sales switch, closed until approved |
 
 Preview uses test Stripe keys and isolated D1 databases. Production needs separate live payment configuration and order storage before real sales open. `TERMS.readyForLive` in the preorder endpoint is deliberately false. Changing a key or publishing code must not silently open payments.

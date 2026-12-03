@@ -18,6 +18,7 @@
 <link rel="stylesheet" href="educational-disclaimer.css?v=20261130">
 <link rel="stylesheet" href="site-polish.css?v=refined-20261202">
 <link rel="stylesheet" href="size-guide.css?v=20261203">
+<link rel="stylesheet" href="storefront.css?v=20261203">
 </head>
 <body class="clean-home drop-page">
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -30,12 +31,12 @@
 <section class="drop-overview" aria-labelledby="drop-title">
 <div class="drop-gallery">
 <figure class="drop-main-photo">
-<img id="drop-photo" src="media/drop-chain-1280.webp" width="1600" height="1067" fetchpriority="high" decoding="async" alt="Full Drop Chain prototype with black webbing, metal connection hardware, and chain">
+<img id="drop-photo" src="media/drop-chain-1280.webp" srcset="media/drop-chain-640.webp 640w, media/drop-chain-1280.webp 1280w" sizes="(max-width:800px) calc(100vw - 40px), 580px" width="1600" height="1067" fetchpriority="high" decoding="async" alt="Full Drop Chain prototype with black webbing, metal connection hardware, and chain">
 <figcaption><strong>Prototype shown.</strong> Final design may change.</figcaption>
 </figure>
 <div class="drop-thumbnails" aria-label="Product photos" hidden>
-<button type="button" aria-pressed="true" data-photo="drop-chain-prototype.jpg" data-alt="Full Drop Chain prototype with black webbing, metal connection hardware, and chain"><img src="drop-chain-prototype.jpg" alt="" width="100" height="75"><span>Full attachment</span></button>
-<button type="button" aria-pressed="false" data-photo="media/prototype-belt-connection.jpg" data-alt="Close-up of the Drop Chain prototype connected around a lifting belt"><img src="media/prototype-belt-connection.jpg" alt="" width="100" height="75"><span>Belt connection</span></button>
+<button type="button" aria-pressed="true" data-photo="media/drop-chain-1280.webp" data-srcset="media/drop-chain-640.webp 640w, media/drop-chain-1280.webp 1280w" data-alt="Full Drop Chain prototype with black webbing, metal connection hardware, and chain"><img src="media/drop-chain-640.webp" alt="" width="100" height="75"><span>Full attachment</span></button>
+<button type="button" aria-pressed="false" data-photo="media/belt-connection-800.webp" data-srcset="media/belt-connection-400.webp 400w, media/belt-connection-800.webp 800w" data-alt="Close-up of the Drop Chain prototype connected around a lifting belt"><img src="media/belt-connection-400.webp" alt="" width="100" height="75"><span>Belt connection</span></button>
 </div>
 
 </div>
@@ -44,6 +45,17 @@
 <h1 id="drop-title">DROP CHAIN</h1>
 <p class="trade-tagline">Add weight. Keep your belt.</p>
 <p class="drop-description">For weighted dips and pull-ups with a compatible lifting belt.</p><p class="drop-included">Attachment only. Belt and weight plates not included.</p><div class="drop-size-link"><div><strong>Two overall lengths</strong><span>Small–Medium 48 in · Medium–Large 60 in</span></div><a href="/size-guide">Size &amp; fit guide</a></div>
+<div id="physical-product"><section class="physical-selector" id="physical-selector" aria-labelledby="physical-selector-title" hidden>
+<div class="selector-topline"><strong id="physical-selector-title">Physical Drop Chain</strong><span data-cart-mode>Cart preview</span></div>
+<p class="selector-price">$27.99 <span>USD · shipping &amp; tax additional</span></p>
+<form><fieldset><legend>Choose your overall length</legend><div class="size-options">
+<label><input type="radio" name="size" value="67791552905457" required><span>Small–Medium<small>48 inches overall</small></span></label>
+<label><input type="radio" name="size" value="67798868328689" required><span>Medium–Large<small>60 inches overall</small></span></label>
+</div></fieldset><div class="selector-fit"><span>Full attachment length, not waist size.</span><a href="/size-guide">Size &amp; fit guide ↗</a></div>
+<div class="selector-controls"><label for="physical-quantity">Quantity<input id="physical-quantity" name="quantity" type="number" value="1" min="1" max="20" step="1" required inputmode="numeric"></label><button class="button button-primary" type="submit">Add to cart <span aria-hidden="true">+</span></button></div>
+<p class="selector-status" role="status" aria-live="polite"></p></form>
+<p class="selector-note">Preorders are not open. This preview does not take payment or reserve stock. <a href="/index.html#waitlist">Get launch updates</a>.</p>
+</section></div>
 <section class="drop-ve primary-ve" id="ve-purchase" aria-labelledby="ve-title">
 <div class="drop-order-heading"><h2 id="ve-title">VE marketplace</h2><span class="channel-tag">Educational purchase</span></div>
 <p class="trade-price">$267.69 <span>VE price</span></p>
@@ -55,37 +67,7 @@
 
 </div>
 </section>
-<section class="drop-physical-section" aria-label="Physical product launch updates"><div class="drop-preorder" id="physical-product" aria-labelledby="preorder-title"><div class="physical-intro"><div class="drop-order-heading"><h2 id="preorder-title">Physical product</h2><span class="drop-status" id="preorder-availability">Preorders not open</span></div><p class="trade-price physical-confirmed-price">$27.99 <span>USD · physical product</span></p><p class="drop-order-note">Preorders are not open yet. Estimated initial shipment: mid-December 2026 through late January 2027. Shipping charges will be confirmed before ordering opens.</p><p class="physical-batch-note">First preorder batch planned: 20 attachments total across both sizes.</p></div><div class="physical-actions"><button id="start-checkout" class="button button-primary drop-buy" type="button" aria-controls="stripe-preview" aria-expanded="false" hidden>Optional Stripe test checkout →</button>
-<a class="button button-secondary drop-buy" id="preorder-updates" href="index.html#waitlist">Notify me when preorders open</a>
-<p class="trade-checkout-note">Free launch updates. No payment or product reservation.</p>
-<p class="checkout-invite-note" id="preorder-mode-note">Physical-product preorders are not open yet. Join launch updates for confirmed details.</p></div><details class="physical-plans"><summary>Preorder &amp; shipping plans</summary><div><p>Planned delivery is to the lower 48 U.S. states and Washington, D.C. The estimated initial shipment window is mid-December 2026 through late January 2027. Carrier and shipping charges are still being finalized; transit time is additional.</p><dl class="preorder-highlights"><div><dt>Payment</dt><dd>Full payment at preorder.</dd></div><div><dt>Cancellation</dt><dd>Full refund before shipment.</dd></div><div><dt>Returns</dt><dd>30 days for unused items. Customer pays return shipping.</dd></div></dl>
-<p class="drop-order-note"><a class="draft-policy-link" href="preorder-policy.html">Read the preorder &amp; return terms ↗</a></p></div></details></div></section>
-<section id="stripe-preview" class="stripe-preview" hidden aria-labelledby="stripe-preview-title" data-state="idle">
-<a id="checkout-back-to-product" class="checkout-back" href="#purchase">← Back to product</a>
-<div class="checkout-heading"><div><p class="eyebrow">LIFTERA / DROP CHAIN</p><h2 id="stripe-preview-title" tabindex="-1">Checkout</h2></div><div class="checkout-heading-meta"><span class="checkout-test-pill">TEST MODE</span><p class="checkout-security"><svg width="16" height="18" viewBox="0 0 16 18" fill="none" aria-hidden="true"><path d="M4 8V5a4 4 0 0 1 8 0v3M3 8h10v9H3z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Payment handled by Stripe</p></div></div>
-<p class="checkout-preview-note" id="preorder-checkout-note">Legacy Stripe test only. No real payment, order, or reservation. Prices, shipment dates, shipping charges, and taxes in this example are not final launch terms.</p>
-<div class="checkout-stage">
-<div id="preorder-review" class="preorder-review" hidden>
-<p class="eyebrow">BEFORE YOU CONTINUE</p><h3>Your test checkout, at a glance.</h3>
-<dl class="preorder-review-lines"><div><dt>Drop Chain</dt><dd>$35.00 USD <span>1 attachment</span></dd></div><div><dt>Shipping</dt><dd id="preorder-shipping-line">Charge not finalized</dd></div><div><dt>Example shipment</dt><dd>Mid-December 2026 (test value)</dd></div><div><dt>Delivery area</dt><dd>Lower 48 U.S. states &amp; Washington, D.C.</dd></div></dl>
-<p>Full payment at checkout. Cancel before the order is handed to the carrier for a full refund, including any shipping and taxes paid.</p>
-<p><a href="preorder-policy.html" target="_blank" rel="noopener">Preorder, cancellation &amp; return terms ↗<span class="sr-only"> (opens in a new tab)</span></a></p>
-<label class="preorder-agreement"><input id="preorder-agreement" type="checkbox"><span id="preorder-agreement-text">I have reviewed the preorder terms. This is a test only and does not create an order or agreement.</span></label>
-<button id="preorder-continue" class="button button-primary" type="button" disabled>Continue to test payment →</button>
-<p class="preorder-review-note" id="preorder-review-note">Shipping and taxes in this test do not represent a final quote.</p>
-</div>
-<div id="checkout-state" class="checkout-state">
-<span id="checkout-state-icon" class="checkout-state-icon" aria-hidden="true"></span>
-<h3 id="checkout-state-title">Loading checkout</h3>
-<p id="checkout-status" role="status" aria-live="polite" aria-atomic="true"></p>
-<button id="checkout-action" class="button button-primary" type="button" hidden>Try again</button>
-<a id="checkout-success-link" href="index.html#waitlist" hidden>Get real launch updates <span aria-hidden="true">↗</span></a>
-</div>
-<div id="stripe-checkout" class="stripe-form-layout" hidden><aside class="preorder-order-summary"><img src="drop-chain-prototype.jpg" width="1600" height="1067" alt="Drop Chain prototype, final design may change"><p class="eyebrow">YOUR TEST CHECKOUT</p><h3>Drop Chain</h3><p>One attachment. Belt and plates not included.</p><dl><div><dt>Total due now</dt><dd id="preorder-live-total">$35.00</dd></div><div><dt>Example shipment</dt><dd>Mid-December 2026 (test value)</dd></div></dl><p class="preorder-review-note" id="preorder-order-note">Prototype shown. Cancel before shipment for a full refund. Test checkout does not place an order.</p></aside><div class="stripe-form-card"><form id="preorder-payment-form"><label for="preorder-email">Email for your order</label><input id="preorder-email" name="email" type="email" autocomplete="email" maxlength="254" required><h3>Shipping address</h3><div id="stripe-shipping"></div><p class="stripe-delivery-note">Lower 48 U.S. states and Washington, D.C. only.</p><label class="stripe-billing-same"><input id="preorder-billing-same" type="checkbox" checked><span>Billing address is the same as shipping address.</span></label><div id="preorder-billing-fields" hidden><h3>Billing address</h3><div id="stripe-billing"></div></div><h3>Payment details</h3><div id="stripe-payment"></div><p id="stripe-form-error" role="alert" tabindex="-1"></p><button id="preorder-pay" class="button button-primary" type="submit">Continue securely</button><p class="stripe-delivery-note">Stripe test only. The example price and shipment date are not confirmed launch terms. No real order is created.</p></form></div></div>
-</div>
-<div class="checkout-help"><p>Questions? <a href="mailto:Liftera.mn@yahoo.com?subject=Drop%20Chain%20checkout%20question">Contact LIFTERA <span aria-hidden="true">↗</span></a></p><div><a href="preorder-policy.html" target="_blank" rel="noopener">Preorder &amp; return policy <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a><a href="privacy.html" target="_blank" rel="noopener">Privacy <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></div></div>
-<details class="checkout-test-help"><summary>How to try a test payment</summary><p>Use fictitious contact and U.S. address details with Stripe’s test card <code>4242 4242 4242 4242</code>, a future expiration date, and any three-digit CVC. Turn off “Save my information with Link.” Don’t enter real card details.</p></details>
-</section>
+<section class="drop-physical-section" id="preorder-plans" aria-label="Physical product preorder plans"><div class="drop-preorder"><div class="physical-intro"><div class="drop-order-heading"><h2>Plan your first drop.</h2><span class="drop-status">Preorders not open</span></div><p class="drop-order-note">Physical Drop Chain: $27.99 USD before shipping and any applicable tax. Estimated initial shipment: mid-December 2026 through late January 2027. Transit time is additional.</p><p class="physical-batch-note">20 attachments planned across both sizes. Adding to a preview cart does not reserve one.</p></div><div class="physical-actions"><a class="button button-secondary drop-buy" href="/index.html#waitlist">Notify me when preorders open</a><p class="trade-checkout-note">Free launch updates. No payment or reservation.</p></div><details class="physical-plans"><summary>Shipping, cancellation &amp; returns</summary><div><p>Planned delivery is to the lower 48 U.S. states and Washington, D.C. Carrier and customer shipping charges are still being finalized.</p><dl class="preorder-highlights"><div><dt>Payment</dt><dd>Full payment when paid preorders open.</dd></div><div><dt>Cancellation</dt><dd>Full refund before shipment, including shipping and tax paid.</dd></div><div><dt>Returns</dt><dd>30 days for unused items. Customer pays return shipping; original shipping is not refunded for change-of-mind returns.</dd></div></dl><p class="drop-order-note"><a class="draft-policy-link" href="/preorder-policy">Read the preorder &amp; return terms ↗</a></p></div></details></div></section>
 <section class="drop-more" id="how" aria-label="Product demonstrations and specifications">
 <details id="product-demos"><summary>Watch the prototype: dips &amp; pull-ups</summary>
 <div class="drop-panel"><div class="prototype-media-grid drop-demo-grid"><figure><video controls playsinline preload="none" width="540" height="960" poster="media/pull-ups-poster-540.webp" aria-label="Drop Chain prototype during pull-ups" aria-describedby="pull-ups-caption"><source src="media/prototype-pull-ups.mp4" type="video/mp4">Your browser does not support embedded video. <a href="media/prototype-pull-ups.mp4">Watch the pull-up clip</a>.</video><figcaption id="pull-ups-caption"><h3>Pull-ups</h3><p>A short development clip showing the prototype attached to a lifting belt during pull-ups. Silent video.</p></figcaption></figure>
@@ -119,9 +101,7 @@
 <aside class="ve-educational-disclaimer" aria-label="Educational disclaimer"><p>Disclaimer: This Virtual Enterprise online store is for educational purposes only (2026-2027 – LIFTERA).</p><a href="disclaimer.html">Website &amp; product disclaimer</a></aside>
 </footer>
 <script src="script.js?v=brand-20261201" defer></script>
-<script src="product.js?v=guide-20261203" defer></script>
+<script src="product.js?v=cart-20261203" defer></script>
 <script src="reviews.js?v=brand-20261201" defer></script>
-<script src="checkout.js?v=no-header-cart-20261202" defer></script>
-
 </body>
 </html>
