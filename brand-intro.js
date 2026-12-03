@@ -5,8 +5,8 @@
       reduced.matches ||
       performance.getEntriesByType('navigation')[0]?.type === 'back_forward') return;
   try {
-    if (sessionStorage.getItem('liftera-intro-v2')) return;
-    sessionStorage.setItem('liftera-intro-v2', 'seen');
+    if (sessionStorage.getItem('liftera-intro-v3')) return;
+    sessionStorage.setItem('liftera-intro-v3', 'seen');
   } catch { return; }
   const previous = document.activeElement;
   let timer, exitTimer, failSafe, leaving = false;
