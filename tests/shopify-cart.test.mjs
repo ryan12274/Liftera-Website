@@ -25,16 +25,16 @@ test('preview and production remain closed even if the environment flag is accid
   for (const host of [origin, 'https://abc12345.lifterashop.pages.dev', 'https://liftera.shop', 'https://www.liftera.shop']) {
     const get = await onRequest({ request: new Request(host + '/api/shopify-checkout'), env: { SHOPIFY_CHECKOUT_OPEN: 'true' } });
     assert.equal((await get.json()).open, false);
-    const response = await onRequest({ request: request({ lines, acceptedTerms: '2026-12-03' }, { origin: host }), env: { SHOPIFY_CHECKOUT_OPEN: 'true' } });
+    const response = await onRequest({ request: request({ lines, acceptedTerms: '2026-12-08' }, { origin: host }), env: { SHOPIFY_CHECKOUT_OPEN: 'true' } });
     assert.equal(response.status, 409);
     assert.equal((await response.text()).includes('checkoutUrl'), false);
   }
 });
 test('checkout rejects foreign origins, malformed input, stale terms and unsupported methods', async () => {
-  const body = { lines, acceptedTerms: '2026-12-03' };
+  const body = { lines, acceptedTerms: '2026-12-08' };
   assert.equal((await onRequest({ request: request(body, { sender: 'https://example.com' }) })).status, 403);
   assert.equal((await onRequest({ request: request(body, { origin: 'https://example.com' }) })).status, 403);
-  for (const input of [{ ...body, total: 1 }, { lines, acceptedTerms: 'old' }, { ...body, lines: [{ id: '1', quantity: 1 }] }]) {
+  for (const input of [{ ...body, total: 1 }, { lines, acceptedTerms: 'old' }, { lines, acceptedTerms: '2026-12-03' }, { ...body, lines: [{ id: '1', quantity: 1 }] }]) {
     assert.equal((await onRequest({ request: request(input) })).status, 400);
   }
   assert.equal((await onRequest({ request: request({ padding: 'x'.repeat(2100) }) })).status, 413);

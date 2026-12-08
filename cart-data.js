@@ -2,7 +2,7 @@
    The 20-item basket limit is not the shared inventory cap. See docs/shopify.md. */
 export const SHOP_DOMAIN = 'wvbrfa-cs.myshopify.com';
 export const CART_LIMIT = 20;
-export const POLICY_VERSION = '2026-12-03';
+export const POLICY_VERSION = '2026-12-08';
 export const VARIANTS = Object.freeze([
   { id: '67791552905457', name: 'Small–Medium', length: '48 in overall', priceCents: 2799 },
   { id: '67798868328689', name: 'Medium–Large', length: '60 in overall', priceCents: 2799 }

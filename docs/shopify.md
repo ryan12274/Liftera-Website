@@ -2,15 +2,16 @@
 
 [All guides](README.md)
 
-## Current decisions, December 2, 2026
+## Current decisions, December 8, 2026
 
 - Shopify **Basic** is the selected plan for website purchases.
 - Keep the existing Cloudflare website and its design.
 - Build and review the connection on `preview` first.
 - VE marketplace transactions remain separate from physical-product purchases.
-- The owner confirmed **$27.99 USD** and **20 total preorders across both sizes** in the completed questionnaire. The estimated initial shipment window is mid-December 2026 through late January 2027; the years are interpreted from the December 2 questionnaire. This is a shipment estimate, not a promised delivery date.
+- The owner confirmed **$27.99 USD** and **20 total preorders across both sizes** in the completed questionnaire. The owner revised the estimated initial shipment window to January 2027 on December 8. This is a shipment estimate, not a promised delivery date.
 - Two sizes are now saved in the unpublished Shopify draft: **Small-Medium, 48 inches overall**, and **Medium-Large, 60 inches overall**. Overall length includes chain and hardware. Both are $27.99; neither has sellable inventory assigned yet.
 - Sample packed shipment: **1 lb 5 oz in a 6 x 4 x 3 inch box**. On December 3 the owner said the other size should be similar or lighter. Use this as a provisional quote estimate until both finished packed sizes are measured. This includes packaging; do not enter it as net product weight and add package weight again. Shipping charge, carrier, and pickup schedule remain undecided.
+- On December 8 the owner approved using the existing packed-weight and box estimate for shipping quotes and confirmed payments/payouts are not complete. Carrier and customer shipping charge are still undecided.
 - Physical-product sales remain closed.
 
 The [December 2 launch decisions](launch-decisions.md) supersede older tentative values in this guide and in the legacy Stripe notes. This document is a preparation record, not authorization to open real payments.

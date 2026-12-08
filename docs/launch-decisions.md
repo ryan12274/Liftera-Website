@@ -2,7 +2,7 @@
 
 [All guides](README.md) | [Shopify preparation](shopify.md)
 
-## Confirmed on December 2 2026
+## Confirmed decisions, updated December 8 2026
 
 Source: the owner's completed preorder questionnaire and follow-up answers in chat. These supersede earlier $35, nylon-webbing, single-size, 3 to 5 lb package, and capacity assumptions. The December 3 preview update uses these details on the product, size guide, order-help, and draft policy pages. Production and the legacy Stripe test configuration remain unchanged.
 
@@ -10,7 +10,7 @@ Source: the owner's completed preorder questionnaire and follow-up answers in ch
 | --- | --- |
 | Physical price | $27.99 USD per attachment |
 | Initial capacity | 20 preorders total across both sizes; owner reconfirmed December 3 without a fixed size split |
-| Initial shipment estimate | Mid-December 2026 through late January 2027; years inferred from the December 2 response |
+| Initial shipment estimate | January 2027, revised by the owner on December 8 |
 | Small-Medium | 48 inches overall, including chain and hardware; owner's suggested height guide is 5 feet through 5 feet 6 inches |
 | Medium-Large | 60 inches overall, including chain and hardware; owner's suggested height guide is 5 feet 7 inches and taller |
 | Materials | Polypropylene webbing, chain, carabiners, and D-rings |
@@ -27,7 +27,14 @@ Source: the owner's completed preorder questionnaire and follow-up answers in ch
 | Tax decisions | Adam Miller is responsible; tax registrations and collection settings are not yet confirmed |
 | Fulfillment | Most of the team; specific owner and backup not assigned |
 | Customer support | Sales team, using Liftera.mn@yahoo.com |
-| Payments and payouts | Owner marked Unsure; completion is not verified |
+| Payments and payouts | Owner confirmed December 8 that setup is not complete |
+
+## December 8 follow-up
+
+- Owner approved using the existing **1 lb 5 oz packed weight and 6 x 4 x 3 inch box estimate** for shipping quotes instead of waiting for new packed samples. This is approval to use an estimate, not a new measurement of either size.
+- Estimated initial shipment is now **January 2027**, replacing the December-to-January range. This is not a promised delivery date.
+- Shopify payments and payouts are **not complete**. Carrier, service, customer shipping charge and tax readiness remain unresolved.
+- The January estimate is prepared on Preview and saved in the unpublished Shopify draft. Main and paid checkout remain unchanged by this follow-up.
 
 ## Dispatch schedule still to confirm
 

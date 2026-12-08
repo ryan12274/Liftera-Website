@@ -1,4 +1,4 @@
-import { VARIANTS, CART_LIMIT, POLICY_VERSION, isPreview, restoreCart, validateLines, cartSubtotal, money } from './cart-data.js';
+import { VARIANTS, CART_LIMIT, POLICY_VERSION, isPreview, restoreCart, validateLines, cartSubtotal, money } from './cart-data.js?v=20261208';
 
 const header = document.querySelector('.site-header');
 if (header && typeof HTMLDialogElement !== 'undefined') {
@@ -36,7 +36,7 @@ function initializeCart(open) {
     <div class="cart-lines"></div><p class="cart-status" role="status" aria-live="polite"></p>
     <div class="cart-bottom" hidden><div class="cart-subtotal"><span>Subtotal</span><strong class="cart-total"></strong></div>
     <p>Shipping and any applicable tax are additional. Final totals are shown in Shopify checkout.</p>
-    <p>Preorder estimate: ships mid-December 2026 through late January 2027. Attachment only; belt and plates not included.</p>
+    <p>Preorder estimate: ships January 2027. Attachment only; belt and plates not included.</p>
     <p class="cart-closed" ${open ? 'hidden' : ''}>Preorders are not open. Try the cart here; no payment is taken and stock is not reserved.</p>
     <label class="cart-terms" ${open ? '' : 'hidden'}><input type="checkbox"><span>I have read the <a href="/preorder-policy">preorder &amp; return terms</a>, including the estimated shipment window, full payment now, and cancellation before shipment.</span></label>
     <button class="button button-primary cart-checkout" type="button" disabled>${open ? 'Continue to secure checkout →' : 'Checkout not open yet'}</button>
