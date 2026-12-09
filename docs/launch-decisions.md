@@ -31,6 +31,7 @@ Source: the owner's completed preorder questionnaire and follow-up answers in ch
 
 ## December 9 contact update
 
+- Owner confirmed the inbox accepts messages from outside STMA and all team members can access it.
 - The owner supplied **liftera@mystma.org** as the new public support email. Preview contact links, policies, review messages and the unpublished Shopify product description use it. Account sign-in and notification routing are separate settings.
 
 ## December 8 follow-up
