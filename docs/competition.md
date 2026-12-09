@@ -13,7 +13,7 @@ The website uses custom HTML, CSS and JavaScript, Cloudflare Pages functions, an
 - VE Drop Chain price is **$267.69**. Owner confirmed it after the VE cart showed that unit price for quantity one. The earlier website price of $34.99 was incorrect.
 - Buy buttons use the existing VE item 54675656. The public cart opened successfully with the correct item and price. No payment was submitted.
 - Physical-product purchases remain closed. Shopify has an unpublished $35 draft with unconfirmed shipping details. Its price is separate from VE pricing.
-- Contact is email-only: Liftera.mn@yahoo.com. Owner supplied STMA High School as the company location. The school’s [official contact directory](https://www.stma.k12.mn.us/who-we-are/contact-us) confirms 5800 Jamison Avenue NE, St. Michael, MN 55376. No personal or school phone is presented as company support.
+- Contact is email-only: liftera@mystma.org. Owner supplied STMA High School as the company location. The school’s [official contact directory](https://www.stma.k12.mn.us/who-we-are/contact-us) confirms 5800 Jamison Avenue NE, St. Michael, MN 55376. No personal or school phone is presented as company support.
 - Shared navigation provides product information, setup, the team, FAQ, Contact and the actual VE cart. Single-product navigation is direct; no artificial categories or simulated local cart were added.
 - Required 2026–2027 LIFTERA educational notice is retained on every page and placed within the main storefront footers.
 - About includes the supplied mission, story, leadership biographies, and a responsive team photo. Product media remains visibly labeled as prototype material.
