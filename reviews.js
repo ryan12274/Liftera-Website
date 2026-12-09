@@ -15,7 +15,7 @@
   if(busy)return;busy=true;more.disabled=true;summary.textContent='Loading reviews…';
   try{
    const response=await fetch('/api/reviews?page='+page,{signal:AbortSignal.timeout(15000)}),data=await response.json();
-   if(!response.ok)throw Error('Reviews are temporarily unavailable. Please try again or email Liftera.mn@yahoo.com.');
+   if(!response.ok)throw Error('Reviews are temporarily unavailable. Please try again or email liftera@mystma.org.');
    if(page===0)list.replaceChildren();
    data.reviews.forEach(showReview);loaded=true;
    document.getElementById('reviews-count').textContent=data.count?'('+data.count+')':'';

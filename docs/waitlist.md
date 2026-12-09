@@ -15,7 +15,7 @@ Preview uses the liftera-waitlist-preview D1 database through WAITLIST_DB and an
 
 Subscribers remain private in Cloudflare D1 Studio. Sign in to Cloudflare, open Storage & databases > D1 > liftera-waitlist-preview > Explore Data. Select waitlist to view records. For a CSV export, use the authenticated PowerShell command below. No export is available to website visitors. No public subscriber-list endpoint exists. Existing Brevo subscribers have not been migrated or deleted.
 
-Removal requests go to Liftera.mn@yahoo.com. Remove requested subscribers in D1 Studio before sending updates. A future email service must provide unsubscribe handling; this implementation only collects signups.
+Removal requests go to liftera@mystma.org. Remove requested subscribers in D1 Studio before sending updates. A future email service must provide unsubscribe handling; this implementation only collects signups.
 
 ## Private CSV export (PowerShell)
 

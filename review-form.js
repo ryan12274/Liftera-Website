@@ -38,12 +38,12 @@
  const checkService=async()=>{
   try{
    const response=await fetch('/api/reviews',{signal:AbortSignal.timeout(15000)});
-   if(!response.ok)throw Error('The review form is temporarily unavailable. Please try again later or email Liftera.mn@yahoo.com.');
+   if(!response.ok)throw Error('The review form is temporarily unavailable. Please try again later or email liftera@mystma.org.');
    const data=await response.json();testMode=!!data.testMode;
    if(testMode&&/^(preview|[a-f0-9]{8})\.lifterashop\.pages\.dev$/.test(location.hostname)&&new URLSearchParams(location.search).get('preview')==='thanks'){showConfirmation(true);return;}
    availability.textContent=data.testMode?'Preview form: test submissions stay separate from live customer reviews.':'Drop Chain review · No email address required.';
    fields.disabled=false;
-  }catch(error){availability.textContent=error.name==='TimeoutError'?'The review form took too long to connect. Please reload or email Liftera.mn@yahoo.com.':error.message;}
+  }catch(error){availability.textContent=error.name==='TimeoutError'?'The review form took too long to connect. Please reload or email liftera@mystma.org.':error.message;}
  };
  form.addEventListener('focusin',()=>security().catch(error=>status.textContent=error.message),{once:true});
  form.addEventListener('submit',async event=>{

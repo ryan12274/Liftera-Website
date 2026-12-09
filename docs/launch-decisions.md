@@ -26,8 +26,13 @@ Source: the owner's completed preorder questionnaire and follow-up answers in ch
 | Return location | Owner marked location approved; address saved in Shopify is unknown |
 | Tax decisions | Adam Miller is responsible; tax registrations and collection settings are not yet confirmed |
 | Fulfillment | Most of the team; specific owner and backup not assigned |
-| Customer support | Sales team, using Liftera.mn@yahoo.com |
+| Customer support | Sales team, using liftera@mystma.org |
 | Payments and payouts | Owner marked Unsure; completion is not verified |
+
+## December 9 contact update
+
+- Public support email: **liftera@mystma.org**.
+- Owner confirmed it can receive messages from outside STMA and that all team members can access the inbox.
 
 ## Dispatch schedule still to confirm
 

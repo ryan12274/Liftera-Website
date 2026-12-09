@@ -90,7 +90,7 @@
     } else {
      setState('success', result.needsReview ? 'Payment received. We’re reviewing your order.' : 'Your preorder is confirmed', 'Order ' + result.orderReference + '. Estimated to ship ' + result.shippingEstimate + '. Keep your order reference for questions or cancellation.');
      successLink.textContent = 'Questions or cancellations? Contact LIFTERA ↗';
-     successLink.href = 'mailto:Liftera.mn@yahoo.com?subject=' + encodeURIComponent('Preorder ' + result.orderReference);
+     successLink.href = 'mailto:liftera@mystma.org?subject=' + encodeURIComponent('Preorder ' + result.orderReference);
     }
    } else {
     setState('verify-error', 'Payment is not complete', 'No completed payment was confirmed. You can return to checkout or check its status again.', 'Check payment status');

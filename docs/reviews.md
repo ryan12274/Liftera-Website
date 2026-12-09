@@ -24,7 +24,7 @@ SET status = 'approved',
 WHERE id = 'REPLACE_WITH_REVIEW_ID' AND status = 'pending' AND test_mode = 0;
 ```
 
-To unpublish a review reversibly, set its status to hidden. Do not delete records merely to unpublish them. Public totals and averages include approved reviews only. Handle correction or removal requests through Liftera.mn@yahoo.com.
+To unpublish a review reversibly, set its status to hidden. Do not delete records merely to unpublish them. Public totals and averages include approved reviews only. Handle correction or removal requests through liftera@mystma.org.
 
 ## Spam controls and privacy
 
