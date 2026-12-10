@@ -82,4 +82,4 @@ Production has performance and favicon changes that are not all present on previ
 - [Customer review moderation](docs/reviews.md)
 - [Waitlist management and private exports](docs/waitlist.md)
 
-Questions about the product: [liftera@mystma.org](mailto:liftera@mystma.org).
+Questions about the product: [liftera.mn@mystma.org](mailto:liftera.mn@mystma.org).
