@@ -2,7 +2,7 @@
 
 [All guides](README.md) | [Shopify preparation](shopify.md)
 
-## Confirmed decisions, updated December 9 2026
+## Confirmed decisions, updated December 10 2026
 
 Source: the owner's completed preorder questionnaire and follow-up answers in chat. These supersede earlier $35, nylon-webbing, single-size, 3 to 5 lb package, and capacity assumptions. The December 3 preview update uses these details on the product, size guide, order-help, and draft policy pages. Production and the legacy Stripe test configuration remain unchanged.
 
@@ -26,13 +26,14 @@ Source: the owner's completed preorder questionnaire and follow-up answers in ch
 | Return location | Owner marked location approved; address saved in Shopify is unknown |
 | Tax decisions | Adam Miller is responsible; tax registrations and collection settings are not yet confirmed |
 | Fulfillment | Most of the team; specific owner and backup not assigned |
-| Customer support | Sales team, using liftera@mystma.org |
+| Customer support | Sales team, using liftera.mn@mystma.org |
 | Payments and payouts | Owner confirmed December 8 that setup is not complete |
 
-## December 9 contact update
+## December 10 contact correction
 
 - Owner confirmed the inbox accepts messages from outside STMA and all team members can access it.
-- The owner supplied **liftera@mystma.org** as the new public support email. Preview contact links, policies, review messages and the unpublished Shopify product description use it. Account sign-in and notification routing are separate settings.
+- The owner corrected the only working business inbox to **liftera.mn@mystma.org**. This supersedes the earlier address without `.mn`. Contact links, policies, review messages, and the unpublished Shopify product description use the corrected address.
+- The school email domain cannot currently be authenticated for Shopify. Keep Shopify's fallback sending service; do not change school DNS. Store contact, sender, and order-alert routing are separate settings.
 
 ## December 8 follow-up
 
