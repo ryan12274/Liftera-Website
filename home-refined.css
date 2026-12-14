@@ -5,7 +5,7 @@
 .refined-home .brand-home .brand-hero { padding-block: 72px 80px; gap: 64px; grid-template-columns: 1fr 1fr; }
 .refined-home .brand-hero h1 { font-size: clamp(60px, 6.7vw, 88px); line-height: 1.02; letter-spacing: -.025em; }
 .refined-home .brand-hero-copy > p:not(.eyebrow) { max-width: 43ch; color: #b6b8b4; font-size: 15px; line-height: 1.8; }
-.refined-home .brand-hero-copy .brand-lead { color: #eee; margin: 28px 0 12px; font-size: 21px; font-style: normal; }
+.refined-home .brand-hero-copy > p.brand-lead:not(.eyebrow) { color: #eee; margin: 28px 0 12px; font-size: 21px; font-style: normal; }
 .refined-home .brand-actions { margin-top: 30px; gap: 16px 26px; }
 .refined-home .brand-actions .button { border-radius: 2px; min-height: 50px; }
 .refined-home .brand-actions .text-link { color: #c9cbc7; font-size: 12px; min-height: 44px; }
@@ -22,7 +22,7 @@
 .refined-home .pursuit-message .pursuit-belief { color: #b6bcb7; font-size: 14px; }
 .refined-home .pursuit-message blockquote { color: #aab4ad; font-size: 12px; border-left-color: #58665c; }
 .refined-home .pursuit-message > .text-link { color: #d2d7d1; }
-.refined-home .pursuit-film { transform: none; background: none; padding: 0; border: 0; border-radius: 2px; }
+.refined-home .pursuit-film { transform: none; background: none; padding: 0; border: 0; border-radius: 2px; max-width: 320px; width: 100%; justify-self: end; }
 .refined-home .pursuit-film-frame { background: #111; border-radius: 2px; }
 .refined-home .pursuit-film video { aspect-ratio: 9 / 14; filter: none; }
 .refined-home .pursuit-film figcaption { font-size: 11px; padding-top: 14px; color: #ddd; }
@@ -56,7 +56,7 @@
 
 /* The team follows the product in the same dark visual language. */
 .refined-home .proof-grid { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 64px; align-items: center; }
-.refined-home .proof-photo { margin: 0; border: 0; border-radius: 0; overflow: visible; }
+.refined-home .brand-home .editorial-proof .proof-photo { margin: 0; height: auto; max-height: none; aspect-ratio: auto; border: 0; border-radius: 0; overflow: visible; }
 .refined-home .proof-photo img { display: block; height: auto; width: 100%; border-radius: 2px; }
 .refined-home .proof-photo figcaption { font-size: 10px; line-height: 1.8; color: #91998d; padding-top: 12px; }
 .refined-home .proof-copy h2 { margin: 0 0 22px; font-size: clamp(32px, 3.3vw, 42px); line-height: 1.1; }
@@ -93,7 +93,7 @@
   .refined-home .brand-home > section { padding-block: 48px; padding-inline: 20px; }
   .refined-home .brand-home .brand-hero { grid-template-columns: 1fr; gap: 26px; padding-block: 30px 40px; }
   .refined-home .brand-hero h1 { font-size: clamp(48px, 9vw, 66px); }
-  .refined-home .brand-hero-copy .brand-lead { margin: 20px 0 10px; font-size: 18px; }
+  .refined-home .brand-hero-copy > p.brand-lead:not(.eyebrow) { margin: 20px 0 10px; font-size: 18px; }
   .refined-home .brand-hero-copy > p:not(.eyebrow) { font-size: 14px; }
   .refined-home .brand-actions { margin-top: 22px; }
   .refined-home .brand-hero-photo img { height: auto; max-height: 300px; aspect-ratio: 3 / 2; }
