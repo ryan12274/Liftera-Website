@@ -1,0 +1,130 @@
+/* One restrained dark system for the homepage. */
+.refined-home { --line: #303030; background: #101010; color: #f3f3ef; }
+.refined-home .brand-home > section { padding-block: 80px; border-bottom-color: #303030; }
+.refined-home .brand-home .eyebrow { color: #a8aaa7; font-size: 10px; line-height: 1.7; letter-spacing: .13em; }
+.refined-home .brand-home .brand-hero { padding-block: 72px 80px; gap: 64px; grid-template-columns: 1fr 1fr; }
+.refined-home .brand-hero h1 { font-size: clamp(60px, 6.7vw, 88px); line-height: 1.02; letter-spacing: -.025em; }
+.refined-home .brand-hero-copy > p:not(.eyebrow) { max-width: 43ch; color: #b6b8b4; font-size: 15px; line-height: 1.8; }
+.refined-home .brand-hero-copy .brand-lead { color: #eee; margin: 28px 0 12px; font-size: 21px; font-style: normal; }
+.refined-home .brand-actions { margin-top: 30px; gap: 16px 26px; }
+.refined-home .brand-actions .button { border-radius: 2px; min-height: 50px; }
+.refined-home .brand-actions .text-link { color: #c9cbc7; font-size: 12px; min-height: 44px; }
+.refined-home .brand-hero-photo { border: 0; border-radius: 0; box-shadow: none; background: transparent; overflow: visible; }
+.refined-home .brand-hero-photo img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: contain; background: #1b1b1b; border-radius: 2px; }
+.refined-home .brand-hero-photo figcaption { padding: 14px 0 0; border: 0; color: #a4a6a2; font-size: 9px; }
+.refined-home .brand-hero-photo figcaption span:first-child { color: #c4c7c1; }
+
+/* Keep the film as the one expressive brand moment. */
+.refined-home .brand-home .pursuit-moment { grid-template-columns: 1.2fr .8fr; padding: 60px 56px 24px; margin: 0 auto; gap: 30px 70px; background: #151817; border: 1px solid #303734; border-radius: 4px; scroll-margin-top: 100px; }
+.refined-home .pursuit-moment::before { background: none; }
+.refined-home .pursuit-message h2 { font-size: clamp(62px, 7.3vw, 92px); line-height: 1; letter-spacing: -.02em; margin: 24px 0; }
+.refined-home .pursuit-message .pursuit-lead { color: #eee; font-size: 18px; line-height: 1.7; }
+.refined-home .pursuit-message .pursuit-belief { color: #b6bcb7; font-size: 14px; }
+.refined-home .pursuit-message blockquote { color: #aab4ad; font-size: 12px; border-left-color: #58665c; }
+.refined-home .pursuit-message > .text-link { color: #d2d7d1; }
+.refined-home .pursuit-film { transform: none; background: none; padding: 0; border: 0; border-radius: 2px; }
+.refined-home .pursuit-film-frame { background: #111; border-radius: 2px; }
+.refined-home .pursuit-film video { aspect-ratio: 9 / 14; filter: none; }
+.refined-home .pursuit-film figcaption { font-size: 11px; padding-top: 14px; color: #ddd; }
+.refined-home .pursuit-film figcaption span { color: #9aa69d; }
+.refined-home .pursuit-wordmark { bottom: 40px; opacity: .025; }
+.refined-home .pursuit-bottomline { border-color: #343c37; color: #a7b0a9; letter-spacing: .1em; }
+.refined-home .pursuit-bottomline::before { display: none; }
+.refined-home .pursuit-bottomline a { display: inline-flex; align-items: center; min-height: 44px; gap: 18px; color: #e0e4df; font-size: 11px; letter-spacing: 0; }
+
+/* A product spread, with the details kept on its own page. */
+.refined-home .brand-section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; margin: 0 0 32px; }
+.refined-home .brand-section-heading .eyebrow { margin: 0; }
+.refined-home .brand-section-heading > p:last-child { margin: 0; color: #989d97; font-size: 12px; max-width: none; }
+.refined-home .brand-product-grid { display: block; }
+.refined-home .gear-feature { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 64px; padding: 0; border: 0; border-radius: 0; background: none; }
+.gear-feature-copy { min-width: 0; }
+.gear-category { margin: 0 0 18px; color: #91978f; font-size: 9px; letter-spacing: .13em; }
+.gear-feature h2 { font-size: clamp(44px, 5.2vw, 66px); line-height: 1.05; letter-spacing: -.015em; }
+.gear-feature-copy > p { font-size: 14px; line-height: 1.8; color: #b9bcb6; max-width: 43ch; }
+.gear-feature-copy .gear-tagline { color: #eee; font-size: 19px; margin: 22px 0 14px; }
+.gear-feature-copy .gear-category { font-size: 9px; color: #999f97; }
+.gear-feature-copy .gear-contents { font-size: 11px; color: #969e94; margin-bottom: 26px; }
+.gear-feature-copy .button { display: inline-flex; align-items: center; justify-content: space-between; gap: 36px; background: #e9ece5; color: #101310; border-radius: 2px; }
+.gear-feature-copy .gear-availability { color: #a2aaa0; font-size: 11px; line-height: 1.9; margin: 20px 0 0; }
+.gear-availability a { color: #d2d7cf; text-decoration: underline; text-underline-offset: 4px; }
+.gear-feature-photo { margin: 0; min-width: 0; }
+.gear-feature-photo a { display: block; }
+.gear-feature-photo img { display: block; width: 100%; height: 390px; object-fit: cover; object-position: 45% 30%; border-radius: 2px; }
+.gear-feature-photo figcaption { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 5px 18px; padding-top: 14px; color: #c0c6bc; font-size: 9px; line-height: 1.8; letter-spacing: .08em; }
+.gear-feature-photo figcaption span { color: #8d9689; letter-spacing: 0; }
+
+/* The team follows the product in the same dark visual language. */
+.refined-home .proof-grid { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 64px; align-items: center; }
+.refined-home .proof-photo { margin: 0; border: 0; border-radius: 0; overflow: visible; }
+.refined-home .proof-photo img { display: block; height: auto; width: 100%; border-radius: 2px; }
+.refined-home .proof-photo figcaption { font-size: 10px; line-height: 1.8; color: #91998d; padding-top: 12px; }
+.refined-home .proof-copy h2 { margin: 0 0 22px; font-size: clamp(32px, 3.3vw, 42px); line-height: 1.1; }
+.refined-home .proof-copy > p:not(.eyebrow) { color: #b4bbb0; font-size: 14px; line-height: 1.8; }
+.refined-home .proof-copy .story-lead { color: #e2e7de !important; font-size: 18px !important; }
+.refined-home .proof-copy .text-link { margin-bottom: 0; color: #c5cfc0; }
+.refined-home .editorial-faq { gap: 64px; }
+.refined-home .editorial-faq h2 { font-size: clamp(30px, 3.5vw, 42px); }
+.refined-home .faq details { border-color: #303630; }
+
+/* The invitation is compact and gives the form its own space. */
+.refined-home .brand-home .editorial-cta { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: 64px; text-align: left; }
+.refined-home .editorial-cta h2 { font-size: clamp(36px, 4.3vw, 54px); line-height: 1.08; }
+.signup-copy > p:last-child { margin: 0; color: #aeb7a8; font-size: 14px; line-height: 1.8; max-width: 40ch; }
+.refined-home .waitlist-form { margin: 0; max-width: none; }
+.refined-home .waitlist-form input[type=email] { background: #171b17; border-color: #485044; }
+.refined-home .waitlist-form .waitlist-consent { font-size: 12px; color: #b5beb0; }
+.refined-home .signup-note { text-align: left; font-size: 10px; line-height: 1.9; color: #8f9b88; margin: 18px 0 0; }
+.refined-home .brand-home a:focus-visible { outline: 2px solid var(--cyan); outline-offset: 5px; }
+
+@media (min-width: 1000px) {
+  .refined-home .brand-product-grid:has(> :nth-child(2)) { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .refined-home .brand-product-grid:has(> :nth-child(2)) .gear-feature { display: flex; flex-direction: column-reverse; gap: 28px; align-items: stretch; }
+}
+@media (max-width: 900px) {
+  .refined-home .brand-home .brand-hero { gap: 32px; padding-block: 48px 56px; }
+  .refined-home .brand-hero h1 { font-size: clamp(50px, 7vw, 66px); }
+  .refined-home .brand-home .pursuit-moment { padding: 42px 32px 20px; gap: 28px 36px; }
+  .refined-home .pursuit-message h2 { font-size: 64px; }
+  .refined-home .gear-feature, .refined-home .proof-grid, .refined-home .editorial-faq, .refined-home .brand-home .editorial-cta { gap: 36px; }
+  .refined-home .proof-grid { grid-template-columns: .9fr 1.1fr; }
+}
+@media (max-width: 800px) {
+  .refined-home .brand-home > section { padding-block: 48px; padding-inline: 20px; }
+  .refined-home .brand-home .brand-hero { grid-template-columns: 1fr; gap: 26px; padding-block: 30px 40px; }
+  .refined-home .brand-hero h1 { font-size: clamp(48px, 9vw, 66px); }
+  .refined-home .brand-hero-copy .brand-lead { margin: 20px 0 10px; font-size: 18px; }
+  .refined-home .brand-hero-copy > p:not(.eyebrow) { font-size: 14px; }
+  .refined-home .brand-actions { margin-top: 22px; }
+  .refined-home .brand-hero-photo img { height: auto; max-height: 300px; aspect-ratio: 3 / 2; }
+  .refined-home .brand-hero-photo figcaption { display: flex; font-size: 9px; gap: 8px 14px; }
+  .refined-home .brand-hero-photo figcaption span { display: inline; }
+  .refined-home .gear-feature { grid-template-columns: 1fr; gap: 30px; }
+  .gear-feature-copy .gear-tagline { margin-top: 18px; }
+  .gear-feature-photo img { height: 300px; object-position: 45% 28%; }
+  .refined-home .proof-grid { grid-template-columns: 1fr; gap: 28px; }
+  .refined-home .proof-photo { max-width: 520px; }
+  .refined-home .proof-copy { max-width: 52ch; }
+  .refined-home .editorial-faq { grid-template-columns: 1fr; gap: 18px; }
+  .refined-home .brand-home .editorial-cta { grid-template-columns: 1fr; gap: 28px; }
+  .refined-home .editorial-cta h2 { font-size: 42px; }
+}
+@media (max-width: 700px) {
+  .refined-home .brand-home .pursuit-moment { grid-template-columns: 1fr; margin: 0 20px; max-width: calc(100% - 40px); padding: 32px 24px 18px; gap: 28px; }
+  .refined-home .pursuit-message h2 { font-size: clamp(52px, 13vw, 76px); margin: 20px 0; }
+  .refined-home .pursuit-message .pursuit-lead { font-size: 17px; }
+  .refined-home .pursuit-film { max-width: 380px; width: 100%; }
+  .refined-home .pursuit-film video { aspect-ratio: 4 / 5; }
+  .refined-home .pursuit-bottomline { flex-wrap: wrap; gap: 4px 20px; font-size: 8px; }
+  .refined-home .brand-section-heading { display: block; margin-bottom: 26px; }
+  .refined-home .brand-section-heading > p:last-child { margin-top: 6px; }
+}
+@media (max-width: 360px) {
+  .refined-home .brand-hero h1 { font-size: 46px; }
+  .refined-home .brand-home .pursuit-moment { padding-inline: 18px; }
+  .refined-home .pursuit-message h2 { font-size: 49px; }
+  .refined-home .brand-actions { gap: 10px 16px; }
+  .refined-home .brand-actions .button { font-size: 11px; padding-inline: 14px; }
+  .refined-home .brand-hero-photo figcaption { display: block; }
+  .refined-home .brand-hero-photo figcaption span { display: block; }
+}
