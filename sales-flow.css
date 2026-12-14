@@ -69,7 +69,7 @@
 }
 
 /* The team's own reason for building it, set apart as a photographic spread. */
-.sales-home .brand-home .home-people { margin: 10px 0 40px; padding: 48px 40px 40px; background: #e8e6df; color: #171717; border: 0; scroll-margin-top: 100px; }
+.sales-home .brand-home .home-people { margin: 10px auto 40px; padding: 48px 40px 40px; background: #e8e6df; color: #171717; border: 0; scroll-margin-top: 100px; }
 .people-opening { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: end; gap: 8px 40px; margin-bottom: 36px; }
 .home-people .eyebrow { color: #53534e; font-size: 10px; line-height: 1.6; }
 .people-opening > .eyebrow { grid-column: 1 / -1; margin-bottom: 4px; }
@@ -93,7 +93,7 @@
   .people-opening h2 { font-size: clamp(76px, 11vw, 120px); }
 }
 @media (max-width: 800px) {
-  .sales-home .brand-home .home-people { margin: 0 0 28px; padding: 32px 24px; }
+  .sales-home .brand-home .home-people { margin: 0 auto 28px; padding: 32px 24px; }
   .people-opening, .people-layout { grid-template-columns: 1fr; gap: 20px; }
   .people-opening { margin-bottom: 26px; }
   .people-opening > .eyebrow { margin: 0; }
