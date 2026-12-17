@@ -5,7 +5,7 @@ Prepared on preview. Production and real payments remain closed. Shopify is bein
 
 ## Current status, December 2, 2026
 
-Shopify Basic has been selected for online sales. The completed questionnaire confirms $27.99, two sizes, 20 total preorder slots, and a measured package. The estimated initial shipment range is mid-December 2026 through late January 2027. Carrier and shipping charge remain undecided, and payments/taxes still need verification. See [current launch decisions](launch-decisions.md) and [Shopify preparation](shopify.md). The existing Stripe code and historical assumptions below are a legacy test and must not override those answers; keep live sales closed.
+Shopify Basic has been selected for online sales. The completed questionnaire confirms $27.99, two sizes, 20 total preorder slots, and a measured package. The estimated initial shipment range is late January 2027. Carrier and shipping charge remain undecided, and payments/taxes still need verification. See [current launch decisions](launch-decisions.md) and [Shopify preparation](shopify.md). The existing Stripe code and historical assumptions below are a legacy test and must not override those answers; keep live sales closed.
 
 ## Earlier planning assumptions, November 16, 2026
 - Earlier price idea: $35 USD for one Drop Chain attachment; now unconfirmed. No belt or plates.

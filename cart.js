@@ -1,4 +1,4 @@
-import { VARIANTS, CART_LIMIT, POLICY_VERSION, isPreview, restoreCart, validateLines, cartSubtotal, money } from './cart-data.js?v=20261208';
+import { VARIANTS, CART_LIMIT, POLICY_VERSION, isPreview, restoreCart, validateLines, cartSubtotal, money } from './cart-data.js?v=20261217';
 
 const header = document.querySelector('.site-header');
 if (header && typeof HTMLDialogElement !== 'undefined') {
@@ -36,7 +36,7 @@ function initializeCart(open) {
     <div class="cart-lines"></div><p class="cart-status" role="status" aria-live="polite"></p>
     <div class="cart-bottom" hidden><div class="cart-subtotal"><span>Subtotal</span><strong class="cart-total"></strong></div>
     <p>Shipping and any applicable tax are additional. Final totals are shown in Shopify checkout.</p>
-    <p>Preorder estimate: ships January 2027. Attachment only; belt and plates not included.</p>
+    <p>Preorder estimate: ships late January 2027. Attachment only; belt and plates not included.</p>
     <p class="cart-closed" ${open ? 'hidden' : ''}>Preorders are not open. Try the cart here; no payment is taken and stock is not reserved.</p>
     <label class="cart-terms" ${open ? '' : 'hidden'}><input type="checkbox"><span>I have read the <a href="/preorder-policy">preorder &amp; return terms</a>, including the estimated shipment window, full payment now, and cancellation before shipment.</span></label>
     <button class="button button-primary cart-checkout" type="button" disabled>${open ? 'Continue to secure checkout →' : 'Checkout not open yet'}</button>
@@ -124,9 +124,9 @@ function initializeCart(open) {
     }
     document.querySelectorAll('[data-closed-preorder]').forEach(element => { element.hidden = open; });
     const availability = document.querySelector('[data-preorder-status]');
-    if (availability) availability.textContent = open ? 'Preorder · estimated shipment January 2027' : 'Preorders are not open yet.';
+    if (availability) availability.textContent = open ? 'Preorder · estimated shipment late January 2027' : 'Preorders are not open yet.';
     const note = selector.querySelector('.selector-note');
-    if (open && note) note.textContent = 'Preorder item. Estimated shipment: January 2027. Transit time is additional.';
+    if (open && note) note.textContent = 'Preorder item. Estimated shipment: Late January 2027. Transit time is additional.';
     selector.querySelector('[data-cart-mode]').textContent = open ? 'Preorder' : 'Cart preview';
     const form = selector.querySelector('form');
     const message = selector.querySelector('.selector-status');

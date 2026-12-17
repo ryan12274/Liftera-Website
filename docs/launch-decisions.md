@@ -2,15 +2,15 @@
 
 [All guides](README.md) | [Shopify preparation](shopify.md)
 
-## Confirmed decisions, updated December 10 2026
+## Confirmed decisions, updated December 17 2026
 
 Source: the owner's completed preorder questionnaire and follow-up answers in chat. These supersede earlier $35, nylon-webbing, single-size, 3 to 5 lb package, and capacity assumptions. The December 3 preview update uses these details on the product, size guide, order-help, and draft policy pages. Production and the legacy Stripe test configuration remain unchanged.
 
 | Detail | Confirmed answer |
 | --- | --- |
 | Physical price | $27.99 USD per attachment |
-| Initial capacity | 20 preorders total across both sizes; owner reconfirmed December 3 without a fixed size split |
-| Initial shipment estimate | January 2027, revised by the owner on December 8 |
+| Initial capacity | 20 preorders total across both sizes; owner reconfirmed December 17 without a fixed size split |
+| Initial shipment estimate | Late January 2027, revised by the owner on December 17 |
 | Small-Medium | 48 inches overall, including chain and hardware; owner's suggested height guide is 5 feet through 5 feet 6 inches |
 | Medium-Large | 60 inches overall, including chain and hardware; owner's suggested height guide is 5 feet 7 inches and taller |
 | Materials | Polypropylene webbing, chain, carabiners, and D-rings |
