@@ -8,7 +8,7 @@ const request = (body, options = {}) => new Request((options.origin || origin) +
   method: 'POST', headers: { Origin: options.sender || options.origin || origin, 'Content-Type': 'application/json' },
   body: JSON.stringify(body)
 });
-const url = 'https://wvbrfa-cs.myshopify.com/checkouts/cn/test';
+const url = 'https://wvbrfa-cs.myshopify.com/cart/c/test?key=fixture';
 function shopify(change = () => {}) {
   return async (_, options) => {
     const { lines } = JSON.parse(options.body).variables;

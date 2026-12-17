@@ -32,6 +32,6 @@ export function cartSubtotal(lines) {
 export function validCheckoutUrl(value) {
   try {
     const url = new URL(value);
-    return url.origin === 'https://' + SHOP_DOMAIN && url.pathname.startsWith('/checkouts/');
+    return url.origin === 'https://' + SHOP_DOMAIN && (url.pathname.startsWith('/checkouts/') || url.pathname.startsWith('/cart/c/'));
   } catch { return false; }
 }
