@@ -273,7 +273,15 @@ body.flagship {
 .secondary main :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]),select,button) {min-height:44px}
 .secondary main :is(h2,h3) {letter-spacing:-.025em}
 .secondary main .support-breadcrumb a {display:inline-flex; align-items:center; min-height:44px}
-.flagship .launch-footer {background:#0c1011; border-top:1px solid #374042}
+/* Extend the surface and divider, keeping the original 1180px grid and 32px gutters. */
+.flagship footer.launch-footer {
+  width:100%; max-width:none; box-sizing:border-box;
+  background:#0c1011; border-top:1px solid #374042;
+}
+@media(min-width:1180px) {
+  .flagship footer.launch-footer {padding-inline:max(32px, calc((100% - 1180px) / 2 + 32px))}
+}
+.flagship .brand-home > #waitlist {border-bottom:0}
 .flagship .launch-footer .footer-label {color:var(--cyan)}
 @media(max-width:850px) {
   .secondary .site-header .top-buy {display:inline-flex; grid-column:2; grid-row:1; min-height:44px; padding:0 12px}
