@@ -67,3 +67,45 @@ html.physical-cart-open,html.physical-cart-open body{overflow:hidden}
 @media(max-width:800px){.drop-page .drop-gallery{position:static}.drop-page .drop-main-photo>img{height:auto;max-height:400px;aspect-ratio:1.3}.site-header .physical-cart-trigger{padding:8px;gap:6px}.physical-cart-trigger .physical-cart-word{display:none}}
 @media(max-width:600px){.drop-page .drop-main-photo>img{height:auto;aspect-ratio:1.45;max-height:300px}.cart-dialog header{padding:16px 20px}.cart-lines{padding-inline:20px}.cart-bottom{padding:20px}.size-options label>span{padding:11px;font-size:11px}.drop-page .drop-purchase .primary-ve .channel-tag{display:block;font-size:9px}}
 @media(prefers-reduced-motion:reduce){.cart-dialog[open]{animation:none}.size-options label>span{transition:none}}
+
+
+/* Keep the physical product as the primary decision; VE is an explicit secondary path. */
+.physical-offer[hidden], .purchase-preview[hidden], .physical-launch-action[hidden], .purchase-preview > summary[hidden] { display: none !important; }
+.drop-page .physical-offer { border-top: 1px solid #343434; margin: 24px 0 20px; padding-top: 20px; scroll-margin-top: 105px; }
+.physical-offer .physical-offer-label { margin: 0 0 12px; color: #a8aaa5; font-size: 9px; letter-spacing: .12em; }
+.physical-offer-price { display: flex; align-items: baseline; gap: 12px; }
+.physical-offer-price strong { font: 600 40px/1.15 var(--font-heading, Oswald), Impact, sans-serif; color: #f1f1ec; }
+.physical-offer-price > span { font-size: 11px; color: #aaa; }
+.physical-offer .physical-offer-status { margin: 14px 0 8px; color: #e0e0da; font-size: 13px; line-height: 1.6; }
+.physical-offer .physical-offer-estimate { margin: 0; color: #a9aaa5; font-size: 12px; line-height: 1.8; }
+.physical-offer .physical-offer-fit { margin: 16px 0 20px; color: #bcbdb7; font-size: 12px; line-height: 1.8; }
+.physical-offer-fit a { margin-left: 5px; color: #e1e3dd; text-decoration: underline; text-underline-offset: 4px; }
+.physical-launch-action > .button { width: 100%; min-height: 50px; display: flex; justify-content: space-between; align-items: center; gap: 12px; border: 0; border-radius: 3px; background: var(--cyan); color: #101613; padding: 14px 18px; font: 12px/1.6 Alata, Arial, sans-serif; text-transform: none; letter-spacing: 0; }
+.physical-launch-action > p { margin: 10px 0 0; color: #949b91; font-size: 10px; line-height: 1.7; }
+.drop-page .purchase-preview { margin-top: 22px; border-top: 1px solid #333; }
+.purchase-preview > summary, .ve-educational-option > summary { position: relative; display: block; cursor: pointer; list-style: none; min-height: 60px; padding: 16px 25px 16px 0; color: #d2d3cd; font-size: 12px; line-height: 1.7; }
+.purchase-preview > summary::-webkit-details-marker, .ve-educational-option > summary::-webkit-details-marker { display: none; }
+.purchase-preview > summary::after, .ve-educational-option > summary::after { content: '+'; position: absolute; right: 0; top: 16px; font-size: 18px; font-weight: 400; }
+.purchase-preview[open] > summary::after, .ve-educational-option[open] > summary::after { content: '−'; }
+.purchase-preview > summary > span, .ve-educational-option > summary > span { display: block; color: #90968d; font-size: 10px; margin-top: 4px; }
+.drop-page .purchase-preview .physical-selector { margin: 0; padding: 14px 0 18px; border: 0; }
+.purchase-preview.is-live { margin-top: 8px; border: 0; }
+.drop-page .purchase-preview.is-live .physical-selector { padding-top: 0; }
+.drop-page .ve-educational-option { margin: 0 0 18px; border-top: 1px solid #343434; }
+.ve-educational-content { padding: 4px 0 18px; }
+.ve-educational-content .ve-educational-price { margin: 0 0 12px; color: #eee; font: 500 25px/1.3 var(--font-heading, Oswald), Impact, sans-serif; }
+.ve-educational-price > span { color: #a4aaa0; font: 11px Alata, Arial, sans-serif; margin-left: 10px; }
+.ve-educational-content > p:not(.ve-educational-price) { color: #aeb5a8; font-size: 12px; line-height: 1.8; }
+.ve-educational-content .button { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 46px; border: 1px solid #555; border-radius: 3px; background: transparent; color: #e0e4da; font: 12px/1.6 Alata, Arial, sans-serif; text-transform: none; letter-spacing: 0; }
+.ve-educational-content p > a { color: #c8d0c1; text-decoration: underline; text-underline-offset: 3px; }
+.drop-page .physical-policy-section { padding-block: 0 24px; }
+.drop-page .physical-policy-section > .physical-plans { margin: 0; border-top: 1px solid #343434; }
+.physical-policy-section > .physical-plans > summary { display: list-item; list-style-position: inside; cursor: pointer; min-height: 54px; padding: 16px 0; font-size: 13px; line-height: 1.7; color: #ddd; }
+.physical-policy-section .physical-plans > div { max-width: 850px; padding-bottom: 16px; }
+.physical-policy-section .physical-plans > div > p { font-size: 12px; color: #aeb7a7; line-height: 1.8; }
+.physical-offer :focus-visible, .ve-educational-option :focus-visible, .physical-policy-section :focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px; }
+@media (max-width: 600px) {
+ .physical-offer-price strong { font-size: 36px; }
+ .physical-launch-action > .button { font-size: 11px; padding-inline: 14px; }
+ .drop-page .physical-offer { margin-top: 20px; }
+}

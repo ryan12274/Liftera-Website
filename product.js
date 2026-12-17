@@ -1,7 +1,7 @@
 (() => {
   const revealLinkedSection = () => {
     const id = location.hash.slice(1);
-    if (!['product-demos', 'product-specifications', 'product-faq'].includes(id)) return;
+    if (!['product-demos', 'product-specifications', 'product-faq', 've-purchase'].includes(id)) return;
     const panel = document.getElementById(id);
     if (panel?.tagName === 'DETAILS') panel.open = true;
   };

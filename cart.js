@@ -15,7 +15,7 @@ function initializeCart(open) {
   if (!document.querySelector('link[href^="storefront.css"],link[href^="/storefront.css"]')) {
     const style = document.createElement('link');
     style.rel = 'stylesheet';
-    style.href = '/storefront.css?v=20261203b';
+    style.href = '/storefront.css?v=20261216a';
     document.head.append(style);
   }
   const storageKey = 'liftera-physical-cart-v1';
@@ -115,6 +115,18 @@ function initializeCart(open) {
   const selector = document.getElementById('physical-selector');
   if (selector) {
     selector.hidden = false;
+    const preview = document.getElementById('purchase-preview');
+    if (preview) {
+      preview.hidden = false;
+      preview.open = open;
+      preview.classList.toggle('is-live', open);
+      preview.querySelector('summary').hidden = open;
+    }
+    document.querySelectorAll('[data-closed-preorder]').forEach(element => { element.hidden = open; });
+    const availability = document.querySelector('[data-preorder-status]');
+    if (availability) availability.textContent = open ? 'Preorder · estimated shipment January 2027' : 'Preorders are not open yet.';
+    const note = selector.querySelector('.selector-note');
+    if (open && note) note.textContent = 'Preorder item. Estimated shipment: January 2027. Transit time is additional.';
     selector.querySelector('[data-cart-mode]').textContent = open ? 'Preorder' : 'Cart preview';
     const form = selector.querySelector('form');
     const message = selector.querySelector('.selector-status');
