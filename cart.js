@@ -1,4 +1,4 @@
-import { loadCheckout, presentCheckout, previewCheckout } from './checkout-popup.js';
+import { loadCheckout, presentCheckout, previewCheckout } from './checkout-popup.js?v=20261217c';
 import { validCheckoutUrl, VARIANTS, CART_LIMIT, POLICY_VERSION, isPreview, restoreCart, validateLines, cartSubtotal, money } from './cart-data.js?v=20261217b';
 
 const header = document.querySelector('.site-header');

@@ -20,15 +20,24 @@ export function presentCheckout(url, onComplete, onClose) {
   popup.setAttribute('telemetry', 'false');
   popup.style.setProperty('--shopify-checkout-dialog-width', '720');
   popup.style.setProperty('--shopify-checkout-dialog-height', '840');
+  let completed = false;
   popup.addEventListener('complete', () => {
-    onComplete();
-    location.assign('/checkout-return#shopify');
+    completed = true;
+    // Close the Shopify window before navigating away from its controller.
+    try {
+      popup.close();
+      window.focus();
+    } finally {
+      onComplete();
+      location.assign('/checkout-return#shopify');
+    }
   }, { once: true });
   popup.addEventListener('close', () => {
     popup.remove();
-    onClose();
+    if (!completed) onClose();
   }, { once: true });
   popup.addEventListener('error', () => {
+    if (completed) return;
     popup.remove();
     onClose();
     location.assign(url);
