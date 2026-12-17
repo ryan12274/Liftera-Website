@@ -20,10 +20,18 @@ export function presentCheckout(url, onComplete, onClose) {
   popup.setAttribute('telemetry', 'false');
   popup.style.setProperty('--shopify-checkout-dialog-width', '720');
   popup.style.setProperty('--shopify-checkout-dialog-height', '840');
-  popup.addEventListener('complete', onComplete, { once: true });
+  popup.addEventListener('complete', () => {
+    onComplete();
+    location.assign(url.includes('/checkouts/do/') ? '/checkout-return#shopify-test' : '/checkout-return#shopify');
+  }, { once: true });
   popup.addEventListener('close', () => {
     popup.remove();
     onClose();
+  }, { once: true });
+  popup.addEventListener('error', () => {
+    popup.remove();
+    onClose();
+    location.assign(url);
   }, { once: true });
   document.body.append(popup);
   try { popup.open(); }
