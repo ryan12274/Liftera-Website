@@ -29,6 +29,9 @@ export function restoreCart(raw) {
 export function cartSubtotal(lines) {
   return validateLines(lines).reduce((sum, line) => sum + VARIANTS.find(v => v.id === line.id).priceCents * line.quantity, 0);
 }
-export function checkoutUrl(lines) {
-  return 'https://' + SHOP_DOMAIN + '/cart/' + validateLines(lines).map(line => line.id + ':' + line.quantity).join(',');
+export function validCheckoutUrl(value) {
+  try {
+    const url = new URL(value);
+    return url.origin === 'https://' + SHOP_DOMAIN && url.pathname.startsWith('/checkouts/');
+  } catch { return false; }
 }

@@ -1,17 +1,44 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { VARIANTS, validateLines, restoreCart, cartSubtotal, checkoutUrl } from '../cart-data.js';
-import { onRequest } from '../functions/api/shopify-checkout.js';
+import { VARIANTS, validateLines, restoreCart, cartSubtotal } from '../cart-data.js';
+import { onRequest, createCheckout } from '../functions/api/shopify-checkout.js';
 const lines = [{ id: VARIANTS[0].id, quantity: 2 }, { id: VARIANTS[1].id, quantity: 1 }];
 const origin = 'https://preview.lifterashop.pages.dev';
 const request = (body, options = {}) => new Request((options.origin || origin) + '/api/shopify-checkout', {
   method: 'POST', headers: { Origin: options.sender || options.origin || origin, 'Content-Type': 'application/json' },
   body: JSON.stringify(body)
 });
-test('two real Shopify variants produce exact totals and a direct checkout URL', () => {
+const url = 'https://wvbrfa-cs.myshopify.com/checkouts/cn/test';
+function shopify(change = () => {}) {
+  return async (_, options) => {
+    const { lines } = JSON.parse(options.body).variables;
+    const nodes = lines.map(({ merchandiseId, quantity, attributes }) => ({
+      merchandise: { id: merchandiseId }, quantity, attributes
+    }));
+    const cartCreate = { cart: { checkoutUrl: url, lines: { nodes } }, warnings: [], userErrors: [] };
+    change(cartCreate, nodes);
+    return Response.json({ data: { cartCreate } });
+  };
+}
+test('mixed sizes use one stock item and distinct packing instructions', async () => {
   assert.equal(cartSubtotal(lines), 8397);
-  assert.equal(checkoutUrl(lines), 'https://wvbrfa-cs.myshopify.com/cart/67791552905457:2,67798868328689:1');
-  assert.equal(new URL(checkoutUrl(lines)).searchParams.has('storefront'), false);
+  assert.equal(await createCheckout(lines, shopify((_, nodes) => {
+    assert.deepEqual(nodes.map(n => [n.merchandise.id, n.quantity, ...n.attributes.map(a => a.value)]), [
+      ['gid://shopify/ProductVariant/68064017416433', 2, 'Small–Medium', '48 in overall'],
+      ['gid://shopify/ProductVariant/68064017416433', 1, 'Medium–Large', '60 in overall']
+    ]);
+    nodes.reverse();
+  })), url);
+  for (const line of lines) assert.equal(await createCheckout([{ ...line, quantity: 20 }], shopify()), url);
+});
+test('never redirect to a partial, merged, relabeled or untrusted checkout', async () => {
+  for (const change of [
+    (_, n) => n.pop(), (_, n) => n[0].quantity--, (_, n) => n[0].attributes.pop(),
+    (_, n) => n[0].merchandise.id = 'wrong', r => r.warnings.push({ code: 'SHORTAGE' }),
+    r => r.userErrors.push({ message: 'Unavailable' })
+  ]) assert.equal(await createCheckout(lines, shopify(change)), null);
+  await assert.rejects(createCheckout(lines, shopify(r => r.cart.checkoutUrl = 'https://example.org/checkouts/test')));
+  await assert.rejects(createCheckout(lines, async () => Response.json({ errors: [{ message: 'Locked' }] })));
 });
 test('cart rejects price injection, unknown variants, duplicate sizes and invalid quantities', () => {
   for (const bad of [[], null, [{ id: 'unknown', quantity: 1 }], [{ ...lines[0], price: 1 }], [lines[0], lines[0]],

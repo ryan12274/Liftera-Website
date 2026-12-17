@@ -1,4 +1,4 @@
-import { VARIANTS, CART_LIMIT, POLICY_VERSION, isPreview, restoreCart, validateLines, cartSubtotal, money } from './cart-data.js?v=20261217';
+import { validCheckoutUrl, VARIANTS, CART_LIMIT, POLICY_VERSION, isPreview, restoreCart, validateLines, cartSubtotal, money } from './cart-data.js?v=20261217b';
 
 const header = document.querySelector('.site-header');
 if (header && typeof HTMLDialogElement !== 'undefined') {
@@ -160,7 +160,7 @@ function initializeCart(open) {
       const result = await response.json();
       if (!response.ok) throw Error(result.message || 'Checkout is temporarily unavailable. Please try again.');
       const target = new URL(result.checkoutUrl);
-      if (target.protocol !== 'https:' || target.hostname !== 'wvbrfa-cs.myshopify.com' || !target.pathname.startsWith('/cart/')) throw Error('Checkout is temporarily unavailable.');
+      if (!validCheckoutUrl(target.href)) throw Error('Checkout is temporarily unavailable.');
       // Same-tab, direct Shopify checkout. Do not route through its themed storefront.
       location.assign(target.href);
     } catch (error) {

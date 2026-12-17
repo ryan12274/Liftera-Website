@@ -1,4 +1,4 @@
-import { isPreview, validateLines, checkoutUrl, POLICY_VERSION } from '../../cart-data.js';
+import { isPreview, validateLines, SHOP_DOMAIN, VARIANTS, validCheckoutUrl, POLICY_VERSION } from '../../cart-data.js';
 
 // Deliberately closed. Shipping, payments, taxes and a SHARED 20-unit inventory
 // limit must be verified in Shopify before changing this in an approved release.
@@ -27,5 +27,52 @@ export async function onRequest({ request, env = {} }) {
   } catch { return reply(400, { message: 'Review your cart and preorder terms before continuing.' }); }
   if (!open) return reply(409, { open: false, message: closedMessage });
   // Shopify owns actual prices, inventory, shipping, taxes, payment and order records.
-  return reply(200, { checkoutUrl: checkoutUrl(lines) });
+  try {
+    const checkoutUrl = await createCheckout(lines);
+    if (!checkoutUrl) return reply(409, { message: 'Shopify could not confirm every size and quantity. Review your cart or try a smaller quantity.' });
+    return reply(200, { checkoutUrl });
+  } catch {
+    return reply(503, { message: 'Checkout is temporarily unavailable. Please try again.' });
+  }
+}
+
+// One tracked Shopify item. Distinct line attributes preserve the packing instructions.
+const preorderId = 'gid://shopify/ProductVariant/68064017416433';
+const query = `mutation Preorder($lines: [CartLineInput!]!) {
+  cartCreate(input: {lines: $lines}) {
+    userErrors { message }
+    warnings { code }
+    cart {
+      checkoutUrl
+      lines(first: 3) {
+        nodes { quantity attributes { key value } merchandise { ... on ProductVariant { id } } }
+      }
+    }
+  }
+}`;
+
+export async function createCheckout(input, send = fetch) {
+  const lines = validateLines(input).map(({ id, quantity }) => {
+    const size = VARIANTS.find(v => v.id === id);
+    return { merchandiseId: preorderId, quantity, attributes: [
+      { key: 'Size', value: size.name }, { key: 'Length', value: size.length }
+    ] };
+  });
+  const response = await send('https://' + SHOP_DOMAIN + '/api/2026-10/graphql.json', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ query, variables: { lines } }), signal: AbortSignal.timeout(6000)
+  });
+  if (!response.ok) throw Error('Shopify unavailable');
+  const result = await response.json();
+  if (result.errors?.length) throw Error('Cart request failed');
+  const { cart, warnings, userErrors } = result.data.cartCreate;
+  if (warnings.length || userErrors.length || !cart) return null;
+  // Shopify can reduce quantities or drop a line when inventory changes.
+  const actual = cart.lines.nodes;
+  if (actual.length !== lines.length || !lines.every(line => actual.some(item =>
+    item.merchandise.id === preorderId && item.quantity === line.quantity &&
+    line.attributes.every(a => item.attributes.some(b => b.key === a.key && b.value === a.value))
+  ))) return null;
+  if (!validCheckoutUrl(cart.checkoutUrl)) throw Error('Unexpected checkout URL');
+  return cart.checkoutUrl;
 }
