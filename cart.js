@@ -4,7 +4,15 @@ import { validCheckoutUrl, VARIANTS, CART_LIMIT, POLICY_VERSION, isPreview, rest
 const header = document.querySelector('.site-header');
 if (header && typeof HTMLDialogElement !== 'undefined') {
   const preview = isPreview(location.hostname);
-  if (preview) { initializeCart(false); previewCheckout(); }
+  if (preview) {
+    const key = /^#checkout-trial=([a-f0-9]{64})$/.exec(location.hash)?.[1];
+    if (key) history.replaceState(null, '', location.pathname + location.search);
+    const headers = key ? { Authorization: 'Bearer ' + key } : {};
+    const allowed = key && await fetch('/api/shopify-checkout', { headers, signal: AbortSignal.timeout(6000) })
+      .then(response => response.json()).then(config => config.test === true).catch(() => false);
+    initializeCart(!!allowed, allowed ? headers : null);
+    previewCheckout();
+  }
   else {
     const config = await fetch('/api/shopify-checkout', { cache: 'no-store', signal: AbortSignal.timeout(8000) })
       .then(r => r.ok ? r.json() : null).catch(() => null);
@@ -12,14 +20,14 @@ if (header && typeof HTMLDialogElement !== 'undefined') {
   }
 }
 
-function initializeCart(open) {
+function initializeCart(open, trial = null) {
   if (!document.querySelector('link[href^="storefront.css"],link[href^="/storefront.css"]')) {
     const style = document.createElement('link');
     style.rel = 'stylesheet';
     style.href = '/storefront.css?v=20261216a';
     document.head.append(style);
   }
-  const storageKey = 'liftera-physical-cart-v1';
+  const storageKey = trial ? 'liftera-trial-cart' : 'liftera-physical-cart-v1';
   let lines = [];
   try { lines = restoreCart(sessionStorage.getItem(storageKey)); } catch {}
   const trigger = document.createElement('button');
@@ -44,6 +52,10 @@ function initializeCart(open) {
     <a class="button button-secondary cart-launch" href="/index.html#waitlist" ${open ? 'hidden' : ''}>Notify me when preorders open</a>
     <button class="cart-continue" type="button">Continue exploring</button>
     <p class="cart-final-note">Prototype shown. Final design may change. VE educational purchases use a separate checkout.</p></div>`;
+  if (trial) {
+    dialog.querySelector('header p').textContent = 'Shopify test · No shipment';
+    dialog.querySelector('.cart-terms span').textContent = 'I’m testing checkout with a Shopify test card only.';
+  }
   document.body.append(dialog);
   const list = dialog.querySelector('.cart-lines');
   const status = dialog.querySelector('.cart-status');
@@ -144,6 +156,11 @@ function initializeCart(open) {
     const note = selector.querySelector('.selector-note');
     if (open && note) note.textContent = 'Preorder item. Estimated shipment: Late January 2027. Transit time is additional.';
     selector.querySelector('[data-cart-mode]').textContent = open ? 'Preorder' : 'Cart preview';
+    if (trial) {
+      if (availability) availability.textContent = 'Private checkout test · Preorders closed';
+      if (note) note.textContent = 'Use a Shopify test card only. No product will ship.';
+      selector.querySelector('[data-cart-mode]').textContent = 'Test checkout';
+    }
     const form = selector.querySelector('form');
     const message = selector.querySelector('.selector-status');
     form.addEventListener('submit', event => {
@@ -171,7 +188,7 @@ function initializeCart(open) {
     status.textContent = '';
     try {
       const response = await fetch('/api/shopify-checkout', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        method: 'POST', headers: { ...trial, 'Content-Type': 'application/json' },
         body: JSON.stringify({ lines, acceptedTerms: POLICY_VERSION }), signal: AbortSignal.any([controller.signal, AbortSignal.timeout(15000)])
       });
       const result = await response.json();

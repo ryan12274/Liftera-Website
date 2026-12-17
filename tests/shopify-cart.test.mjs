@@ -67,3 +67,24 @@ test('checkout rejects foreign origins, malformed input, stale terms and unsuppo
   assert.equal((await onRequest({ request: request({ padding: 'x'.repeat(2100) }) })).status, 413);
   assert.equal((await onRequest({ request: new Request(origin + '/api/shopify-checkout', { method: 'DELETE' }) })).status, 405);
 });
+
+test('private trial requires preview, a current key and a separate test item', async () => {
+  const key = 'a'.repeat(64);
+  const config = { TEST_CHECKOUT_KEY: key, TEST_VARIANT_ID: '12345678901234',
+    TEST_CHECKOUT_EXPIRES: new Date(Date.now() + 60000).toISOString() };
+  async function access(host, token, env = config) {
+    const request = new Request(host + '/api/shopify-checkout', { headers: { Authorization: 'Bearer ' + token } });
+    const result = await (await onRequest({ request, env })).json();
+    assert.equal(result.open, false);
+    return result.test;
+  }
+  assert.equal(await access(origin, key), true);
+  assert.equal(await access('https://liftera.shop', key), false);
+  assert.equal(await access(origin, 'wrong'), false);
+  assert.equal(await access(origin, key, { ...config, TEST_CHECKOUT_EXPIRES: '2000-01-01' }), false);
+  assert.equal(await access(origin, key, { ...config, TEST_VARIANT_ID: '68064017416433' }), false);
+  const item = 'gid://shopify/ProductVariant/' + config.TEST_VARIANT_ID;
+  assert.equal(await createCheckout(lines, shopify((_, nodes) => {
+    assert.ok(nodes.every(n => n.merchandise.id === item));
+  }), item), url);
+});
