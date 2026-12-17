@@ -16,19 +16,20 @@
     clearTimeout(failSafe);
     if (intro.open) intro.close();
   };
-  const finish = () => {
+  const finish = (event) => {
     if (leaving || !intro.open) return;
     leaving = true;
     clearTimeout(timer);
     if (reduced.matches) { close(); return; }
+    if (event) intro.classList.add('is-skipped');
     intro.classList.add('is-leaving');
     // Close after the fade completes, with a fallback if the event is interrupted.
-    exitTimer = setTimeout(close, 300);
+    exitTimer = setTimeout(close, 700);
   };
   intro.addEventListener('transitionend', event => {
     if (leaving && event.target === intro && event.propertyName === 'opacity') close();
   });
-  intro.addEventListener('cancel', event => { event.preventDefault(); finish(); });
+  intro.addEventListener('cancel', event => { event.preventDefault(); finish(event); });
   intro.addEventListener('close', () => {
     clearTimeout(timer);
     clearTimeout(exitTimer);
@@ -44,7 +45,7 @@
     requestAnimationFrame(() => requestAnimationFrame(() => {
       if (leaving || !intro.open) return;
       intro.classList.add('is-playing');
-      timer = setTimeout(finish, 950);
+      timer = setTimeout(finish, 1600);
     }));
   });
 })();
