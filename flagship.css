@@ -207,13 +207,9 @@ body.flagship {
 .flagship .brand-home #mission {
   display:grid; grid-template-columns:minmax(0,1fr) minmax(260px,34%);
   align-items:center; gap:0; padding:0; overflow:hidden; isolation:isolate;
-  border:1px solid #384144; background:#0b1012; border-radius:6px;
+  border:1px solid #384144; background:#111618; border-radius:6px;
 }
-.flagship #mission::before {
-  content:""; position:absolute; inset:0; width:100%; height:100%; z-index:-1;
-  background:linear-gradient(90deg,#080b0cf7,#090d10da 43%,#090d1044),
-    url("media/pull-ups-poster-540.webp") center 45% / cover; filter:grayscale(1);
-}
+.flagship #mission::before {content:none}
 .flagship #mission .pursuit-message {padding:clamp(24px,4.5vw,72px); min-width:0}
 .flagship #mission h2 {
   white-space:normal; font:700 clamp(42px,5.3vw,80px)/1.04 var(--display);
@@ -312,3 +308,68 @@ body.brand-utility {--cyan:#50e2d6; background:linear-gradient(145deg,#131b1d,#0
 .brand-utility :focus-visible {outline:3px solid var(--cyan); outline-offset:4px}
 .brand-utility main .button-primary {background:var(--cyan); color:#041211; min-height:44px; border-radius:4px}
 .flagship [hidden].button,.flagship [hidden].launch-buy {display:none!important}
+
+/* Team directory and company milestones. */
+.secondary .about-team-hero,.secondary .about-team-hero figcaption,.secondary .contact-location {
+  background:#13191b; border-color:#364144;
+}
+.secondary .journey-list {grid-template-columns:repeat(4,minmax(0,1fr)); gap:0}
+.secondary .journey-list>li {
+  display:block; position:relative; border:0; border-radius:0; background:none;
+  padding:24px 20px 0 0; border-top:1px solid #455457;
+}
+.secondary .journey-list>li::before {
+  content:""; position:absolute; top:-5px; left:0; width:9px; height:9px;
+  border-radius:50%; background:var(--cyan);
+}
+.secondary .journey-number {display:none}
+.secondary .journey-list h3 {font-size:24px}
+.secondary .journey-list p:last-child {margin-top:12px; line-height:1.65}
+.secondary .chief-grid {grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; align-items:start}
+.secondary .chief-grid .chief-card {
+  display:grid; grid-template-columns:44px minmax(0,1fr); align-items:center;
+  gap:4px 14px; padding:20px; min-height:0; border-color:#364144!important;
+}
+.secondary .chief-card .chief-initials {
+  grid-row:1/3; width:44px; height:44px; border-radius:5px; background:#102526; border-color:#315658;
+}
+.secondary .chief-card h3 {font:600 22px/1.16 var(--display); margin:0}
+.secondary .chief-card .chief-role {font:500 13px/1.45 Arial,sans-serif!important; text-transform:none; letter-spacing:0; color:#bdc8ca}
+.chief-card details {grid-column:1/-1; margin:8px 0 -10px; border-top:1px solid #364144}
+.chief-card summary {cursor:pointer; display:flex; align-items:center; justify-content:space-between; color:var(--cyan); font-size:13px}
+.chief-card summary::after {content:"+"; font:20px Arial}
+.chief-card details[open] summary::after {content:"−"}
+.secondary .chief-card .chief-bio {margin:0 0 12px; line-height:1.65; color:#d1dada}
+@media(max-width:1000px) {
+  .secondary .chief-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .secondary .journey-list {grid-template-columns:1fr; padding-left:6px}
+  .secondary .journey-list>li {border:0; border-left:1px solid #455457; padding:0 0 30px 24px}
+  .secondary .journey-list>li:last-child {border-color:transparent; padding-bottom:0}
+  .secondary .journey-list>li::before {top:3px; left:-5px}
+}
+@media(max-width:620px) {
+  .secondary .chief-grid {grid-template-columns:1fr; gap:10px}
+  .secondary .chief-grid .chief-card {padding:15px}
+  .secondary .chief-card h3 {font-size:20px}
+}
+
+/* Contact options retain their email destinations and subject lines. */
+.secondary .contact-intro {max-width:none; padding:20px 0 30px}
+.secondary main .contact-intro h1 {font-size:clamp(36px,4.8vw,68px); margin-bottom:14px}
+.secondary .contact-grid {gap:22px}
+.secondary .contact-grid .contact-email {min-height:44px; font-size:clamp(18px,2.2vw,29px)}
+.secondary .contact-primary .contact-topics {background:transparent; border:none; margin:18px 0}
+.secondary .contact-topics a {
+  grid-template-columns:24px minmax(0,1fr) auto; gap:4px 16px; padding:18px 6px;
+  border-color:#364144; align-items:center;
+}
+.secondary .contact-topics a:last-child {border-bottom:1px solid #364144}
+.secondary .contact-topics svg {width:22px; height:22px; grid-column:1; grid-row:1/3; color:var(--cyan)}
+.secondary .contact-topics strong,.secondary .contact-topics span:not([aria-hidden]) {grid-column:2}
+.secondary .contact-topics span[aria-hidden] {grid-column:3; grid-row:1/3}
+.secondary .contact-topics a:is(:hover,:focus-visible) strong {color:var(--cyan)}
+@media(max-width:600px) {
+  .secondary .contact-grid>* {padding:18px}
+  .secondary .contact-topics a {gap:4px 10px; padding:16px 0}
+  .secondary .contact-location h2 {font-size:26px}
+}
