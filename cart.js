@@ -1,9 +1,10 @@
+import { loadCheckout, presentCheckout, previewCheckout } from './checkout-popup.js';
 import { validCheckoutUrl, VARIANTS, CART_LIMIT, POLICY_VERSION, isPreview, restoreCart, validateLines, cartSubtotal, money } from './cart-data.js?v=20261217b';
 
 const header = document.querySelector('.site-header');
 if (header && typeof HTMLDialogElement !== 'undefined') {
   const preview = isPreview(location.hostname);
-  if (preview) initializeCart(false);
+  if (preview) { initializeCart(false); previewCheckout(); }
   else {
     const config = await fetch('/api/shopify-checkout', { cache: 'no-store', signal: AbortSignal.timeout(8000) })
       .then(r => r.ok ? r.json() : null).catch(() => null);
@@ -50,6 +51,7 @@ function initializeCart(open) {
   const terms = dialog.querySelector('.cart-terms input');
   const show = () => {
     header.querySelectorAll('.mobile-menu').forEach(menu => { menu.open = false; });
+    if (open) loadCheckout();
     render();
     if (!dialog.open) {
       document.documentElement.classList.add('physical-cart-open');
@@ -68,10 +70,24 @@ function initializeCart(open) {
     }
   });
   dialog.querySelector('.cart-launch').addEventListener('click', close);
-  terms.addEventListener('change', () => { checkout.disabled = !open || !terms.checked || !lines.length; });
+  let pending;
+  let prepared;
+  const label = checkout.textContent;
+  function resetCheckout() {
+    pending?.abort();
+    pending = prepared = null;
+    checkout.textContent = label;
+    checkout.disabled = !open || !terms.checked || !lines.length;
+  }
+  terms.addEventListener('change', () => {
+    resetCheckout();
+    if (!checkout.disabled) prepareCheckout();
+  });
+  dialog.addEventListener('close', () => { terms.checked = false; resetCheckout(); });
   function save() {
     try { sessionStorage.setItem(storageKey, JSON.stringify(lines)); } catch {}
     terms.checked = false;
+    resetCheckout();
     status.textContent = '';
     render();
   }
@@ -81,7 +97,7 @@ function initializeCart(open) {
     trigger.setAttribute('aria-label', 'Physical product cart, ' + count + (count === 1 ? ' item' : ' items'));
     list.replaceChildren();
     dialog.querySelector('.cart-bottom').hidden = !count;
-    checkout.disabled = !open || !terms.checked || !count;
+    checkout.disabled = !!pending || !open || !terms.checked || !count;
     if (!count) {
       const empty = document.createElement('div');
       empty.className = 'cart-empty';
@@ -147,27 +163,43 @@ function initializeCart(open) {
       } catch (error) { message.textContent = error.message; }
     });
   }
-  checkout.addEventListener('click', async () => {
+  async function prepareCheckout() {
     if (!open || !terms.checked || !lines.length) return;
+    const controller = pending = new AbortController();
     checkout.disabled = true;
     checkout.textContent = 'Connecting to Shopify…';
     status.textContent = '';
     try {
       const response = await fetch('/api/shopify-checkout', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ lines, acceptedTerms: POLICY_VERSION }), signal: AbortSignal.timeout(15000)
+        body: JSON.stringify({ lines, acceptedTerms: POLICY_VERSION }), signal: AbortSignal.any([controller.signal, AbortSignal.timeout(15000)])
       });
       const result = await response.json();
+      if (controller !== pending) return;
       if (!response.ok) throw Error(result.message || 'Checkout is temporarily unavailable. Please try again.');
       const target = new URL(result.checkoutUrl);
       if (!validCheckoutUrl(target.href)) throw Error('Checkout is temporarily unavailable.');
-      // Same-tab, direct Shopify checkout. Do not route through its themed storefront.
-      location.assign(target.href);
+      prepared = target.href;
+      checkout.textContent = label;
     } catch (error) {
-      status.textContent = error.name === 'TimeoutError' ? 'The connection took too long. Your cart is still here. Please try again.' : error.message;
-      checkout.textContent = 'Continue to secure checkout →';
-      checkout.disabled = !terms.checked;
+      if (controller !== pending) return;
+      status.textContent = error.name === 'TimeoutError' ? 'The connection took too long. Your cart is still here.' : error.message;
+      checkout.textContent = 'Retry connection';
+    } finally {
+      if (controller === pending) {
+        pending = null;
+        checkout.disabled = !terms.checked;
+      }
     }
+  }
+  checkout.addEventListener('click', () => {
+    if (!open || !terms.checked || !lines.length || pending) return;
+    if (!prepared) return prepareCheckout();
+    presentCheckout(prepared, () => {
+      lines = [];
+      save();
+      close();
+    }, () => { if (dialog.open) checkout.focus(); });
   });
   render();
 }
