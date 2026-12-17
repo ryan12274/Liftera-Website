@@ -23,7 +23,7 @@
     if (reduced.matches) { close(); return; }
     intro.classList.add('is-leaving');
     // Close after the fade completes, with a fallback if the event is interrupted.
-    exitTimer = setTimeout(close, 800);
+    exitTimer = setTimeout(close, 300);
   };
   intro.addEventListener('transitionend', event => {
     if (leaving && event.target === intro && event.propertyName === 'opacity') close();
@@ -40,11 +40,11 @@
   intro.showModal();
   failSafe = setTimeout(close, 6000);
   // Settle the heading font before starting so its size does not jump mid-animation.
-  Promise.race([document.fonts.ready, new Promise(resolve => setTimeout(resolve, 350))]).then(() => {
+  Promise.race([document.fonts.ready, new Promise(resolve => setTimeout(resolve, 100))]).then(() => {
     requestAnimationFrame(() => requestAnimationFrame(() => {
       if (leaving || !intro.open) return;
       intro.classList.add('is-playing');
-      timer = setTimeout(finish, 2400);
+      timer = setTimeout(finish, 950);
     }));
   });
 })();

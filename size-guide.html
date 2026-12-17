@@ -10,7 +10,7 @@
 <meta property="og:url" content="https://liftera.shop/size-guide"><meta property="og:type" content="website"><meta property="og:image" content="https://liftera.shop/media/drop-chain-1280.webp">
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png"><link rel="shortcut icon" href="/favicon.ico"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="styles.css?v=disclaimer-20261130"><link rel="stylesheet" href="educational-disclaimer.css?v=20261130"><link rel="stylesheet" href="site-polish.css?v=review-thanks-20261202"><link rel="stylesheet" href="size-guide.css?v=20261203">
-<link rel="stylesheet" href="flagship.css?v=2">
+<link rel="stylesheet" href="flagship.css?v=5">
 </head>
 <body class="support-page guide-page flagship secondary">
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -26,9 +26,29 @@
 <main id="main-content" class="guide-main" tabindex="-1">
 <nav class="support-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/drop-chain">Drop Chain</a><span aria-hidden="true">/</span><span aria-current="page">Size &amp; fit</span></nav>
 <section class="guide-hero" aria-labelledby="guide-title">
-<div class="guide-hero-copy"><p class="eyebrow">DROP CHAIN / SIZE &amp; FIT</p><h1 id="guide-title">Choose your length.<br>Keep your belt.</h1><p class="guide-lead">Two sizes. One attachment for the belt you already use.</p><p>Compare the overall lengths, see our prototype connection, and ask us about your belt before choosing.</p><a class="button button-primary" href="#compare-sizes">Compare the sizes</a></div>
+<div class="guide-hero-copy"><p class="eyebrow">DROP CHAIN / SIZE &amp; FIT</p><h1 id="guide-title">Choose your length.<br>Keep your belt.</h1><p class="guide-lead">Two sizes. One attachment for the belt you already use.</p><p>Compare the overall lengths, see our prototype connection, and ask us about your belt before choosing.</p><a class="button button-primary" href="#find-size">Find your size</a></div>
 <figure class="guide-product-photo"><img src="media/drop-chain-640.webp" srcset="media/drop-chain-640.webp 640w, media/drop-chain-1280.webp 1280w" sizes="(max-width:800px) calc(100vw - 40px), 560px" width="1280" height="854" fetchpriority="high" decoding="async" alt="Full Drop Chain prototype showing black webbing, chain, and connection hardware"><figcaption>Current prototype reference. Final design may change.</figcaption></figure>
 </section>
+<!-- catalog:finder -->
+<section class="fit-panel" id="find-size" aria-labelledby="fit-title">
+  <div><p class="eyebrow">SIZE FINDER</p><h2 id="fit-title">Find your length.</h2>
+    <p>Use your height as a starting point. Overall length includes the strap, hardware and chain. Your proportions and belt design also affect fit.</p>
+    <a href="#belt-fit">Check the belt connection <span aria-hidden="true">&rarr;</span></a>
+  </div>
+  <div hidden data-fit-finder data-short="Small–Medium · 48 in overall" data-long="Medium–Large · 60 in overall"
+    data-pending="Choose your height and belt fit above."
+    data-needs-belt="You’ll need a compatible lifting belt. The attachment does not include one."
+    data-check="Check with our team before choosing a size. Include your height and belt model.">
+    <label for="fit-height">Your height</label>
+    <select id="fit-height"><option value="">Select height</option><option value="other">Under 5′0″ or between sizes</option><option value="60">5′0″</option><option value="61">5′1″</option><option value="62">5′2″</option><option value="63">5′3″</option><option value="64">5′4″</option><option value="65">5′5″</option><option value="66">5′6″</option><option value="67">5′7″</option><option value="68">5′8″</option><option value="69">5′9″</option><option value="70">5′10″</option><option value="71">5′11″</option><option value="72">6′0″</option><option value="73">6′1″</option><option value="74">6′2″</option><option value="75">6′3″</option><option value="76">6′4″</option><option value="77">6′5″</option><option value="78">6′6″</option><option value="79">6′7″</option><option value="80">6′8″</option><option value="81">6′9″</option><option value="82">6′10″</option><option value="83">6′11″</option><option value="84">7′0″ or taller</option></select>
+    <label for="fit-belt">Have you checked your belt?</label>
+    <select id="fit-belt"><option value="">Select belt fit</option><option value="confirmed">Yes, my belt is compatible</option><option value="unknown">I’m unsure about fit</option><option value="none">I don’t have a lifting belt</option></select>
+    <output for="fit-height fit-belt" aria-live="polite"></output>
+    <div><a href="/drop-chain#physical-product">View sizes <span aria-hidden="true">&rarr;</span></a><a href="mailto:liftera.mn@mystma.org?subject=Drop%20Chain%20size%20and%20fit">Ask about fit</a></div>
+  </div>
+  <noscript><a href="#compare-sizes">See the height chart below</a></noscript>
+</section>
+<!-- /catalog:finder -->
 <section class="guide-sizes" id="compare-sizes" aria-labelledby="sizes-title">
 <div class="guide-section-heading"><div><p class="eyebrow">THE TWO OPTIONS</p><h2 id="sizes-title">Same purpose.<br>A different length.</h2></div><p>Length is measured across the complete assembled Drop Chain, including its chain and hardware. It is not a waist measurement.</p></div>
 <div class="guide-size-grid">
@@ -52,4 +72,5 @@
 <aside class="ve-educational-disclaimer" aria-label="Educational disclaimer"><p>Disclaimer: This Virtual Enterprise online store is for educational purposes only (2026-2027 – LIFTERA).</p><a href="disclaimer.html">Website &amp; product disclaimer</a></aside>
 </footer>
 <script src="script.js?v=navigation-20261216a" defer></script>
+<script type="module" src="fit.js?v=1"></script>
 </body></html>

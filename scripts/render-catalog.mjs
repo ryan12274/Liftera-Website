@@ -1,4 +1,4 @@
-import { products, ProductCard, Features, Header, ProductIntro, ProductGallery, Anatomy } from './catalog.mjs';
+import { products, ProductCard, Features, Header, ProductIntro, ProductGallery, Anatomy, FitFinder, Comparison } from './catalog.mjs';
 import { money } from '../cart-data.js';
 
 // Read and write UTF-8 through the shell. No server imports or build step on Pages.
@@ -19,6 +19,9 @@ block('header', Header(product,home,page));
 if (home) {
   block('showcase', ProductCard(product,true) + '\n' + Features(product));
   block('anatomy', Anatomy(product));
+  block('compare', Comparison(product));
+} else if (page === 'size-guide.html') {
+  block('finder', FitFinder(product));
 } else if (page === 'drop-chain.html') {
   block('gallery', ProductGallery(product));
   block('intro', ProductIntro(product));
