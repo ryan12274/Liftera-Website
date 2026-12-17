@@ -1,9 +1,8 @@
 (async () => {
  const status=document.getElementById('return-checkout-status'),title=document.querySelector('h1');
- if (location.hash === '#shopify' || location.hash === '#shopify-test') {
-  const test = location.hash === '#shopify-test';
-  title.textContent = test ? 'Test checkout complete.' : 'Thank you for your order.';
-  status.textContent = test ? 'This was a test. No Drop Chain will ship.' : 'Check your email for your Shopify confirmation, order number and a link to track your order.';
+ if (location.hash === '#shopify') {
+  title.textContent = 'Thank you for your order.';
+  status.textContent = 'Check your email for your Shopify confirmation, order number and a link to track your order.';
   return;
  }
  const sessionId=new URLSearchParams(location.search).get('session_id');

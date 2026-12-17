@@ -22,7 +22,7 @@ export function presentCheckout(url, onComplete, onClose) {
   popup.style.setProperty('--shopify-checkout-dialog-height', '840');
   popup.addEventListener('complete', () => {
     onComplete();
-    location.assign(url.includes('/checkouts/do/') ? '/checkout-return#shopify-test' : '/checkout-return#shopify');
+    location.assign('/checkout-return#shopify');
   }, { once: true });
   popup.addEventListener('close', () => {
     popup.remove();
@@ -47,7 +47,7 @@ export function previewCheckout() {
   const match = /^#test-checkout=([a-f0-9]{32})$/.exec(location.hash);
   if (!match) return;
   history.replaceState(history.state, '', location.pathname + location.search);
-  const url = 'https://wvbrfa-cs.myshopify.com/checkouts/do/' + match[1] + '/en-us?skip_shop_pay=true';
+  const url = 'https://wvbrfa-cs.myshopify.com/82811584753/invoices/' + match[1];
   const demo = document.createElement('dialog');
   demo.className = 'cart-dialog';
   Object.assign(demo.style, { inset: '0', margin: 'auto', height: 'fit-content', width: 'min(92vw, 440px)', border: '1px solid #393939' });
@@ -55,15 +55,41 @@ export function previewCheckout() {
   demo.innerHTML = '<header><h2 id="test-title">Checkout preview</h2><button class="cart-close" aria-label="Close">×</button></header>' +
     '<div class="cart-bottom"><p>LIFTERA · Private test order</p>' +
     '<p class="cart-closed">Use a Shopify test card only. Your preview cart stays separate.</p>' +
-    '<button class="button button-primary" disabled>Preparing checkout…</button></div>';
+    '<button class="button button-primary" >Open test checkout ↗</button></div>';
   document.body.append(demo);
   demo.querySelector('.cart-close').onclick = () => demo.close();
   demo.onclose = () => demo.remove();
   demo.showModal();
   const button = demo.querySelector('.button');
-  Promise.race([loadCheckout(), new Promise(resolve => setTimeout(resolve, 5000))]).then(() => {
-    button.disabled = false;
-    button.textContent = 'Open test checkout ↗';
-  });
-  button.onclick = () => presentCheckout(url, () => demo.close(), () => button.focus());
+  // Draft invoices work while the store is locked, but do not provide
+  // Checkout Kit completion events. Never infer payment from window closure.
+  let child;
+  let poll;
+  const message = demo.querySelector('.cart-closed');
+  const original = message.textContent;
+  demo.addEventListener('close', () => clearInterval(poll));
+  button.onclick = () => {
+    if (child && !child.closed) return child.focus();
+    const w = Math.min(720, screen.availWidth);
+    const h = Math.min(840, screen.availHeight);
+    const left = Math.round(window.screenX + (outerWidth - w) / 2);
+    const top = Math.max(0, Math.round(window.screenY + (outerHeight - h) / 2));
+    child = window.open('', '_blank', 'popup,width=' + w + ',height=' + h + ',left=' + left + ',top=' + top);
+    if (!child) {
+      location.assign(url);
+      return;
+    }
+    child.opener = null;
+    child.location.replace(url);
+    message.textContent = 'Continue in the Shopify window. Use a test card only.';
+    button.textContent = 'Return to checkout ↗';
+    clearInterval(poll);
+    poll = setInterval(() => {
+      if (!child.closed) return;
+      clearInterval(poll);
+      message.textContent = original;
+      button.textContent = 'Open test checkout ↗';
+      button.focus();
+    }, 500);
+  };
 }
