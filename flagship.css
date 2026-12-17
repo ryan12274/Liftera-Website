@@ -1,4 +1,9 @@
 /* Shared launch surfaces. Keep the existing site typography and turquoise. */
+body.flagship,body.brand-utility {
+  --body-type:Alata,Arial,sans-serif;
+  font-family:var(--body-type);
+}
+.flagship :is(button,input,select,textarea),.flagship .faq summary {font-family:var(--body-type)}
 body.flagship {
   --cyan:#50e2d6; --line:#34393a; --muted:#b9c1c1;
   --display:Oswald,Impact,"Arial Narrow",Arial,sans-serif;
@@ -13,17 +18,17 @@ body.flagship {
 }
 .flagship .site-header .brand {justify-self:start; min-height:44px}
 .flagship .site-header>nav {display:flex; gap:clamp(18px,2.7vw,42px)}
-.flagship .site-header>nav a {display:flex; align-items:center; min-height:44px; color:#e1e6e5; font:600 14px Arial,sans-serif}
+.flagship .site-header>nav a {display:flex; align-items:center; min-height:44px; color:#e1e6e5; font:400 14px var(--body-type)}
 .flagship .site-header .mobile-menu,.mobile-buy {display:none}
 .flagship .site-header .physical-cart-trigger {position:absolute; right:calc(var(--edge) + 150px); width:54px; gap:5px; padding:0}
 .flagship .physical-cart-word {display:none}
 .flagship .launch-buy,.flagship .button.button-primary:not(:disabled) {
   display:inline-flex; align-items:center; justify-content:center; gap:16px;
   padding:0 24px; min-height:54px; background:var(--cyan); color:#041211;
-  font:800 13px/1.3 Arial,sans-serif; letter-spacing:.045em; text-transform:uppercase;
+  font:700 13px/1.3 var(--body-type); letter-spacing:.045em; text-transform:uppercase;
   border:0; border-radius:4px; text-decoration:none; box-shadow:none;
 }
-.flagship .launch-buy span {font:24px/1 Arial,sans-serif}
+.flagship .launch-buy span {font:24px/1 var(--body-type)}
 .flagship .top-buy {justify-self:end; min-height:44px; padding:0 18px; font-size:12px}
 .flagship :is(.launch-buy,button,.button,.gear-tile a,.size-options label>span) {transition:transform .16s ease,opacity .16s ease}
 .flagship :is(.launch-buy,button:enabled,.button,.gear-tile a,.size-options label):active {transform:scale(.97)}
@@ -44,23 +49,23 @@ body.flagship {
   background:radial-gradient(ellipse 52% 92% at 79% 28%,#293538 0%,#151c1f 43%,transparent 85%),linear-gradient(115deg,#090b0c,#0c0f10)}
 .launch-copy {position:relative; z-index:1}
 .flagship .tech-label,.parts span,.flagship .drop-purchase>.eyebrow {
-  font:700 11px/1.4 Arial,sans-serif; letter-spacing:.16em; text-transform:uppercase; color:var(--cyan); margin:0;
+  font:400 11px/1.4 var(--body-type); letter-spacing:.16em; text-transform:uppercase; color:var(--cyan); margin:0;
 }
 .tech-label::before {content:""; display:inline-block; width:32px; height:2px; background:currentColor; vertical-align:middle; margin-right:14px}
 .flagship .showcase h1 {font:700 clamp(94px,10.2vw,151px)/.94 var(--display); letter-spacing:-.055em; margin:22px 0 28px; color:#fafbfa; text-transform:uppercase}
 .flagship :is(h1,h2,h3) i {color:var(--cyan); font-style:normal}
-.flagship .launch-lead {font:700 clamp(20px,1.8vw,27px)/1.2 Arial,sans-serif; letter-spacing:-.04em; margin:0 0 10px; color:#fff}
-.flagship .launch-description {font:16px/1.55 Arial,sans-serif; color:#bdc6c7; max-width:39ch; margin:0}
+.flagship .launch-lead {font:400 clamp(20px,1.8vw,27px)/1.25 var(--body-type); letter-spacing:-.022em; margin:0 0 10px; color:#fff}
+.flagship .launch-description {font:16px/1.55 var(--body-type); color:#bdc6c7; max-width:39ch; margin:0}
 .launch-actions {display:flex; align-items:center; gap:14px 26px; flex-wrap:wrap; margin-top:30px}
 .launch-actions b {border-left:1px solid #147673; padding-left:16px; letter-spacing:0; font-size:15px}
-.film-link {display:inline-flex; align-items:center; gap:10px; font:600 14px Arial,sans-serif; min-height:44px}
+.film-link {display:inline-flex; align-items:center; gap:10px; font:400 14px var(--body-type); min-height:44px}
 .film-link span {border:1px solid #95a3a5; border-radius:50%; width:30px; height:30px; display:grid; place-items:center}
 .film-link span::before {content:""; border:5px solid transparent; border-left:7px solid currentColor; margin-right:-7px}
 .studio {margin:0; align-self:stretch; display:grid; grid-template-rows:1fr 54px; align-items:center; min-width:0}
 .studio>img {width:114%; max-width:none; margin-left:-4%; aspect-ratio:1.5; height:auto; object-fit:contain; mix-blend-mode:screen}
 .studio:has(button:not(:first-child)[aria-pressed=true])>img {mix-blend-mode:normal; width:100%; margin:auto; aspect-ratio:1.316; border-radius:4px}
 .studio figcaption {display:flex; align-items:center; gap:16px; justify-content:space-between; padding-left:4%}
-.studio small,.kit-note {font:12px/1.5 Arial,sans-serif; color:#b4bfc1}
+.studio small,.kit-note {font:12px/1.5 var(--body-type); color:#b4bfc1}
 .studio .drop-thumbnails:not([hidden]) {display:flex; gap:9px; margin:0}
 .studio button {cursor:pointer; border:1px solid #536063; padding:2px; background:#0a0d0e; border-radius:4px}
 .studio button img {display:block; width:68px; height:46px; object-fit:cover; border-radius:2px}
@@ -79,8 +84,8 @@ body.flagship {
 .parts article:last-child div {max-width:65%}
 .parts article div {padding:clamp(22px,2.5vw,40px)}
 .parts h3 {font:600 clamp(29px,3vw,46px)/1.1 var(--display); letter-spacing:-.025em; margin:15px 0 10px}
-.parts p {color:#d2dadb; font:15px/1.5 Arial,sans-serif; max-width:39ch; margin:0}
-.parts a {display:inline-flex; align-items:center; min-height:44px; gap:12px; font:700 14px Arial,sans-serif; margin-top:6px}
+.parts p {color:#d2dadb; font:15px/1.5 var(--body-type); max-width:39ch; margin:0}
+.parts a {display:inline-flex; align-items:center; min-height:44px; gap:12px; font:400 14px var(--body-type); margin-top:6px}
 .parts a span {font-size:20px}
 .flagship .cf-turnstile {min-height:65px}
 
@@ -132,7 +137,7 @@ body.flagship {
     padding:12px var(--edge) calc(12px + env(safe-area-inset-bottom));
   }
   .mobile-buy strong {font:700 21px/1 var(--display); text-transform:uppercase; letter-spacing:-.04em}
-  .mobile-buy b {font:700 15px Arial,sans-serif}
+  .mobile-buy b {font:700 15px var(--body-type)}
   .mobile-buy .launch-buy {margin-left:auto; min-height:48px}
   .flagship .showcase h1 {font-size:10.5vw}
   .flagship .launch-description {font-size:15px}
@@ -189,7 +194,7 @@ body.flagship {
 .flagship .mobile-menu[open] nav {display:flex; flex-direction:column; gap:0; position:absolute; inset:100% 0 auto; background:#101415; padding:12px var(--edge)}
 .flagship .mobile-menu[open] nav a {display:flex; align-items:center; color:#eef3f3}
 @media(max-width:680px) {
-  .flagship .mobile-buy strong {font-family:Arial,sans-serif; font-size:16px}
+  .flagship .mobile-buy strong {font-family:var(--display); font-size:19px}
   .flagship .drop-gallery .drop-thumbnails button {min-width:0}
   .flagship .drop-gallery .drop-thumbnails img {display:none}
   .flagship .brand-home .pursuit-moment {padding-inline:18px}
@@ -215,7 +220,7 @@ body.flagship {
   white-space:normal; font:700 clamp(42px,5.3vw,80px)/1.04 var(--display);
   letter-spacing:-.047em; margin:22px 0;
 }
-.flagship #mission .pursuit-lead {max-width:32ch; margin:0 0 24px; font:17px/1.5 Arial,sans-serif}
+.flagship #mission .pursuit-lead {max-width:32ch; margin:0 0 24px; font:17px/1.5 var(--body-type)}
 .flagship #mission .pursuit-film {max-width:none; width:100%; margin:0; position:relative; align-self:center}
 .flagship #mission video {width:100%; height:auto; aspect-ratio:9/16; object-fit:contain}
 .flagship #mission figcaption {position:absolute; bottom:0; left:0; right:0; padding:12px 14px; background:#090c0ee8; z-index:2}
@@ -235,7 +240,7 @@ body.flagship {
 .anatomy-map .part-pin {
   position:absolute; translate:-50% -50%; width:46px; height:46px;
   display:grid; place-items:center; border-radius:50%; color:white; background:#101617;
-  border:1px solid #e8eeee; font:700 13px Arial,sans-serif;
+  border:1px solid #e8eeee; font:700 13px var(--body-type);
   box-shadow:0 0 0 6px #05080855; transition:transform .18s ease;
 }
 .part-pin:is([aria-current],:hover,:focus-visible) {background:var(--cyan); color:#081010; border-color:var(--cyan)}
@@ -245,12 +250,12 @@ body.flagship {
   min-height:clamp(290px,45svh,470px); padding:32px 0;
   border-top:1px solid var(--line); scroll-margin-top:29svh;
 }
-.anatomy-notes span {color:var(--cyan); font:700 13px Arial,sans-serif; letter-spacing:.1em}
+.anatomy-notes span {color:var(--cyan); font:700 13px var(--body-type); letter-spacing:.1em}
 .anatomy-notes article>span::before {content:""; display:inline-block; width:32px; height:2px; vertical-align:middle; margin-right:12px; background:currentColor; transform-origin:left; transform:scaleX(.3); transition:transform .24s ease}
 .anatomy-notes .in-view>span::before {transform:scaleX(1)}
 .anatomy-notes h3 {font:700 clamp(30px,3.3vw,54px)/1.08 var(--display); letter-spacing:-.035em; margin:18px 0 0}
-.anatomy-notes p {color:#c3cdcf; font:16px/1.6 Arial,sans-serif; max-width:40ch; margin:14px 0}
-.anatomy-notes a {display:inline-flex; align-items:center; gap:12px; min-height:44px; font:700 15px Arial,sans-serif}
+.anatomy-notes p {color:#c3cdcf; font:16px/1.6 var(--body-type); max-width:40ch; margin:14px 0}
+.anatomy-notes a {display:inline-flex; align-items:center; gap:12px; min-height:44px; font:700 15px var(--body-type)}
 .anatomy-notes a:hover {color:var(--cyan)}
 
 /* Secondary storefront pages keep their own forms, breadcrumbs and content. */
@@ -261,7 +266,7 @@ body.flagship {
   text-transform:uppercase; overflow-wrap:break-word;
 }
 .secondary main .support-intro h1 {font-size:clamp(36px,6.1vw,84px)}
-.secondary main .eyebrow {font:700 11px/1.5 Arial,sans-serif; letter-spacing:.15em}
+.secondary main .eyebrow {font:400 11px/1.5 var(--body-type); letter-spacing:.15em}
 .secondary main :is(.contact-primary,.contact-topics,.support-link-grid>a,.review-form-card,.guide-size-card,.chief-card,.support-callout,.supporter-intro-card) {
   border:1px solid #364144; border-radius:6px; background:linear-gradient(135deg,#191f21,#101415);
 }
@@ -334,10 +339,10 @@ body.brand-utility {--cyan:#50e2d6; background:linear-gradient(145deg,#131b1d,#0
   grid-row:1/3; width:44px; height:44px; border-radius:5px; background:#102526; border-color:#315658;
 }
 .secondary .chief-card h3 {font:600 22px/1.16 var(--display); margin:0}
-.secondary .chief-card .chief-role {font:500 13px/1.45 Arial,sans-serif!important; text-transform:none; letter-spacing:0; color:#bdc8ca}
+.secondary .chief-card .chief-role {font:400 13px/1.45 var(--body-type)!important; text-transform:none; letter-spacing:0; color:#bdc8ca}
 .chief-card details {grid-column:1/-1; margin:8px 0 -10px; border-top:1px solid #364144}
 .chief-card summary {cursor:pointer; display:flex; align-items:center; justify-content:space-between; color:var(--cyan); font-size:13px}
-.chief-card summary::after {content:"+"; font:20px Arial}
+.chief-card summary::after {content:"+"; font:20px var(--body-type)}
 .chief-card details[open] summary::after {content:"−"}
 .secondary .chief-card .chief-bio {margin:0 0 12px; line-height:1.65; color:#d1dada}
 @media(max-width:1000px) {
