@@ -26,8 +26,8 @@ export const products = [{
   ],
   images: [
     { src: 'media/prototype-studio.jpg', alt: 'Drop Chain attachment with black webbing and metal chain', label: 'Full attachment' },
-    { src: 'media/belt-connection-800.webp', alt: 'Webbing looped around a lifting belt', label: 'Belt connection' },
-    { src: 'media/prototype-detail.jpg', alt: 'Close view of the prototype hardware', label: 'Hardware' }
+    { src: 'media/drop-chain-belt.webp', alt: 'Webbing looped around a lifting belt', label: 'Belt connection' },
+    { src: 'media/drop-chain-hardware.webp', alt: 'Close view of the prototype hardware', label: 'Hardware' }
   ]
 }];
 
@@ -65,11 +65,11 @@ export function Features(p) {
   return `<section id="features" class="engineering" aria-labelledby="feature-title">
   <h2 id="feature-title">Built for weighted reps<i>.</i></h2>
   <div class="parts">
-    <article><img src="${belt.src}" alt="${escape(belt.alt)}" loading="lazy" width="800" height="1067">
+    <article><img src="${belt.src}" alt="${escape(belt.alt)}" loading="lazy" width="800" height="1066">
       <div><span>01 / Compatibility</span><h3>Keep your belt</h3><p>${escape(p.specs.fit)}</p><a href="/size-guide#belt-fit">Check belt fit ${arrow}</a></div></article>
     <article id="specs"><div><span>02 / Overall length</span><h3>${p.variants.map(v => escape(v.length.replace(' overall',''))).join(' <i>/</i> ')}</h3>
       <p>Includes chain and hardware. Choose by attachment length, not waist size.</p><a href="/size-guide#find-size">Find your size ${arrow}</a></div></article>
-    <article><img src="${detail.src}" alt="${escape(detail.alt)}" loading="lazy" width="600" height="400">
+    <article><img src="${detail.src}" alt="${escape(detail.alt)}" loading="lazy" width="800" height="1066">
       <div><span>03 / Materials</span><h3>Hardware</h3><p>${escape(p.specs.materials)}</p><a href="#anatomy">Explore the hardware ${arrow}</a></div></article>
   </div>
   <p class="kit-note">${escape(p.specs.contents)}</p>
@@ -107,7 +107,7 @@ export function ProductGallery(p) {
 <figcaption><strong>${p.badges.map(escape).join(' / ')}.</strong> Final design may change.</figcaption>
 </figure>
 <div class="drop-thumbnails" aria-label="Product photos" hidden>
-${p.images.slice(0,2).map((img,i) => `<button type="button" aria-pressed="${i===0}" data-photo="${img.src}" data-alt="${escape(img.alt)}"><img src="${img.src}" alt="" width="100" height="75"><span>${escape(img.label)}</span></button>`).join('\n')}
+${p.images.map((img,i) => `<button type="button" aria-pressed="${i===0}" data-photo="${img.src}" data-alt="${escape(img.alt)}"><img src="${img.src}" alt="" width="100" height="75"><span>${escape(img.label)}</span></button>`).join('\n')}
 </div>`;
 }
 
