@@ -142,18 +142,15 @@ export function FitFinder(p) {
     `<option value="${60+i}">${5+Math.floor(i/12)}′${i%12}″</option>`);
   return `<section class="fit-panel" id="find-size" aria-labelledby="fit-title">
   <div><p class="eyebrow">SIZE FINDER</p><h2 id="fit-title">Find your length.</h2>
-    <p>Use your height as a starting point. Overall length includes the strap, hardware and chain. Your proportions and belt design also affect fit.</p>
+    <p>Select your height to see which Drop Chain length we recommend. Both sizes include the strap, hardware and chain.</p>
     <a href="#belt-fit">Check the belt connection ${arrow}</a>
   </div>
   <div hidden data-fit-finder data-short="${format(p.variants[0])}" data-long="${format(p.variants[1])}"
-    data-pending="Choose your height and belt fit above."
-    data-needs-belt="You’ll need a compatible lifting belt. The attachment does not include one."
-    data-check="Check with our team before choosing a size. Include your height and belt model.">
+    data-pending="Your recommended size will appear here."
+    data-check="Our size chart starts at 5′0″. Ask us about fit before choosing a length.">
     <label for="fit-height">Your height</label>
-    <select id="fit-height"><option value="">Select height</option><option value="other">Under 5′0″ or between sizes</option>${heights.join('')}<option value="84">7′0″ or taller</option></select>
-    <label for="fit-belt">Have you checked your belt?</label>
-    <select id="fit-belt"><option value="">Select belt fit</option><option value="confirmed">Yes, my belt is compatible</option><option value="unknown">I’m unsure about fit</option><option value="none">I don’t have a lifting belt</option></select>
-    <output for="fit-height fit-belt" aria-live="polite"></output>
+    <select id="fit-height"><option value="">Select height</option><option value="other">Under 5′0″</option>${heights.join('')}<option value="84">7′0″ or taller</option></select>
+    <output for="fit-height" aria-live="polite"></output>
     <div><a href="/${p.slug}#physical-product">View sizes ${arrow}</a><a href="mailto:liftera.mn@mystma.org?subject=Drop%20Chain%20size%20and%20fit">Ask about fit</a></div>
   </div>
   <noscript><a href="#compare-sizes">See the height chart below</a></noscript>
