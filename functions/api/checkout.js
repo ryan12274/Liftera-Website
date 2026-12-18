@@ -74,7 +74,7 @@ export async function onRequest({request, env}) {
    'line_items[0][price_data][currency]':'usd',
    'line_items[0][price_data][unit_amount]':'3500',
    'line_items[0][price_data][product_data][name]':'Drop Chain preorder (TEST ONLY)',
-   'line_items[0][price_data][product_data][description]':'1 attachment only. Belt and plates not included. Prototype shown; final design may change.',
+   'line_items[0][price_data][product_data][description]':'1 attachment only. Belt and plates not included.',
    'line_items[0][price_data][product_data][images][0]':url.origin+'/drop-chain-prototype.jpg',
    'line_items[0][quantity]':'1',
    'shipping_address_collection[allowed_countries][0]':'US',

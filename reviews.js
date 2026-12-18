@@ -7,7 +7,7 @@
   const article=document.createElement('article'),rating=document.createElement('p'),heading=document.createElement('h3'),context=document.createElement('p'),body=document.createElement('p');
   rating.className='review-stars';rating.textContent='★'.repeat(review.rating)+'☆'.repeat(5-review.rating);rating.setAttribute('aria-label',review.rating+' out of 5 stars');
   heading.textContent=review.display_name;
-  context.className='review-context';context.textContent=(review.experience==='prototype'?'Prototype / prelaunch experience':'Physical product experience')+(review.provided_sample?' · Free sample provided by LIFTERA':'');
+  context.className='review-context';context.textContent=(review.experience==='prototype'?'Prelaunch sample':'Physical product experience')+(review.provided_sample?' · Free sample provided by LIFTERA':'');
   body.className='review-body';body.textContent=review.body;
   article.append(rating,heading,context,body);list.append(article);
  };

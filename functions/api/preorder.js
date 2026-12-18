@@ -111,7 +111,7 @@ export async function onRequest({request,env}){
    'line_items[0][price_data][currency]':'usd','line_items[0][price_data][unit_amount]':String(TERMS.priceCents),
    'line_items[0][price_data][tax_behavior]':'exclusive',
    'line_items[0][price_data][product_data][name]':'Drop Chain preorder'+(ctx.testMode?' (TEST ONLY)':''),
-   'line_items[0][price_data][product_data][description]':'One attachment. Belt and plates not included. Estimated to ship '+TERMS.shippingEstimate+'. Prototype shown; final design may change.',
+   'line_items[0][price_data][product_data][description]':'One attachment. Belt and plates not included. Estimated to ship '+TERMS.shippingEstimate+'.',
    'line_items[0][price_data][product_data][images][0]':ctx.url.origin+'/drop-chain-prototype.jpg',
    'line_items[0][quantity]':'1','shipping_address_collection[allowed_countries][0]':'US',
    'shipping_options[0][shipping_rate_data][display_name]':'Address validation required',

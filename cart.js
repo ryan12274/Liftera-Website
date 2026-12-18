@@ -51,7 +51,7 @@ function initializeCart(open, trial = null) {
     <button class="button button-primary cart-checkout" type="button" disabled>${open ? 'Continue to secure checkout →' : 'Checkout not open yet'}</button>
     <a class="button button-secondary cart-launch" href="/index.html#waitlist" ${open ? 'hidden' : ''}>Notify me when preorders open</a>
     <button class="cart-continue" type="button">Continue exploring</button>
-    <p class="cart-final-note">Prototype shown. Final design may change. VE educational purchases use a separate checkout.</p></div>`;
+    <p class="cart-final-note">VE educational purchases use a separate checkout.</p></div>`;
   if (trial) {
     dialog.querySelector('header p').textContent = 'Shopify test · No shipment';
     dialog.querySelector('.cart-terms span').textContent = 'I’m testing checkout with a Shopify test card only.';
@@ -124,7 +124,7 @@ function initializeCart(open, trial = null) {
       const variant = VARIANTS.find(v => v.id === line.id);
       const article = document.createElement('article');
       article.className = 'cart-line';
-      article.innerHTML = `<img src="/media/drop-chain-640.webp" width="70" height="76" alt="Drop Chain prototype"><div><h3>Drop Chain</h3><p>${variant.name} · ${variant.length}</p><p>${money(variant.priceCents)} USD each</p><strong class="cart-line-total">${money(variant.priceCents * line.quantity)}</strong><div class="cart-line-controls"><button type="button" data-action="minus" aria-label="Decrease ${variant.name} quantity">−</button><output aria-label="${variant.name} quantity">${line.quantity}</output><button type="button" data-action="plus" aria-label="Increase ${variant.name} quantity" ${count >= CART_LIMIT ? 'disabled' : ''}>+</button><button type="button" class="cart-remove" data-action="remove" aria-label="Remove ${variant.name}">Remove</button></div></div>`;
+      article.innerHTML = `<img src="/media/drop-chain-640.webp" width="70" height="76" alt="Drop Chain"><div><h3>Drop Chain</h3><p>${variant.name} · ${variant.length}</p><p>${money(variant.priceCents)} USD each</p><strong class="cart-line-total">${money(variant.priceCents * line.quantity)}</strong><div class="cart-line-controls"><button type="button" data-action="minus" aria-label="Decrease ${variant.name} quantity">−</button><output aria-label="${variant.name} quantity">${line.quantity}</output><button type="button" data-action="plus" aria-label="Increase ${variant.name} quantity" ${count >= CART_LIMIT ? 'disabled' : ''}>+</button><button type="button" class="cart-remove" data-action="remove" aria-label="Remove ${variant.name}">Remove</button></div></div>`;
       for (const button of article.querySelectorAll('button')) {
         button.dataset.id = line.id;
         button.addEventListener('click', () => {

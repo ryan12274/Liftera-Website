@@ -4,7 +4,6 @@ import { VARIANTS, money } from '../cart-data.js';
 export const products = [{
   slug: 'drop-chain', name: 'Drop Chain', category: 'Lifting belt attachment',
   variants: VARIANTS, priceCents: VARIANTS[0].priceCents,
-  badges: ['Prototype shown'],
   tagline: 'Add weight. Keep your belt.',
   description: 'Turn your compatible lifting belt into a dip belt for weighted dips and pull-ups.',
   specs: {
@@ -18,7 +17,7 @@ export const products = [{
       copy: 'The black polypropylene strap wraps around your lifting belt. Check the fit against your buckle and belt shape.',
       href: '/size-guide#belt-fit', action: 'See the belt connection' },
     { id: 'clips', title: 'Carabiners', x: 46, y: 35,
-      copy: 'The silver clips connect the chain to the D-rings at each end of the strap. Look for the two connection points on the prototype.',
+      copy: 'The silver clips connect the chain to the D-rings at each end of the strap.',
       href: '/drop-chain#product-specifications', action: 'View materials and testing' },
     { id: 'chain', title: 'Chain', x: 41, y: 75,
       copy: 'The chain carries the plate below your belt during dips and pull-ups. The listed length includes the strap and hardware, too.',
@@ -27,7 +26,7 @@ export const products = [{
   images: [
     { src: 'media/prototype-studio.jpg', alt: 'Drop Chain attachment with black webbing and metal chain', label: 'Full attachment' },
     { src: 'media/drop-chain-belt.webp', alt: 'Webbing looped around a lifting belt', label: 'Belt connection' },
-    { src: 'media/drop-chain-hardware.webp', alt: 'Close view of the prototype hardware', label: 'Hardware' }
+    { src: 'media/drop-chain-hardware.webp', alt: 'Close-up of the Drop Chain strap, D-ring and carabiner', label: 'Hardware' }
   ]
 }];
 
@@ -55,7 +54,7 @@ export function ProductCard(p, featured = false) {
     <img id="drop-photo" src="${photo.src}" alt="${escape(photo.alt)}" width="1400" height="933" fetchpriority="high">
     <figcaption><div class="drop-thumbnails" aria-label="Product photos" hidden>
     ${p.images.map((img,i) => `<button type="button" aria-pressed="${i===0}" aria-label="${escape(img.label)}" data-photo="${img.src}" data-alt="${escape(img.alt)}"><img src="${img.src}" width="72" height="52" alt=""></button>`).join('\n    ')}
-    </div><small>${p.badges.map(escape).join(' / ')}. Final design may change.</small></figcaption>
+    </div><small>Attachment only</small></figcaption>
   </figure>
 </section>`;
 }
@@ -104,7 +103,7 @@ export function ProductGallery(p) {
   const first = p.images[0];
   return `<figure class="drop-main-photo">
 <img id="drop-photo" src="${first.src}" width="1400" height="933" fetchpriority="high" decoding="async" alt="${escape(first.alt)}">
-<figcaption><strong>${p.badges.map(escape).join(' / ')}.</strong> Final design may change.</figcaption>
+<figcaption>${escape(p.specs.contents)}</figcaption>
 </figure>
 <div class="drop-thumbnails" aria-label="Product photos" hidden>
 ${p.images.map((img,i) => `<button type="button" aria-pressed="${i===0}" data-photo="${img.src}" data-alt="${escape(img.alt)}"><img src="${img.src}" alt="" width="100" height="75"><span>${escape(img.label)}</span></button>`).join('\n')}
@@ -118,7 +117,7 @@ export function Anatomy(p) {
   const number = i => String(i+1).padStart(2,'0');
   return `<section id="anatomy" aria-labelledby="anatomy-heading">
   <div class="anatomy-frame">
-    <p class="tech-label">${escape(p.name)} / Prototype</p>
+    <p class="tech-label">${escape(p.name)} / Components</p>
     <h2 id="anatomy-heading">Inside the build<i>.</i></h2>
     <div class="anatomy-map">
       <img src="${photo.src}" alt="${escape(photo.alt)}" width="1400" height="933" loading="lazy">
