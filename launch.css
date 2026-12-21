@@ -1,0 +1,20 @@
+.studio,.drop-main-photo {position:relative}
+#drop-photo {cursor:zoom-in}
+.photo-zoom,.photo-viewer button {color:white; background:#131819; border:1px solid #4c5658; border-radius:50%; width:44px; height:44px; display:grid; place-items:center; cursor:pointer}
+.photo-zoom {position:absolute; right:12px; top:12px; z-index:2}
+.photo-zoom:hover,.photo-viewer button:hover {border-color:#50e2d6; color:#50e2d6}
+html:has(.photo-viewer[open]) {overflow:hidden}
+.photo-viewer {background:#090b0c; border:1px solid #34393a; margin:auto; padding:0; width:min(96vw,1440px); max-width:96vw; max-height:96dvh; border-radius:8px}
+.photo-viewer::backdrop {background:rgb(0 0 0 / .87)}
+.photo-viewer>div {display:flex; justify-content:flex-end; gap:12px; padding:8px}
+.photo-viewer button:first-child {border-radius:24px; width:auto; padding:0 20px; font:14px Alata,sans-serif}
+.photo-viewer button:last-child {font:28px Arial,sans-serif}
+.photo-viewer section {margin:0; padding:0; width:100%; max-width:none; height:78dvh; overflow:auto; overscroll-behavior:contain}
+.photo-viewer img {display:block; width:100%; height:100%; max-width:none; object-fit:contain; cursor:zoom-in}
+.photo-viewer .enlarged img {width:200%; height:200%; cursor:zoom-out}
+.cart-bottom .cart-estimate {padding-top:12px; border-top:1px solid #424848; color:#50e2d6}
+.cart-bottom .cart-checkout[hidden] {display:none}
+@media(max-width:380px) {
+  .flagship .mobile-buy strong {font-size:16px}
+  .flagship .mobile-buy .launch-buy {padding-inline:10px; font-size:11px}
+}

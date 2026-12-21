@@ -2,7 +2,7 @@
    The 20-item basket limit is not the shared inventory cap. See docs/shopify.md. */
 export const SHOP_DOMAIN = 'wvbrfa-cs.myshopify.com';
 export const CART_LIMIT = 20;
-export const POLICY_VERSION = '2026-12-17';
+export const POLICY_VERSION = '2026-12-21';
 export const VARIANTS = Object.freeze([
   { id: '67791552905457', name: 'Small–Medium', length: '48 in overall', priceCents: 2799 },
   { id: '67798868328689', name: 'Medium–Large', length: '60 in overall', priceCents: 2799 }
@@ -28,6 +28,10 @@ export function restoreCart(raw) {
 }
 export function cartSubtotal(lines) {
   return validateLines(lines).reduce((sum, line) => sum + VARIANTS.find(v => v.id === line.id).priceCents * line.quantity, 0);
+}
+export const SHIPPING_CENTS = 800;
+export function totalBeforeTax(lines) {
+  return lines.length ? cartSubtotal(lines) + SHIPPING_CENTS : 0;
 }
 export function validCheckoutUrl(value) {
   try {

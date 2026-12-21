@@ -1,5 +1,5 @@
 import { loadCheckout, presentCheckout, previewCheckout } from './checkout-popup.js?v=20261217c';
-import { validCheckoutUrl, VARIANTS, CART_LIMIT, POLICY_VERSION, isPreview, restoreCart, validateLines, cartSubtotal, money } from './cart-data.js?v=20261217b';
+import { validCheckoutUrl, VARIANTS, CART_LIMIT, POLICY_VERSION, isPreview, restoreCart, validateLines, cartSubtotal, money, SHIPPING_CENTS, totalBeforeTax } from './cart-data.js?v=20261221';
 
 const header = document.querySelector('.site-header');
 if (header && typeof HTMLDialogElement !== 'undefined') {
@@ -27,6 +27,12 @@ function initializeCart(open, trial = null) {
     style.href = '/storefront.css?v=20261216a';
     document.head.append(style);
   }
+  if (open && !trial) {
+    document.querySelectorAll('.top-buy, .mobile-buy a, .launch-actions a.launch-buy').forEach(link => {
+      link.firstChild.textContent = 'Preorder ';
+      link.href = '/drop-chain#physical-product';
+    });
+  }
   const storageKey = trial ? 'liftera-trial-cart' : 'liftera-physical-cart-v1';
   let lines = [];
   try { lines = restoreCart(sessionStorage.getItem(storageKey)); } catch {}
@@ -44,13 +50,15 @@ function initializeCart(open, trial = null) {
   dialog.innerHTML = `<header><div><h2 id="cart-title">Your cart.</h2><p>${open ? 'Physical product preorder' : 'Preview only · no order or reservation'}</p></div><button class="cart-close" type="button" aria-label="Close cart" autofocus>×</button></header>
     <div class="cart-lines"></div><p class="cart-status" role="status" aria-live="polite"></p>
     <div class="cart-bottom" hidden><div class="cart-subtotal"><span>Subtotal</span><strong class="cart-total"></strong></div>
-    <p>Shipping and any applicable tax are additional. Final totals are shown in Shopify checkout.</p>
+    <div class="cart-subtotal"><span>Flat shipping</span><span>${money(SHIPPING_CENTS)}</span></div>
+    <div class="cart-subtotal cart-estimate"><span>Total before tax</span><strong class="cart-before-tax" aria-live="polite"></strong></div>
+    <p>Lower 48 states and D.C. only. Applicable tax is calculated at checkout.</p>
     <p>Preorder estimate: ships late January 2027. Attachment only; belt and plates not included.</p>
-    <p class="cart-closed" ${open ? 'hidden' : ''}>Preorders are not open. Try the cart here; no payment is taken and stock is not reserved.</p>
+    <p class="cart-closed" ${open ? 'hidden' : ''}>Preorders are closed. Your cart does not reserve stock.</p>
     <label class="cart-terms" ${open ? '' : 'hidden'}><input type="checkbox"><span>I have read the <a href="/preorder-policy">preorder &amp; return terms</a>, including the estimated shipment window, full payment now, and cancellation before shipment.</span></label>
-    <button class="button button-primary cart-checkout" type="button" disabled>${open ? 'Continue to secure checkout →' : 'Checkout not open yet'}</button>
+    <button class="button button-primary cart-checkout" type="button" ${open ? '' : 'hidden'} disabled>${open ? 'Continue to secure checkout →' : 'Checkout not open yet'}</button>
     <a class="button button-secondary cart-launch" href="/index.html#waitlist" ${open ? 'hidden' : ''}>Notify me when preorders open</a>
-    <button class="cart-continue" type="button">Continue exploring</button>
+    <button class="cart-continue" type="button">Continue shopping</button>
     <p class="cart-final-note">VE educational purchases use a separate checkout.</p></div>`;
   if (trial) {
     dialog.querySelector('header p').textContent = 'Shopify test · No shipment';
@@ -120,6 +128,7 @@ function initializeCart(open, trial = null) {
       return;
     }
     dialog.querySelector('.cart-total').textContent = money(cartSubtotal(lines)) + ' USD';
+    dialog.querySelector('.cart-before-tax').textContent = money(totalBeforeTax(lines)) + ' USD';
     for (const line of lines) {
       const variant = VARIANTS.find(v => v.id === line.id);
       const article = document.createElement('article');
@@ -162,6 +171,28 @@ function initializeCart(open, trial = null) {
       selector.querySelector('[data-cart-mode]').textContent = 'Test checkout';
     }
     const form = selector.querySelector('form');
+    const bar = document.querySelector('.mobile-buy');
+    if (bar && preview) {
+      const link = bar.querySelector('a');
+      const title = bar.querySelector('strong');
+      const selected = () => VARIANTS.find(v => v.id === form.elements.size.value);
+      const updateBar = () => {
+        const size = selected();
+        title.textContent = size ? 'Drop Chain · ' + size.length.split(' ')[0] + '″' : 'Drop Chain';
+        link.textContent = size ? 'Add to cart' : open ? 'Preorder' : 'View sizes';
+      };
+      form.addEventListener('change', updateBar);
+      window.addEventListener('pageshow', updateBar);
+      updateBar();
+      for (const action of [link, document.querySelector('.top-buy')]) {
+        action?.addEventListener('click', event => {
+          event.preventDefault();
+          preview.open = true;
+          if (action === link && selected()) form.requestSubmit();
+          else selector.scrollIntoView({block:'center'});
+        });
+      }
+    }
     const message = selector.querySelector('.selector-status');
     form.addEventListener('submit', event => {
       event.preventDefault();

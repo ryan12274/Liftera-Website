@@ -24,9 +24,9 @@ export const products = [{
       href: '/size-guide', action: 'Compare lengths' }
   ],
   images: [
-    { src: 'media/prototype-studio.jpg', alt: 'Drop Chain attachment with black webbing and metal chain', label: 'Full attachment' },
-    { src: 'media/drop-chain-belt.webp', alt: 'Webbing looped around a lifting belt', label: 'Belt connection' },
-    { src: 'media/drop-chain-hardware.webp', alt: 'Close-up of the Drop Chain strap, D-ring and carabiner', label: 'Hardware' }
+    { thumb: 'media/full-thumb.webp', src: 'media/chain-studio.webp', alt: 'Drop Chain attachment with black webbing and metal chain', label: 'Full attachment' },
+    { thumb: 'media/belt-thumb.webp', src: 'media/drop-chain-belt.webp', alt: 'Webbing looped around a lifting belt', label: 'Belt connection' },
+    { thumb: 'media/hardware-thumb.webp', src: 'media/drop-chain-hardware.webp', alt: 'Close-up of the Drop Chain strap, D-ring and carabiner', label: 'Hardware' }
   ]
 }];
 
@@ -47,13 +47,13 @@ export function ProductCard(p, featured = false) {
     <h1 id="brand-title">${escape(p.name).replace(' ', ' <br>')}<i>.</i></h1>
     <p class="launch-lead">${escape(p.tagline)}</p>
     <p class="launch-description">${escape(p.description)}</p>
-    <div class="launch-actions"><a class="launch-buy" href="${link(p)}">Buy now ${price(p)} ${arrow}</a>
+    <div class="launch-actions"><a class="launch-buy" href="/${p.slug}">View product ${price(p)} ${arrow}</a>
     <a class="film-link" href="#mission"><span aria-hidden="true"></span>See it in action</a></div>
   </div>
   <figure class="studio">
     <img id="drop-photo" src="${photo.src}" alt="${escape(photo.alt)}" width="1400" height="933" fetchpriority="high">
     <figcaption><div class="drop-thumbnails" aria-label="Product photos" hidden>
-    ${p.images.map((img,i) => `<button type="button" aria-pressed="${i===0}" aria-label="${escape(img.label)}" data-photo="${img.src}" data-alt="${escape(img.alt)}"><img src="${img.src}" width="72" height="52" alt=""></button>`).join('\n    ')}
+    ${p.images.map((img,i) => `<button type="button" aria-pressed="${i===0}" aria-label="${escape(img.label)}" data-photo="${img.src}" data-alt="${escape(img.alt)}"><img src="${img.thumb}" width="72" height="52" alt=""></button>`).join('\n    ')}
     </div><small>Attachment only</small></figcaption>
   </figure>
 </section>`;
@@ -79,14 +79,14 @@ export function Header(p, home, page = '') {
   const secondary = !home && page !== 'drop-chain.html';
   const nav = [['Features',home?'#features':'/index.html#features'],['Specs',home?'#specs':(secondary?'/drop-chain':'')+'#product-specifications'],['FAQ',home?'#faq':(secondary?'/drop-chain':'')+'#product-faq'],['About us','about.html'],['Contact','contact.html']]
     .map(([name,url]) => `<a href="${url}"${url===page?' aria-current="page"':''}>${name}</a>`).join('');
-  const target = home || secondary ? link(p) : '#physical-product';
+  const target = home || secondary ? '/' + p.slug : '#physical-product';
   return `<header class="site-header editorial-header">
   <a class="brand" href="index.html"><img src="lifteralogo.svg?v=5" width="1260" height="390" alt="LIFTERA home"></a>
   <nav aria-label="Main navigation">${nav}</nav>
-  <a class="launch-buy top-buy" href="${target}">Buy now ${arrow}</a>
+  <a class="launch-buy top-buy" href="${target}">${home || secondary ? 'View product' : 'View sizes'} ${arrow}</a>
   <details class="mobile-menu"><summary>Menu</summary><nav aria-label="Mobile navigation">${nav}</nav></details>
 </header>
-${secondary ? '' : `<aside class="mobile-buy" aria-label="Purchase options"><strong>${escape(p.name)}</strong>${price(p)}<a class="launch-buy" href="${target}">Buy now ${arrow}</a></aside>`} `;
+${secondary ? '' : `<aside class="mobile-buy" aria-label="Purchase options"><strong>${escape(p.name)}</strong>${price(p)}<a class="launch-buy" href="${target}">${home || secondary ? 'View product' : 'View sizes'} ${arrow}</a></aside>`}`;
 }
 
 export function ProductIntro(p) {
@@ -106,7 +106,7 @@ export function ProductGallery(p) {
 <figcaption>${escape(p.specs.contents)}</figcaption>
 </figure>
 <div class="drop-thumbnails" aria-label="Product photos" hidden>
-${p.images.map((img,i) => `<button type="button" aria-pressed="${i===0}" data-photo="${img.src}" data-alt="${escape(img.alt)}"><img src="${img.src}" alt="" width="100" height="75"><span>${escape(img.label)}</span></button>`).join('\n')}
+${p.images.map((img,i) => `<button type="button" aria-pressed="${i===0}" data-photo="${img.src}" data-alt="${escape(img.alt)}"><img src="${img.thumb}" alt="" width="100" height="75"><span>${escape(img.label)}</span></button>`).join('\n')}
 </div>`;
 }
 

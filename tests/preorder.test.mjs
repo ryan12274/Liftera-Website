@@ -18,7 +18,9 @@ async function database(){
  const sql=new DatabaseSync(':memory:');sql.exec(await readFile(new URL('../migrations/0002_preorders.sql',import.meta.url),'utf8'));
  return{sql,prepare(query){return{bind(...values){const stmt=sql.prepare(query.replace(/\?\d+/g,'?'));return{async run(){stmt.run(...values);return{success:true};},async first(){return stmt.get(...values)||null;}}},async first(){return sql.prepare(query).get()||null;}}}};
 }
-test('live creation stays closed until every launch gate passes and preview rejects live keys',async()=>{
+test('live creation stays closed until every launch gate passes and preview rejects live keys',async(t)=>{
+ const cutoff=Date.parse(TERMS.estimateValidUntil);
+ const clock=t.mock.method(Date,'now',()=>cutoff-1);
  const previous=globalThis.fetch;globalThis.fetch=async()=>{throw Error('must not contact Stripe');};
  try{
   assert.equal((await onRequest({request:req(create,{sender:'https://other.example'}),env})).status,403);
@@ -30,6 +32,8 @@ test('live creation stays closed until every launch gate passes and preview reje
   for(const missing of ['PREORDER_SHIPPING_CENTS','STRIPE_WEBHOOK_SECRET','ORDERS_DB','PREORDERS_OPEN']){
    const copy={...liveEnv};delete copy[missing];assert.equal(contextFor(req(create,{origin:'https://liftera.shop'}),copy).liveReady,false,missing);
   }
+  clock.mock.mockImplementation(()=>cutoff);
+  assert.equal(contextFor(req(create,{origin:'https://liftera.shop'}),liveEnv).liveReady,false);
  }finally{TERMS.readyForLive=false;globalThis.fetch=previous;}
 });
 test('price, terms, shipping restrictions and idempotency are owned by server',async()=>{
