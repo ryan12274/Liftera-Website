@@ -20,8 +20,17 @@ body.flagship {
 .flagship .site-header>nav {display:flex; gap:clamp(18px,2.7vw,42px)}
 .flagship .site-header>nav a {display:flex; align-items:center; min-height:44px; color:#e1e6e5; font:400 14px var(--body-type)}
 .flagship .site-header .mobile-menu,.mobile-buy {display:none}
-.flagship .site-header .physical-cart-trigger {position:absolute; right:calc(var(--edge) + 150px); width:54px; gap:5px; padding:0}
+.flagship .site-header .physical-cart-trigger {width:54px; gap:5px; padding:0}
 .flagship .physical-cart-word {display:none}
+@media (width > 850px) {
+  .flagship .site-header.editorial-header:has(.physical-cart-trigger) {
+    grid-template-columns:auto 1fr auto auto;
+    column-gap:14px;
+  }
+  .flagship .site-header>nav {justify-self:center}
+  .flagship .site-header .physical-cart-trigger {grid-area:1 / 3}
+  .flagship .site-header:has(.physical-cart-trigger) .top-buy {grid-area:1 / 4; white-space:nowrap}
+}
 .flagship .launch-buy,.flagship .button.button-primary:not(:disabled) {
   display:inline-flex; align-items:center; justify-content:center; gap:16px;
   padding:0 24px; min-height:54px; background:var(--cyan); color:#041211;
