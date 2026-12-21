@@ -52,7 +52,7 @@ function initializeCart(open, trial = null) {
     <div class="cart-bottom" hidden><div class="cart-subtotal"><span>Subtotal</span><strong class="cart-total"></strong></div>
     <div class="cart-subtotal"><span>Flat shipping</span><span>${money(SHIPPING_CENTS)}</span></div>
     <div class="cart-subtotal cart-estimate"><span>Total before tax</span><strong class="cart-before-tax" aria-live="polite"></strong></div>
-    <p>Lower 48 states and D.C. only. Applicable tax is calculated at checkout.</p>
+    <p>Lower 48 states only. Applicable tax is calculated at checkout.</p>
     <p>Preorder estimate: ships late January 2027. Attachment only; belt and plates not included.</p>
     <p class="cart-closed" ${open ? 'hidden' : ''}>Preorders are closed. Your cart does not reserve stock.</p>
     <label class="cart-terms" ${open ? '' : 'hidden'}><input type="checkbox"><span>I have read the <a href="/preorder-policy">preorder &amp; return terms</a>, including the estimated shipment window, full payment now, and cancellation before shipment.</span></label>
