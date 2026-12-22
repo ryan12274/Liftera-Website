@@ -1,0 +1,66 @@
+.flagship .walkthrough {
+  margin: 0 var(--edge);
+  padding: clamp(32px,5vw,72px) 0;
+  font: 16px/1.6 var(--body-type);
+}
+.walkthrough :is(h1,h2,h3) {
+  font: 600 clamp(24px,2vw,30px)/1.12 var(--display);
+  text-transform: uppercase;
+  letter-spacing: -.025em;
+  margin: 0;
+}
+.walkthrough h1 {font-size: clamp(52px,7.6vw,108px); line-height: .99}
+.walkthrough p {color: var(--muted); margin: 12px 0; max-width: 55ch}
+.walkthrough :is(h1,h2,h3) span,.walkthrough a {color: var(--cyan)}
+.walkthrough a {text-decoration: underline; text-underline-offset: 4px}
+.walkthrough a:hover {color: white}
+.walkthrough :focus-visible {outline: 3px solid white; outline-offset: 4px}
+.walkthrough :where(.intro,ol,.check,#in-action) {
+  display: grid;
+  gap: clamp(20px,3vw,52px);
+  grid-template-columns: repeat(2,minmax(0,1fr));
+}
+.walkthrough .intro {align-items: end}
+.walkthrough ol {
+  list-style: none;
+  padding: 0;
+  margin: clamp(30px,4vw,60px) 0;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+}
+.walkthrough .closeup {position: relative; display: block; margin-bottom: 20px}
+.walkthrough .closeup img {display: block; width: 100%; height: auto; border-radius: 6px}
+.walkthrough .closeup span {
+  position: absolute; right: 12px; bottom: 12px;
+  background: #090b0ce6; color: white; border-radius: 3px;
+  font-size: 14px; padding: 6px 12px;
+}
+.walkthrough .closeup:hover span {background: var(--cyan); color: #090b0c}
+.walkthrough li span {margin-right: 6px}
+.walkthrough .check {border-block: 1px solid var(--line); padding: 40px 0}
+.walkthrough :is(.check,#in-action) {scroll-margin-top: 90px}
+.walkthrough #in-action {margin-top: 52px; grid-template-columns: 1.35fr 1fr 1fr}
+.walkthrough #training {font-size: clamp(40px,5vw,76px)}
+.walkthrough figure {margin: 0}
+.walkthrough video {width: 100%; height: auto; border-radius: 6px}
+.walkthrough figcaption {margin-top: 12px}
+.walkthrough figcaption p {font-size: 14px}
+.walkthrough dialog {
+  margin: auto; padding: 0; background: #090b0c; color: white;
+  border: 1px solid var(--line); max-width: 94vw; max-height: 96dvh;
+}
+.walkthrough dialog::backdrop {background: #000d}
+.walkthrough dialog img {display: block; max-height: 82dvh; max-width: 92vw; width: auto}
+.walkthrough dialog form {display: flex; align-items: center; justify-content: space-between; padding-left: 14px}
+.walkthrough dialog button {background: transparent; color: var(--cyan); border: 0; padding: 0 16px; cursor: pointer}
+body:has(.walkthrough dialog[open]) {overflow: hidden}
+@media (max-width: 800px) {
+  .walkthrough :is(.intro,ol,.check) {grid-template-columns: 1fr; gap: 24px}
+  .walkthrough .intro {gap: 8px}
+  .walkthrough #in-action {grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px}
+  .walkthrough #in-action > div {grid-column: 1/-1; margin-bottom: 14px}
+  .walkthrough ol li {max-width: 490px; margin: 0 auto}
+}
+@media (max-width: 540px) {
+  .walkthrough #in-action {grid-template-columns: 1fr}
+  .walkthrough video {display: block; max-height: 68svh; background: #040505}
+}
