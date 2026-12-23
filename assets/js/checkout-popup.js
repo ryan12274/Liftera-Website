@@ -1,4 +1,4 @@
-import { validCheckoutUrl } from './cart-data.js?v=20261217b';
+import { validCheckoutUrl } from './cart-data.js?v=20261221';
 
 let loading;
 export function loadCheckout() {

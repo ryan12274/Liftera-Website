@@ -1,4 +1,4 @@
-import { isPreview, validateLines, SHOP_DOMAIN, VARIANTS, validCheckoutUrl, POLICY_VERSION } from '../../cart-data.js';
+import { isPreview, validateLines, SHOP_DOMAIN, VARIANTS, validCheckoutUrl, POLICY_VERSION } from '../../assets/js/cart-data.js';
 
 // Deliberately closed. Shipping, payments, taxes and a SHARED 20-unit inventory
 // limit must be verified in Shopify before changing this in an approved release.

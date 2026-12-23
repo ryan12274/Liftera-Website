@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { presentCheckout } from '../checkout-popup.js';
+import { presentCheckout } from '../assets/js/checkout-popup.js';
 
 test('only a completed order dismisses Shopify and brings the receipt forward', () => {
   const calls = [];

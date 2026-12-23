@@ -4,14 +4,14 @@
 
 Use the current remote `preview` branch for website changes. Treat `main` as the published site. The [environment guide](docs/environments.md) explains the differences.
 
-Keep the site's black, white, and turquoise palette, Oswald headings, and Alata body type. Product photos depict a prototype, so retain the prototype disclosure when presenting them.
+Keep the site's black, white, and turquoise palette, Oswald headings, and Alata body type. Use the shared styles in `assets/css/` and keep browser scripts in `assets/js/`.
 
 ## Keep changes focused
 
 - Preserve public page and asset URLs unless a move includes updated references and an intentional redirect.
 - Keep product specifications, prices, shipping promises, and policies consistent across pages.
 - Keep real purchases separate from VE educational purchases.
-- Do not remove the current checkout while Shopify is only being evaluated.
+- Keep public Shopify checkout closed until the launch is approved.
 - Add tests when behavior or risk warrants them, particularly for payments and customer data.
 - Update the relevant guide when configuration or operations change.
 

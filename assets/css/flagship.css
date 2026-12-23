@@ -39,14 +39,11 @@ body.flagship {
 }
 .flagship .launch-buy span {font:24px/1 var(--body-type)}
 .flagship .top-buy {justify-self:end; min-height:44px; padding:0 18px; font-size:12px}
-.flagship :is(.launch-buy,button,.button,.gear-tile a,.size-options label>span) {transition:transform .16s ease,opacity .16s ease}
-.flagship :is(.launch-buy,button:enabled,.button,.gear-tile a,.size-options label):active {transform:scale(.97)}
+.flagship :is(.launch-buy,button,.button,.size-options label>span) {transition:transform .16s ease,opacity .16s ease}
+.flagship :is(.launch-buy,button:enabled,.button,.size-options label):active {transform:scale(.97)}
 .flagship :focus-visible,.flagship .size-options input:focus-visible+span {outline:3px solid var(--cyan); outline-offset:4px}
 .flagship :is(section,article,details,[id]) {scroll-margin-top:92px}
 .gear-price,.physical-offer-price,.cart-total {font-variant-numeric:tabular-nums}
-.gear-tile a {display:block; border:1px solid var(--line); background:#121516; padding:20px}
-.gear-tile img {width:100%; height:auto; object-fit:contain; mix-blend-mode:screen}
-.gear-tile h3 {margin:18px 0 8px}
 
 /* Studio image uses the original black background as the screen blend mask. */
 .flagship .brand-home {margin:auto; width:100%; max-width:none; padding:0 var(--edge)}
@@ -184,7 +181,7 @@ body.flagship {
 }
 @media(prefers-reduced-motion:reduce) {
   .flagship *, .flagship *::before,.flagship *::after {animation:none!important; transition:none!important}
-  .flagship :is(.launch-buy,button,.button,.gear-tile a):is(:hover,:active) {transform:none}
+  .flagship :is(.launch-buy,button,.button):is(:hover,:active) {transform:none}
 }
 
 /* Keep existing editorial sections aligned inside the launch gutters. */
@@ -270,13 +267,13 @@ body.flagship {
 /* Secondary storefront pages keep their own forms, breadcrumbs and content. */
 .flagship.secondary {padding-bottom:0; background:radial-gradient(ellipse 85% 520px at 80% 0,#172326,transparent),#090b0c}
 .secondary .site-header a[aria-current=page],.secondary main .eyebrow,.secondary main h1 span {color:var(--cyan)}
-.secondary main :is(.support-intro,.about-hero,.guide-hero,.supporters-hero) h1 {
+.secondary main :is(.support-intro,.about-hero,.guide-hero) h1 {
   font-family:var(--display); font-weight:700; line-height:1.04; letter-spacing:-.045em;
   text-transform:uppercase; overflow-wrap:break-word;
 }
 .secondary main .support-intro h1 {font-size:clamp(36px,6.1vw,84px)}
 .secondary main .eyebrow {font:400 11px/1.5 var(--body-type); letter-spacing:.15em}
-.secondary main :is(.contact-primary,.contact-topics,.support-link-grid>a,.review-form-card,.guide-size-card,.chief-card,.support-callout,.supporter-intro-card) {
+.secondary main :is(.contact-primary,.contact-topics,.support-link-grid>a,.review-form-card,.guide-size-card,.chief-card,.support-callout) {
   border:1px solid #364144; border-radius:6px; background:linear-gradient(135deg,#191f21,#101415);
 }
 .secondary main :is(.support-link-grid>a,.guide-size-card,.chief-card):hover {border-color:#5c827f}

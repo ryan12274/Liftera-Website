@@ -2,3 +2,35 @@
 /supporters /about 301
 /supporters.html /about 301
 /supporters/ /about 301
+
+# Keep existing asset links working
+/brand-intro.css /assets/css/brand-intro.css 301
+/disclaimer.css /assets/css/disclaimer.css 301
+/educational-disclaimer.css /assets/css/educational-disclaimer.css 301
+/flagship.css /assets/css/flagship.css 301
+/home-refined.css /assets/css/home-refined.css 301
+/home.css /assets/css/home.css 301
+/how-to-use.css /assets/css/how-to-use.css 301
+/launch.css /assets/css/launch.css 301
+/preorder-policy.css /assets/css/preorder-policy.css 301
+/product.css /assets/css/product.css 301
+/sales-flow.css /assets/css/sales-flow.css 301
+/setup.css /assets/css/setup.css 301
+/site-polish.css /assets/css/site-polish.css 301
+/size-guide.css /assets/css/size-guide.css 301
+/storefront.css /assets/css/storefront.css 301
+/styles.css /assets/css/styles.css 301
+/anatomy.js /assets/js/anatomy.js 301
+/brand-intro.js /assets/js/brand-intro.js 301
+/cart-data.js /assets/js/cart-data.js 301
+/cart.js /assets/js/cart.js 301
+/checkout-popup.js /assets/js/checkout-popup.js 301
+/checkout-return.js /assets/js/checkout-return.js 301
+/fit.js /assets/js/fit.js 301
+/how-to-use.js /assets/js/how-to-use.js 301
+/product.js /assets/js/product.js 301
+/pursuit.js /assets/js/pursuit.js 301
+/review-form.js /assets/js/review-form.js 301
+/reviews.js /assets/js/reviews.js 301
+/script.js /assets/js/script.js 301
+/waitlist.js /assets/js/waitlist.js 301

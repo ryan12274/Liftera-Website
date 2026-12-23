@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { VARIANTS, validateLines, restoreCart, cartSubtotal } from '../cart-data.js';
+import { VARIANTS, validateLines, restoreCart, cartSubtotal } from '../assets/js/cart-data.js';
 import { onRequest, createCheckout } from '../functions/api/shopify-checkout.js';
 const lines = [{ id: VARIANTS[0].id, quantity: 2 }, { id: VARIANTS[1].id, quantity: 1 }];
 const origin = 'https://preview.lifterashop.pages.dev';

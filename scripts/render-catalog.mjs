@@ -1,5 +1,5 @@
 import { products, ProductCard, Features, Header, ProductIntro, ProductGallery, Anatomy, FitFinder, Comparison } from './catalog.mjs';
-import { money } from '../cart-data.js';
+import { money } from '../assets/js/cart-data.js';
 
 // Read and write UTF-8 through the shell. No server imports or build step on Pages.
 const product = products[0];
@@ -17,7 +17,7 @@ function block(name, markup) {
 const page = process.argv[2] || (home ? 'index.html' : 'drop-chain.html');
 block('header', Header(product,home,page));
 if (home) {
-  block('showcase', ProductCard(product,true) + '\n' + Features(product));
+  block('showcase', ProductCard(product) + '\n' + Features(product));
   block('anatomy', Anatomy(product));
   block('compare', Comparison(product));
 } else if (page === 'size-guide.html') {

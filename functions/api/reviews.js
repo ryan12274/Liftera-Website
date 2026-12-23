@@ -1,4 +1,8 @@
-import {hmac,reply} from './preorder.js';
+const reply=(status,body,extra={})=>Response.json(body,{status,headers:{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff',...extra}});
+async function hmac(value,secret){
+ const key=await crypto.subtle.importKey('raw',new TextEncoder().encode(secret),{name:'HMAC',hash:'SHA-256'},false,['sign']);
+ return Array.from(new Uint8Array(await crypto.subtle.sign('HMAC',key,new TextEncoder().encode(value))),b=>b.toString(16).padStart(2,'0')).join('');
+}
 function modeFor(request){
  const hostname=new URL(request.url).hostname;
  if(/^(preview|[a-f0-9]{8})\.lifterashop\.pages\.dev$/.test(hostname))return 1;

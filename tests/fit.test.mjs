@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { suggestLength } from '../fit.js';
+import { suggestLength } from '../assets/js/fit.js';
 
 test('fit suggestions follow the published height boundaries', () => {
   for (const height of ['60', '63', '66']) assert.equal(suggestLength(height), 'short');

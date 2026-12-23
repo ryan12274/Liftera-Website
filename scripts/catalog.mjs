@@ -1,4 +1,4 @@
-import { VARIANTS, money } from '../cart-data.js';
+import { VARIANTS, money } from '../assets/js/cart-data.js';
 
 // Static presentation only. Checkout eligibility and prices remain server controlled.
 export const products = [{
@@ -35,12 +35,8 @@ const arrow = '<span aria-hidden="true">&rarr;</span>';
 const price = p => '<b class="gear-price">' + money(p.priceCents) + '</b>';
 const link = p => '/' + p.slug + '#physical-product';
 
-// Compact cards have no IDs, forms, or shared gallery state.
-export function ProductCard(p, featured = false) {
+export function ProductCard(p) {
   const photo = p.images[0];
-  if (!featured) return `<article class="gear-tile"><a href="/${p.slug}">
-    <img src="${photo.src}" alt="${escape(photo.alt)}" width="1400" height="933" loading="lazy">
-    <h3>${escape(p.name)}</h3>${price(p)}</a></article>`;
   return `<section class="showcase" id="products" aria-labelledby="brand-title">
   <div class="launch-copy">
     <p class="tech-label">${escape(p.category)}</p>

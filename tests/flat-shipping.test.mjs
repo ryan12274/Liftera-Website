@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { VARIANTS, totalBeforeTax } from '../cart-data.js';
+import { VARIANTS, totalBeforeTax } from '../assets/js/cart-data.js';
 
 test('flat shipping applies once across quantities and lengths', () => {
   const items = VARIANTS.map(({ id }) => ({ id, quantity: 1 }));

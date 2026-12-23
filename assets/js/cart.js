@@ -21,10 +21,10 @@ if (header && typeof HTMLDialogElement !== 'undefined') {
 }
 
 function initializeCart(open, trial = null) {
-  if (!document.querySelector('link[href^="storefront.css"],link[href^="/storefront.css"]')) {
+  if (!document.querySelector('link[href^="/assets/css/storefront.css"]')) {
     const style = document.createElement('link');
     style.rel = 'stylesheet';
-    style.href = '/storefront.css?v=20261216a';
+    style.href = '/assets/css/storefront.css?v=20261216a';
     document.head.append(style);
   }
   if (open && !trial) {

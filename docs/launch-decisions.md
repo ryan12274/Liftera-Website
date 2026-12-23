@@ -1,10 +1,10 @@
 # Physical preorder decisions
 
-[All guides](README.md) | [Shopify preparation](shopify.md)
+[All guides](README.md) | [Shopify checkout](shopify.md)
 
 ## Confirmed decisions, updated December 17 2026
 
-Source: the owner's completed preorder questionnaire and follow-up answers in chat. These supersede earlier $35, nylon-webbing, single-size, 3 to 5 lb package, and capacity assumptions. The December 3 preview update uses these details on the product, size guide, order-help, and draft policy pages. Production and the legacy Stripe test configuration remain unchanged.
+These notes record the original questionnaire and later decisions. See [preorder operations](preorders.md) for the latest shipping plan.
 
 | Detail | Confirmed answer |
 | --- | --- |
@@ -35,7 +35,7 @@ Source: the owner's completed preorder questionnaire and follow-up answers in ch
 - The owner corrected the only working business inbox to **liftera.mn@mystma.org**. This supersedes the earlier address without `.mn`. Contact links, policies, review messages, and the unpublished Shopify product description use the corrected address.
 - The school email domain cannot currently be authenticated for Shopify. Keep Shopify's fallback sending service; do not change school DNS. Store contact, sender, and order-alert routing are separate settings.
 
-## December 8 follow-up
+## Historical notes from December 8
 
 - Owner approved using the existing **1 lb 5 oz packed weight and 6 x 4 x 3 inch box estimate** for shipping quotes instead of waiting for new packed samples. This is approval to use an estimate, not a new measurement of either size.
 - Estimated initial shipment is now **January 2027**, replacing the December-to-January range. This is not a promised delivery date.
@@ -48,7 +48,7 @@ The owner plans one carrier pickup day each week from school. Wednesday was an e
 
 This eventual weekly schedule does not override the initial preorder shipment window. Do not promise current-week dispatch while the first batch is still a preorder.
 
-## Work completed in Shopify
+## Original Shopify draft snapshot
 
 - Connected store confirmed as `wvbrfa-cs.myshopify.com`, currency USD.
 - Product `gid://shopify/Product/15355433976049` remains **DRAFT** and unpublished.
@@ -60,7 +60,7 @@ This eventual weekly schedule does not override the initial preorder shipment wi
 
 ## Remaining before real checkout
 
-1. Choose carrier/service and customer shipping charge. The questionnaire's shipping-charge answer was left blank.
+1. Check the $8 per-order shipping charge against the selected carrier and pickup costs.
 2. Verify payment-provider readiness, identity verification, and payouts directly in Shopify. Do not request bank details or credentials in chat.
 3. Have the responsible company or school person confirm tax registrations and collection requirements, then configure the approved settings.
 4. Confirm the weekly pickup day, cutoff, and processing wording. Keep the initial preorder shipment estimate separate.
@@ -68,6 +68,6 @@ This eventual weekly schedule does not override the initial preorder shipment wi
 6. Verify the authorized ship-from and return addresses in Shopify. Record package tare and net product weights if needed for calculated shipping, so packaging is counted once. Use 21 oz and the 6 x 4 x 3 inch box for preliminary quotes only; confirm each finished packed size before setting final calculated rates.
 7. Complete setup and use instructions, belt connection guidance, and final product photos. Keep testing claims factual and retain the test evidence.
 8. Confirm defective, damaged, and incorrect-item handling separately from change-of-mind return charges. Finalize store identity, customer policies, and receipt/fulfillment notices.
-9. The two-size guide, polypropylene webbing, approved physical price/range, and updated order help are prepared on preview. Connect the verified Shopify flow in a separate reviewed change, then retire the optional legacy Stripe test entry when its replacement is ready.
+9. Check both lengths and packing instructions in Shopify against the setup guide.
 10. Test size selection, stock limits, shipping restrictions and totals, payment success and failure, confirmation emails, cancellation/refund, and mobile navigation.
 11. Obtain explicit owner approval before opening paid physical preorders or publishing the Shopify purchase flow to production. Keep VE educational purchasing separate.

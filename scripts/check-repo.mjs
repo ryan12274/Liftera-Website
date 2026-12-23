@@ -62,6 +62,11 @@ for (const file of files) {
   }
   if (!['.json', '.html', '.css', '.md', '.js', '.mjs'].includes(extension)) continue;
   const source = await readFile(file, 'utf8');
+  if (extension === '.js' || extension === '.mjs') {
+    for (const match of source.matchAll(/(?:from\s+|import\s*\(?\s*)['"](\.{1,2}\/[^'"]+|\/assets\/[^'"]+)['"]/g)) {
+      await checkReference(file, match[1]);
+    }
+  }
   if (extension === '.json') {
     try { JSON.parse(source); } catch (error) {
       errors.push(relative(root, file) + ': invalid JSON: ' + error.message);
